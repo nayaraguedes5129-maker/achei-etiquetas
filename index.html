@@ -64,6 +64,9 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
 .product-views .access-showcase{grid-column:1/-1;width:100%;max-width:860px;justify-self:center}.product-views .access-showcase img{width:100%}
 @media(min-width:621px){.product-views{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
 .plan-options{margin-top:clamp(24px,5vw,52px)}.purchase-details{max-width:70ch;margin:1rem 0 0}.purchase-details dt{font-weight:800;color:var(--berry)}.purchase-details dd{margin:.3rem 0 0;color:var(--muted)}.purchase-details dt:not(:first-child){margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
+
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.2rem}
+.hero-buy{color:var(--berry);font-weight:800;text-underline-offset:.2em}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GC2XF0P065"></script>
 <script>
@@ -106,7 +109,10 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
     <p class="hero-description">Aplique uma etiqueta com QR Code na roupa do seu filho. Se alguém o encontrar, pode escanear o código com a câmera do celular e falar com você pelo WhatsApp.</p>
     <p class="hero-caption">Porque cuidar também é estar preparada para os imprevistos.</p>
     <div class="price"><s>De R$ 39,90</s><strong>R$ 29,90</strong></div>
-    <a class="button motion" href="https://pay.hotmart.com/H107287018A?checkoutMode=10">Quero proteger meu filho</a>
+    <div class="hero-actions">
+      <a class="button motion" href="app/demonstracao/">Teste sua etiqueta grátis</a>
+      <a class="hero-buy" href="https://pay.hotmart.com/H107287018A?checkoutMode=10">Comprar agora</a>
+    </div>
     <p class="purchase-note">Pagamento único · Acesso digital · Até 14 etiquetas</p>
   </div>
   <figure class="hero-figure"><div class="photo">
@@ -139,7 +145,7 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
   <h2>Etiquetas com QR Code para roupas infantis</h2>
   <p class="section-lead">Com um único pagamento de R$ 29,90, você acessa o gerador e cria até 14 etiquetas para imprimir e aplicar nas roupas da criança.</p>
   <div class="examples product-views">
-    <figure class="surface access-showcase"><img src="assets/gerador-achei.webp" width="1064" height="941" loading="lazy" alt="Tela do gerador com o logo da Achei Etiquetas, os campos de personalização e a prévia da etiqueta de Theo"><figcaption><strong>Veja o gerador por dentro</strong><br>Preencha os dados do responsável e veja como a etiqueta fica antes de baixar. A imagem mostra uma demonstração com dados fictícios.</figcaption></figure>
+    <figure class="surface access-showcase"><img src="assets/gerador-achei.webp" width="1064" height="941" loading="lazy" alt="Tela do gerador com o logo da Achei Etiquetas, os campos de personalização e a prévia da etiqueta de Theo"><figcaption><strong>Veja o gerador por dentro</strong><br>Preencha os dados do responsável e veja como a etiqueta fica antes de baixar. <a href="app/demonstracao/">Teste com seus próprios dados</a>.</figcaption></figure>
     <figure class="scene application-scene"><img src="assets/aplicacao-transfer.webp" alt="Detalhe de mãos usando um ferro sobre o papel transfer na manga de uma camiseta infantil" loading="lazy" width="960" height="640"><figcaption><strong>Como aplicar na roupa</strong><br>Use o papel transfer adequado ao tecido e siga as instruções do fabricante. Depois de aplicar a etiqueta, teste a leitura do QR Code com a câmera do celular.</figcaption></figure>
 
   </div>
@@ -177,7 +183,7 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
 <script>
   const visit = new URLSearchParams(window.location.search);
   const campaignParameters = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'sck', 'fbclid'];
-  document.querySelectorAll('a[href^="https://pay.hotmart.com/H107287018A?"]').forEach((link) => {
+  document.querySelectorAll('a[href^="https://pay.hotmart.com/H107287018A?"], a[href="app/demonstracao/"]').forEach((link) => {
     const checkoutUrl = new URL(link.href);
     for (const parameter of campaignParameters) {
       const value = visit.get(parameter);

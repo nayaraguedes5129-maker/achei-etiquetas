@@ -275,6 +275,11 @@
           <p class="privacy-note">O QR Code pode ser lido por qualquer pessoa. Informe somente o necessário; não inclua endereço, escola, documentos ou dados de saúde desnecessários.</p>
         </div>
         <div class="field">
+          <label for="f-whatsapp-message">Mensagem que abre no WhatsApp <span class="hint">(opcional)</span></label>
+          <textarea id="f-whatsapp-message" maxlength="160" placeholder="Escreva a mensagem do seu jeito"></textarea>
+          <p class="privacy-note">Se escrever uma mensagem, ela substitui o texto automático por completo. Inclua nela qualquer informação adicional que você queira compartilhar.</p>
+        </div>
+        <div class="field">
           <label>Mensagem exibida na etiqueta</label>
           <input type="text" id="f-msg" maxlength="40" value="Se me encontrar, fale com minha mãe">
         </div>
@@ -643,6 +648,7 @@ function getFormData(){
     tel1: $('f-tel1').value.trim(),
     tel2: $('f-tel2').value.trim(),
     info: $('f-info').value.trim(),
+    whatsappMessage: $('f-whatsapp-message').value.trim(),
     msg: $('f-msg').value.trim(),
     figura: familyFigure()
   };
@@ -653,6 +659,7 @@ function fillForm(data){
   $('f-tel1').value = data.tel1 || '';
   $('f-tel2').value = data.tel2 || '';
   $('f-info').value = data.info || '';
+  $('f-whatsapp-message').value = data.whatsappMessage || '';
   $('f-msg').value = data.msg || defaultMessage();
   $('f-figura').value=usage.family&&FIGURES.has(data.figura)?data.figura:'urso';
 }
@@ -700,6 +707,7 @@ function buildWhatsAppLink(){
   const d = getFormData();
   const digits = normalizePhone(d.tel1);
   if (!digits) return '';
+  if (d.whatsappMessage) return 'https://wa.me/' + digits + '?text=' + encodeURIComponent(d.whatsappMessage);
   let text = 'Olá! Encontrei ' + (d.nome || (usage.family?'uma pessoa':'uma criança')) + ' com a etiqueta Achei.';
   if(d.responsavel) text += (usage.family?' Contato: ':' Responsável: ') + d.responsavel + '.';
   if(d.tel2) text += ' Contato extra: +' + normalizePhone(d.tel2) + '.';
@@ -750,7 +758,7 @@ function renderPreview(){
   updateUsageCounter();
 }
 
-['f-nome','f-responsavel','f-tel1','f-tel2','f-info','f-msg','f-figura'].forEach(id=>{
+['f-nome','f-responsavel','f-tel1','f-tel2','f-info','f-whatsapp-message','f-msg','f-figura'].forEach(id=>{
   $(id).addEventListener('input', renderPreview);
 });
 
@@ -825,7 +833,7 @@ function saveDataUrl(dataUrl, filename){
 }
 function setBusy(value){
   busy=value;
-  ['f-nome','f-responsavel','f-tel1','f-tel2','f-info','f-msg','f-figura','btn-save','btn-new'].forEach(id=>$(id).disabled=value);
+  ['f-nome','f-responsavel','f-tel1','f-tel2','f-info','f-whatsapp-message','f-msg','f-figura','btn-save','btn-new'].forEach(id=>$(id).disabled=value);
   if(!value) $('btn-save').disabled=!validForm();
   updateUsageCounter();
   $('btn-download').textContent = value ? 'Gerando arquivo...' : 'Baixar etiqueta (PNG)';
