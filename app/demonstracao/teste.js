@@ -6,6 +6,15 @@ const result = document.getElementById('result');
 const error = document.getElementById('error');
 const qr = document.getElementById('qrcode');
 const checkout = document.getElementById('checkout');
+const completed = document.getElementById('trial-complete');
+const title = document.getElementById('result-title');
+const figureField = document.getElementById('f-figura');
+const printedMessage = document.getElementById('f-msg');
+const mascot = document.getElementById('label-mascot');
+const ribbon = document.getElementById('label-ribbon');
+const originalMascot = mascot.innerHTML;
+const namePreview = document.querySelector('#prev-nome span');
+const printedPreview = document.querySelector('#prev-msg span');
 
 const visit = new URLSearchParams(window.location.search);
 const checkoutUrl = new URL(checkout.href);
@@ -46,10 +55,50 @@ function renderCode(url) {
   qr.replaceChildren(canvas);
 }
 
-form.addEventListener('input', () => {
-  result.hidden = true;
+function drawMascot(v){
+  const svg = mascot;
+  ribbon.toggleAttribute('hidden',v!=='laco-autismo');
+  if(v==='urso'||v==='laco-autismo'){svg.innerHTML=originalMascot;return;}
+  if(v==='autismo'){
+    svg.innerHTML=`<defs>
+      <linearGradient id="autism-infinity-colors" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#D32F2F"/>
+        <stop offset="22%" stop-color="#C65305"/>
+        <stop offset="40%" stop-color="#A67A00"/>
+        <stop offset="60%" stop-color="#087B47"/>
+        <stop offset="80%" stop-color="#1769B0"/>
+        <stop offset="100%" stop-color="#783BB3"/>
+      </linearGradient>
+    </defs>
+    <path d="M32 32C25 20 20 16 14 18C2 21 2 43 14 46C20 48 25 44 32 32C39 20 44 16 50 18C62 21 62 43 50 46C44 48 39 44 32 32Z" fill="none" stroke="url(#autism-infinity-colors)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+    return;
+  }
+  const older=v==='idosa'||v==='idoso', female=['menina','adulta','idosa'].includes(v), child=v==='menina'||v==='menino';
+  const hair=older?'#A5A5AC':'#805A46', skin='#F1C6A4', shirt=female?'#DA8BA8':'#79B9B8';
+  const ears=`<circle cx="15" cy="30" r="4" fill="${skin}"/><circle cx="49" cy="30" r="4" fill="${skin}"/>`;
+  const back=female?`<path d="M13 35V24a19 19 0 0 1 38 0v23H13z" fill="${hair}"/>`:'';
+  const head=`<circle cx="32" cy="28" r="18" fill="${skin}"/>`;
+  const top=older?`<path d="M15 25C13 4 51 3 49 25l-5-7-24 1z" fill="${hair}"/>`:female?`<path d="M14 27C10 8 46 0 51 27c-9-1-16-9-18-14-5 9-12 12-19 14" fill="${hair}"/>`:`<path d="M14 25C12 5 48 5 50 25l-8-11-11 6-5-5z" fill="${hair}"/>`;
+  const details=older?'<g fill="none" stroke="#755A65" stroke-width="2"><rect x="20" y="27" width="10" height="7" rx="3"/><rect x="34" y="27" width="10" height="7" rx="3"/><path d="M30 30h4"/></g>':'';
+  const bow=child&&female?'<path d="m43 8 7-3-1 7 7 1-7 5-4-6z" fill="#C2185B"/>':'';
+  svg.innerHTML=`${back}<path d="M9 62q2-17 16-19h14q14 2 16 19z" fill="${shirt}"/>${ears}${head}${top}<circle cx="25" cy="30" r="2" fill="#3F3935"/><circle cx="39" cy="30" r="2" fill="#3F3935"/><path d="M28 38q4 4 8 0" stroke="#755A65" stroke-width="2" fill="none" stroke-linecap="round"/>${details}${bow}`;
+}
+
+function updateLabelPreview() {
+  const name = nameField.value.trim();
+  namePreview.textContent = name || 'Nome da criança';
+  namePreview.parentElement.style.fontSize = name.length > 22 ? '11px' : '13px';
+  printedPreview.textContent = printedMessage.value.trim() || 'Escaneie para avisar meu responsável';
+  drawMascot(figureField.value);
+}
+
+form.addEventListener('input', (event) => {
+  updateLabelPreview();
+  if (event.target === figureField || event.target === printedMessage || event.target === nameField) return;
+  completed.hidden = true;
+  title.textContent = 'Prévia da sua etiqueta';
   error.hidden = true;
-  qr.replaceChildren();
+  qr.textContent = 'Seu QR Code vai aparecer aqui';
   document.getElementById('qr-test').removeAttribute('href');
 });
 
@@ -70,9 +119,10 @@ form.addEventListener('submit', (event) => {
   } catch {
     return showError('Não foi possível gerar o QR Code. Confira sua conexão e tente novamente.', form.querySelector('button'));
   }
-  document.querySelector('#prev-nome span').textContent = name;
+  updateLabelPreview();
   document.getElementById('message-preview').textContent = message;
   document.getElementById('qr-test').href = url;
-  result.hidden = false;
+  completed.hidden = false;
+  title.textContent = 'Sua etiqueta de teste está pronta';
   result.focus();
 });
