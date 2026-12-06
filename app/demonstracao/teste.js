@@ -6,6 +6,7 @@ const result = document.getElementById('result');
 const error = document.getElementById('error');
 const qr = document.getElementById('qrcode');
 const checkout = document.getElementById('checkout');
+const stageAction = document.getElementById('stage-action');
 const completed = document.getElementById('trial-complete');
 const title = document.getElementById('result-title');
 const figureField = document.getElementById('f-figura');
@@ -58,6 +59,7 @@ function renderCode(url) {
 function drawMascot(v){
   const svg = mascot;
   ribbon.toggleAttribute('hidden',v!=='laco-autismo');
+  svg.toggleAttribute('hidden',v==='laco-autismo');
   if(v==='urso'||v==='laco-autismo'){svg.innerHTML=originalMascot;return;}
   if(v==='autismo'){
     svg.innerHTML=`<defs>
@@ -96,6 +98,7 @@ form.addEventListener('input', (event) => {
   updateLabelPreview();
   if (event.target === figureField || event.target === printedMessage || event.target === nameField) return;
   completed.hidden = true;
+  stageAction.hidden = true;
   title.textContent = 'Prévia da sua etiqueta';
   error.hidden = true;
   qr.textContent = 'Seu QR Code vai aparecer aqui';
@@ -123,6 +126,18 @@ form.addEventListener('submit', (event) => {
   document.getElementById('message-preview').textContent = message;
   document.getElementById('qr-test').href = url;
   completed.hidden = false;
+  stageAction.hidden = false;
+  if (!trackedTrial) {
+    trackPixel('EtiquetaTesteGerada');
+    trackedTrial = true;
+  }
   title.textContent = 'Sua etiqueta de teste está pronta';
   result.focus();
 });
+
+function trackPixel(eventName) {
+  if (typeof window.fbq === 'function') window.fbq('trackCustom', eventName);
+}
+
+let trackedTrial = false;
+checkout.addEventListener('click', () => trackPixel('CliqueComprarEtiquetas'));

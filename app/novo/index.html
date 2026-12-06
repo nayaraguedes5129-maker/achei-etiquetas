@@ -118,7 +118,8 @@
   .label-foot{display:none;}
   .label-brand{text-align:center;font-family:'Nunito',sans-serif;font-size:10.5px;color:#007A52;font-weight:800;letter-spacing:.1px;line-height:11px;margin:0;}
   .label-brand{display:flex;align-items:center;justify-content:center;gap:3px;}
-  #label-ribbon[hidden]{display:none;}
+  #label-ribbon[hidden], .label-figure[hidden]{display:none;}
+  .label-figure{width:19px;height:19px;flex:0 0 19px;}
   /* Mesma identidade, com proporção fixa de 30 × 40 mm para impressão. */
   .label-card{width:204px;height:272px;flex:0 0 204px;box-shadow:none;border:1.2px solid #E7A8C2;border-radius:10px;padding:3px 4px;display:grid;grid-template-rows:24px 24px 170px 25px 11px;gap:2px;background:#fff;overflow:hidden;}
   .label-top{min-height:0;margin:0;}
@@ -301,7 +302,7 @@
           <div class="label-card" id="label-card">
             <div class="label-top">
               <div class="label-logo">
-                <svg id="label-mascot" class="label-bear" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <svg class="label-bear" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <circle cx="17" cy="17" r="10" fill="#C99B76"/><circle cx="47" cy="17" r="10" fill="#C99B76"/>
                   <circle cx="17" cy="17" r="5" fill="#E8C5A8"/><circle cx="47" cy="17" r="5" fill="#E8C5A8"/>
                   <circle cx="32" cy="34" r="23" fill="#C99B76"/><ellipse cx="32" cy="40" rx="10" ry="8" fill="#F1D8C0"/>
@@ -312,10 +313,14 @@
               </div>
               <svg class="label-sparkle" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l1.7 7.3L21 11l-7.3 1.7L12 20l-1.7-7.3L3 11l7.3-1.7L12 2z" fill="#C2185B"/></svg>
             </div>
-            <div class="label-name" id="prev-nome"><span>Nome da criança</span><svg class="label-name-heart" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 20.5S4 15.4 4 9.5C4 6.6 6.1 5 8.5 5c1.6 0 2.8.8 3.5 2 0.7-1.2 1.9-2 3.5-2C17.9 5 20 6.6 20 9.5c0 5.9-8 11-8 11z" fill="#C2185B"/></svg></div>
-            <div class="label-qr"><div id="qrcode"></div></div>
-            <div class="label-msg" id="prev-msg"><svg class="label-msg-heart" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 20.5S4 15.4 4 9.5C4 6.6 6.1 5 8.5 5c1.6 0 2.8.8 3.5 2 0.7-1.2 1.9-2 3.5-2C17.9 5 20 6.6 20 9.5c0 5.9-8 11-8 11z" fill="#C2185B"/></svg><span>Se me encontrar, fale com minha mãe</span><svg class="label-msg-heart" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 20.5S4 15.4 4 9.5C4 6.6 6.1 5 8.5 5c1.6 0 2.8.8 3.5 2 0.7-1.2 1.9-2 3.5-2C17.9 5 20 6.6 20 9.5c0 5.9-8 11-8 11z" fill="#C2185B"/></svg></div>
-            <div class="label-brand">
+            <div class="label-name" id="prev-nome"><span>Nome da criança</span>
+              <svg id="label-mascot" class="label-figure" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="17" cy="17" r="10" fill="#C99B76"/><circle cx="47" cy="17" r="10" fill="#C99B76"/>
+                  <circle cx="17" cy="17" r="5" fill="#E8C5A8"/><circle cx="47" cy="17" r="5" fill="#E8C5A8"/>
+                  <circle cx="32" cy="34" r="23" fill="#C99B76"/><ellipse cx="32" cy="40" rx="10" ry="8" fill="#F1D8C0"/>
+                  <circle cx="24" cy="32" r="2.7" fill="#3F3935"/><circle cx="40" cy="32" r="2.7" fill="#3F3935"/>
+                  <ellipse cx="32" cy="38" rx="4" ry="3" fill="#3F3935"/><path d="M28 42 Q32 46 36 42" fill="none" stroke="#3F3935" stroke-width="2" stroke-linecap="round"/>
+                </svg>
               <svg id="label-ribbon" hidden width="13" height="13" viewBox="0 0 40 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <defs>
                   <pattern id="ribbon-puzzle" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -328,8 +333,10 @@
                 <path d="M9 16C7 8 12 2 20 2S33 8 31 16L25 24L37 36L29 42L20 31L11 42L3 36L15 23ZM15 12L20 17L25 12C25 7 15 7 15 12Z" fill="url(#ribbon-puzzle)" fill-rule="evenodd" stroke="#17304B" stroke-width="2" stroke-linejoin="round"/>
                 <path d="M15 23L25 12M20 31L25 24" fill="none" stroke="#17304B" stroke-width="2" stroke-linecap="round"/>
               </svg>
-              <span>@acheietiquetas</span>
             </div>
+            <div class="label-qr"><div id="qrcode"></div></div>
+            <div class="label-msg" id="prev-msg"><svg class="label-msg-heart" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 20.5S4 15.4 4 9.5C4 6.6 6.1 5 8.5 5c1.6 0 2.8.8 3.5 2 0.7-1.2 1.9-2 3.5-2C17.9 5 20 6.6 20 9.5c0 5.9-8 11-8 11z" fill="#C2185B"/></svg><span>Se me encontrar, fale com minha mãe</span><svg class="label-msg-heart" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 20.5S4 15.4 4 9.5C4 6.6 6.1 5 8.5 5c1.6 0 2.8.8 3.5 2 0.7-1.2 1.9-2 3.5-2C17.9 5 20 6.6 20 9.5c0 5.9-8 11-8 11z" fill="#C2185B"/></svg></div>
+            <div class="label-brand">@acheietiquetas</div>
           </div>
         </div>
         <p class="print-note"><strong>Modelo compacto: 3 × 4 cm.</strong><br>Use o PDF em tamanho real para imprimir.</p>
@@ -470,6 +477,7 @@ function defaultMessage(){return usage.family?FAMILY_MESSAGE:CHILD_MESSAGE;}
 function drawMascot(){
   const v=familyFigure(), svg=$('label-mascot');
   $('label-ribbon').toggleAttribute('hidden',v!=='laco-autismo');
+  svg.toggleAttribute('hidden',v==='laco-autismo'||!usage.family);
   if(v==='urso'||v==='laco-autismo'){svg.innerHTML=originalMascot;return;}
   if(v==='autismo'){
     svg.innerHTML=`<defs>
