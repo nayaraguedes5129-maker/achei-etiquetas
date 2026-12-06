@@ -13,13 +13,13 @@
   :root{--teal:#174a3a;--berry:#a50e4a;--ink:#382530;--line:#e8cbd8}
   *{box-sizing:border-box}
   body{margin:0;background:#fff8fb;color:var(--ink);font:1rem/1.5 Nunito,system-ui,sans-serif}
-  main{max-width:940px;margin:auto;padding:24px clamp(16px,4vw,36px) 48px}
+  main{max-width:1600px;margin:auto;padding:20px clamp(14px,2.3vw,34px) 40px}
   a{color:var(--berry);text-underline-offset:.2em;font-weight:800}
   h1,h2{font-family:Fredoka,system-ui,sans-serif;line-height:1.12;margin:0 0 .5rem}
   h1{font-size:clamp(2rem,5vw,3rem)} h2{font-size:1.45rem}
   header{margin:24px 0}
   p{margin:.5rem 0 0}
-  .layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+  .layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(240px,.8fr) minmax(0,1.05fr);gap:clamp(12px,1.6vw,24px);align-items:start}
   .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,24px)}
   .field{display:grid;gap:5px;margin-top:16px}
   label{font-weight:800}
@@ -34,15 +34,17 @@
   .label-brand{display:flex;align-items:center;justify-content:center;gap:3px}
   #label-ribbon[hidden], .label-figure[hidden]{display:none;}
   .label-figure{width:19px;height:19px;flex:0 0 19px;}
-  .offer{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
-  .stage{align-items:center;flex-wrap:wrap;gap:12px}
-  .stage-action{flex:1 0 135px;max-width:204px;text-align:center;color:#382000}
-  .stage-action p{font-weight:800}
+  .purchase{padding:14px;border:1px solid #e8c55d;border-radius:12px;background:#fff8dc;color:#382000}
+  .stage-action{margin-bottom:18px}
+  .usage-steps{padding-left:1.25rem;margin:.7rem 0}
+  .usage-steps li+li{margin-top:.45rem}
+  #checkout{width:100%;}
   .stage-action .button{margin-top:7px;background:#ffda39;color:#382000;border:2px solid #805600;animation:checkout-pulse 2.4s ease-in-out infinite}
   @keyframes checkout-pulse{50%{background:#fff09a;box-shadow:0 0 0 5px #d8930040}}
   @media(prefers-reduced-motion:reduce){.stage-action .button{animation:none}}
   #message-preview{overflow-wrap:anywhere;white-space:pre-wrap;background:#f0f8f3;border-radius:10px;padding:10px 12px}
-  @media(max-width:680px){.layout{grid-template-columns:1fr}}
+  @media(max-width:920px){.layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.instructions{grid-column:1/-1}}
+  @media(max-width:620px){.layout{grid-template-columns:minmax(0,1fr)}.instructions{grid-column:auto}}
   @media print{main{display:none}}
   .stage{background:#FCE7EF;border-radius:16px;padding:16px 8px;display:flex;justify-content:center;}
   .label-card{width:238px;background:#FFFFFF;border:2px solid #E7A8C2;border-radius:17px;padding:13px 12px 11px;position:relative;box-shadow:0 7px 18px rgba(92,69,52,.10);color:#174A3A;}
@@ -106,7 +108,7 @@
   <a class="brand" href="../../"><img src="data:image/webp;base64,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" width="104" height="104" alt="Achei Etiquetas · página inicial"></a>
   <header>
     <h1>Crie e teste sua etiqueta grátis</h1>
-    <p>Escolha uma figurinha, personalize a etiqueta e veja sua mensagem abrir no WhatsApp.</p>
+    <p>Personalize uma etiqueta e teste como o QR abre o WhatsApp de quem cuida da criança. A etiqueta é feita para aplicar na roupa com papel transfer.</p>
   </header>
   <div class="layout">
     <form id="trial-form" class="panel">
@@ -181,24 +183,29 @@
             <div class="label-msg" id="prev-msg"><svg class="label-msg-heart" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 20.5S4 15.4 4 9.5C4 6.6 6.1 5 8.5 5c1.6 0 2.8.8 3.5 2 0.7-1.2 1.9-2 3.5-2C17.9 5 20 6.6 20 9.5c0 5.9-8 11-8 11z" fill="#C2185B"/></svg><span>Escaneie para avisar meu responsável</span><svg class="label-msg-heart" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 20.5S4 15.4 4 9.5C4 6.6 6.1 5 8.5 5c1.6 0 2.8.8 3.5 2 0.7-1.2 1.9-2 3.5-2C17.9 5 20 6.6 20 9.5c0 5.9-8 11-8 11z" fill="#C2185B"/></svg></div>
             <div class="label-brand">@acheietiquetas</div>
           </div>
-        <div id="stage-action" class="stage-action" hidden>
-          <p>Gostou?</p>
-          <a id="checkout" class="button" href="https://pay.hotmart.com/H107287018A?checkoutMode=10">Quero criar mais etiquetas para meu filho</a>
-        </div>
       </div>
       <div id="trial-complete" hidden>
         <p><strong>Mensagem no WhatsApp</strong></p>
         <p id="message-preview"></p>
         <a id="qr-test" class="secondary" target="_blank" rel="noopener noreferrer">Abrir a mensagem no WhatsApp ↗</a>
         <p class="hint">Para receber a mensagem, peça pra alguém escanear o QR com outro celular e tocar em Enviar.</p>
-        <div class="offer">
-          <h2>Quer colocar nas roupas que seu filho usa nos passeios?</h2>
-          <p>O Essencial libera até 14 etiquetas com suas mensagens personalizadas e o PDF para imprimir em papel transfer.</p>
-          <p class="hint">Pagamento único pela Hotmart.</p>
-          <p><strong>Quer etiquetas ilimitadas?</strong> Escolha o adicional Familiar no checkout para liberar etiquetas ilimitadas e as figurinhas extras que você viu no teste.</p>
-        </div>
       </div>
     </section>
+    <aside class="panel instructions" aria-labelledby="instructions-title">
+      <div id="stage-action" class="stage-action purchase" hidden>
+        <h2>Gostou da sua etiqueta?</h2>
+        <p>Crie mais etiquetas para aplicar nas roupas do seu filho. O Essencial inclui até 14 etiquetas e o PDF para impressão.</p>
+        <a id="checkout" class="button" href="https://pay.hotmart.com/H107287018A?checkoutMode=10">Quero mais etiquetas para as roupas do meu filho</a>
+        <p class="hint">Compra pela Hotmart. O Familiar é opcional e libera etiquetas ilimitadas e mais figurinhas.</p>
+      </div>
+      <h2 id="instructions-title">Como funciona na roupa</h2>
+      <ol class="usage-steps">
+        <li><strong>Imprima.</strong> Após a compra, baixe o PDF e imprima em tamanho real no papel transfer adequado ao tecido.</li>
+        <li><strong>Aplique.</strong> Use o ferro seguindo as instruções do papel transfer e teste a leitura do QR depois de aplicar.</li>
+        <li><strong>Receba o aviso.</strong> Se alguém encontrar seu filho, essa pessoa escaneia a etiqueta com a câmera do próprio celular e pode enviar a mensagem pelo WhatsApp. Seu filho pode usar a roupa com a etiqueta mesmo sem celular.</li>
+      </ol>
+      <a id="how-it-works" class="secondary" href="../../#como">Quero entender melhor como funciona</a>
+    </aside>
   </div>
   <noscript><p>Ative o JavaScript para testar o QR Code.</p></noscript>
 </main>

@@ -18,12 +18,14 @@ const namePreview = document.querySelector('#prev-nome span');
 const printedPreview = document.querySelector('#prev-msg span');
 
 const visit = new URLSearchParams(window.location.search);
-const checkoutUrl = new URL(checkout.href);
-for (const parameter of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'sck', 'fbclid']) {
-  const value = visit.get(parameter);
-  if (value) checkoutUrl.searchParams.set(parameter, value);
+for (const link of [checkout, document.getElementById('how-it-works')]) {
+  const destination = new URL(link.href);
+  for (const parameter of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'sck', 'fbclid']) {
+    const value = visit.get(parameter);
+    if (value) destination.searchParams.set(parameter, value);
+  }
+  link.href = destination.href;
 }
-checkout.href = checkoutUrl.href;
 
 function showError(message, field) {
   error.textContent = message;
