@@ -8,7 +8,6 @@ const qr = document.getElementById('qrcode');
 const checkout = document.getElementById('checkout');
 const packageUrl = checkout.href;
 const instagramUrl = document.getElementById('trial-instagram').href;
-const stageAction = document.getElementById('stage-action');
 const completed = document.getElementById('trial-complete');
 const title = document.getElementById('result-title');
 const download = document.getElementById('download-trial');
@@ -23,14 +22,12 @@ const namePreview = document.querySelector('#prev-nome span');
 const printedPreview = document.querySelector('#prev-msg span');
 
 const visit = new URLSearchParams(window.location.search);
-for (const link of [checkout, document.getElementById('how-it-works')]) {
-  const destination = new URL(link.href);
-  for (const parameter of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'sck', 'fbclid']) {
-    const value = visit.get(parameter);
-    if (value) destination.searchParams.set(parameter, value);
-  }
-  link.href = destination.href;
+const checkoutUrl = new URL(packageUrl);
+for (const parameter of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'sck', 'fbclid']) {
+  const value = visit.get(parameter);
+  if (value) checkoutUrl.searchParams.set(parameter, value);
 }
+checkout.href = checkoutUrl.href;
 
 function showError(message, field) {
   error.textContent = message;
@@ -107,7 +104,6 @@ form.addEventListener('input', (event) => {
   updateLabelPreview();
   if (event.target === figureField || event.target === printedMessage || event.target === nameField) return;
   completed.hidden = true;
-  stageAction.hidden = true;
   title.textContent = 'Prévia da sua etiqueta';
   error.hidden = true;
   qr.textContent = 'Seu QR Code vai aparecer aqui';
@@ -137,7 +133,6 @@ form.addEventListener('submit', (event) => {
   document.getElementById('message-preview').textContent = message;
   document.getElementById('qr-test').href = url;
   completed.hidden = false;
-  stageAction.hidden = false;
   if (!trackedTrial) {
     trackPixel('EtiquetaTesteGerada');
     trackedTrial = true;
@@ -205,14 +200,22 @@ function addTransferGuide(pdf, image) {
   pdf.setDrawColor('#805600');
   pdf.roundedRect(left, y, width, buttonHeight, 3, 3, 'FD');
   pdf.setFont('helvetica', 'bold');
-  pdf.setFontSize(17);
+  pdf.setFontSize(15);
   pdf.setTextColor('#382000');
-  pdf.text('Quero comprar mais etiquetas', left + width / 2, y + 12, {align: 'center'});
+  pdf.text('Quero ter várias etiquetas para as roupas do meu filho', left + width / 2, y + 12, {align: 'center'});
   pdf.link(left, y, width, buttonHeight, {url: packageUrl});
 
   pdf.setFontSize(11);
   pdf.setTextColor('#a50e4a');
-  pdf.textWithLink('Siga @acheietiquetas no Instagram', left, y + buttonHeight + 9, {url: instagramUrl});
+  const iconY = y + buttonHeight + 5;
+  const instagramText = 'Siga @acheietiquetas no Instagram';
+  pdf.setDrawColor('#a50e4a');
+  pdf.setFillColor('#a50e4a');
+  pdf.roundedRect(left, iconY, 6, 6, 1.5, 1.5, 'S');
+  pdf.circle(left + 3, iconY + 3, 1.35, 'S');
+  pdf.circle(left + 4.65, iconY + 1.4, 0.38, 'F');
+  pdf.text(instagramText, left + 8, iconY + 4.3);
+  pdf.link(left, iconY - 1, 8 + pdf.getTextWidth(instagramText), 8, {url: instagramUrl});
 }
 
 download.addEventListener('click', async () => {

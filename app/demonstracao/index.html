@@ -10,7 +10,7 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
-<script defer src="teste.js?v=compra-etiquetas"></script>
+<script defer src="teste.js?v=roupas-instagram"></script>
 <style>
   :root{--teal:#174a3a;--berry:#a50e4a;--ink:#382530;--line:#e8cbd8}
   *{box-sizing:border-box}
@@ -37,7 +37,8 @@
   #label-ribbon[hidden], .label-figure[hidden]{display:none;}
   .label-figure{width:19px;height:19px;flex:0 0 19px;}
   .purchase{padding:14px;border:1px solid #e8c55d;border-radius:12px;background:#fff8dc;color:#382000}
-  .stage-action{margin-bottom:18px}
+  .stage-action{margin-top:18px}
+  #trial-instagram{display:inline-flex;align-items:center;gap:7px}
   .usage-steps{padding-left:1.25rem;margin:.7rem 0}
   .usage-steps li+li{margin-top:.45rem}
   #checkout{display:flex;width:100%;min-height:76px;justify-content:center;align-items:center;padding:14px 12px;font-size:clamp(1.18rem,2vw,1.5rem);line-height:1.2;box-shadow:0 4px 0 #805600;}
@@ -198,16 +199,13 @@
         <button id="download-trial" class="button" type="button">Salvar minha etiqueta em PDF</button>
         <p class="hint download-hint">O PDF tem uma etiqueta de 3 × 4 cm, já espelhada para papel transfer, e o passo a passo de aplicação. Imprima em tamanho real (100%) e aplique seguindo as instruções do papel.</p>
         <p id="download-status" class="hint" role="status"></p>
-        <a id="trial-instagram" class="secondary" href="https://www.instagram.com/acheietiquetas/" target="_blank" rel="noopener noreferrer">Siga @acheietiquetas no Instagram ↗</a>
+        <a id="trial-instagram" class="secondary" href="https://www.instagram.com/acheietiquetas/" target="_blank" rel="noopener noreferrer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          Siga @acheietiquetas no Instagram
+        </a>
       </div>
     </section>
     <aside class="panel instructions" aria-labelledby="instructions-title">
-      <div id="stage-action" class="stage-action purchase" hidden>
-        <h2>Gostou da sua etiqueta?</h2>
-        <p>Crie mais etiquetas para aplicar nas roupas do seu filho. O Essencial inclui até 14 etiquetas e o PDF para impressão.</p>
-        <a id="checkout" class="button" href="https://pay.hotmart.com/H107287018A?checkoutMode=10">Quero comprar mais etiquetas</a>
-        <p class="hint">Compra pela Hotmart. O Familiar é opcional e libera etiquetas ilimitadas e mais figurinhas.</p>
-      </div>
       <h2 id="instructions-title">Como usar a etiqueta na roupa</h2>
       <p>O teste já funciona na tela. Quando for usar na roupa, siga estes passos.</p>
       <ol class="usage-steps">
@@ -215,7 +213,10 @@
         <li><strong>Aplique.</strong> Use o ferro seguindo as instruções do papel transfer e teste a leitura do QR depois de aplicar.</li>
         <li><strong>Receba o aviso.</strong> Se alguém encontrar seu filho, essa pessoa escaneia a etiqueta com a câmera do próprio celular e pode enviar a mensagem pelo WhatsApp. Seu filho pode usar a roupa com a etiqueta mesmo sem celular.</li>
       </ol>
-      <a id="how-it-works" class="secondary" href="../../#aplicar">Ver como aplicar na roupa</a>
+      <div class="stage-action purchase">
+        <a id="checkout" class="button" href="https://pay.hotmart.com/H107287018A?checkoutMode=10">Quero ter várias etiquetas para as roupas do meu filho</a>
+        <p class="hint">Compra pela Hotmart. O Familiar é opcional e libera etiquetas ilimitadas e mais figurinhas.</p>
+      </div>
     </aside>
   </div>
   <noscript><p>Ative o JavaScript para testar o QR Code.</p></noscript>
