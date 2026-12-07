@@ -46,7 +46,7 @@
   .usage-steps li+li{margin-top:.45rem}
   #checkout{display:flex;width:100%;min-height:76px;justify-content:center;align-items:center;padding:14px 12px;font-size:clamp(1.18rem,2vw,1.5rem);line-height:1.2;box-shadow:0 4px 0 #805600;}
   #checkout-family{width:100%;margin-top:14px;background:#fff3bc;animation:none}
-  #download-trial{width:100%;min-height:52px;font-size:1.1rem}
+  #download-trial{display:block;width:100%;min-height:76px;margin-top:12px;padding:14px 12px;font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.2;box-shadow:0 4px 0 #6e0b36}
   #download-trial:disabled{opacity:.65;cursor:wait}
   .download-hint{margin-top:8px}
   .stage-action .button{margin-top:7px;background:#ffda39;color:#382000;border:2px solid #805600;animation:checkout-pulse 2.4s ease-in-out infinite}
@@ -196,7 +196,7 @@
           </div>
       </div>
       <div id="trial-complete" hidden>
-        <button id="download-trial" class="button" type="button">Baixar minha etiqueta</button>
+        <button id="download-trial" class="button" type="button">Quero baixar minha etiqueta gratuitamente</button>
         <p class="hint download-hint">PDF grátis. Imprima em papel transfer ou envie o arquivo pelo WhatsApp para uma papelaria.</p>
         <p id="download-status" class="hint" role="status"></p>
         <p><strong>Mensagem no WhatsApp</strong></p>
