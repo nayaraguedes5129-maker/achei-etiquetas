@@ -10,7 +10,7 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
-<script defer src="teste.js?v=manual-transfer"></script>
+<script defer src="teste.js?v=compra-etiquetas"></script>
 <style>
   :root{--teal:#174a3a;--berry:#a50e4a;--ink:#382530;--line:#e8cbd8}
   *{box-sizing:border-box}
@@ -40,7 +40,8 @@
   .stage-action{margin-bottom:18px}
   .usage-steps{padding-left:1.25rem;margin:.7rem 0}
   .usage-steps li+li{margin-top:.45rem}
-  #checkout{width:100%;}
+  #checkout{display:flex;width:100%;min-height:76px;justify-content:center;align-items:center;padding:14px 12px;font-size:clamp(1.18rem,2vw,1.5rem);line-height:1.2;box-shadow:0 4px 0 #805600;}
+  .usage-steps strong{color:var(--berry);}
   #download-trial{width:100%;border:1px solid var(--berry);background:#fff;color:var(--berry)}
   #download-trial:disabled{opacity:.65;cursor:wait}
   .download-hint{margin-top:8px}
@@ -204,10 +205,11 @@
       <div id="stage-action" class="stage-action purchase" hidden>
         <h2>Gostou da sua etiqueta?</h2>
         <p>Crie mais etiquetas para aplicar nas roupas do seu filho. O Essencial inclui até 14 etiquetas e o PDF para impressão.</p>
-        <a id="checkout" class="button" href="https://pay.hotmart.com/H107287018A?checkoutMode=10">Quero mais etiquetas para as roupas do meu filho</a>
+        <a id="checkout" class="button" href="https://pay.hotmart.com/H107287018A?checkoutMode=10">Quero comprar mais etiquetas</a>
         <p class="hint">Compra pela Hotmart. O Familiar é opcional e libera etiquetas ilimitadas e mais figurinhas.</p>
       </div>
-      <h2 id="instructions-title">Como funciona na roupa</h2>
+      <h2 id="instructions-title">Como usar a etiqueta na roupa</h2>
+      <p>O teste já funciona na tela. Quando for usar na roupa, siga estes passos.</p>
       <ol class="usage-steps">
         <li><strong>Imprima.</strong> Baixe o PDF da etiqueta e imprima em tamanho real no papel transfer adequado ao tecido.</li>
         <li><strong>Aplique.</strong> Use o ferro seguindo as instruções do papel transfer e teste a leitura do QR depois de aplicar.</li>

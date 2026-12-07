@@ -200,10 +200,19 @@ function addTransferGuide(pdf, image) {
     y += 13 + lines.length * 5;
   }
 
+  const buttonHeight = 19;
+  pdf.setFillColor('#ffda39');
+  pdf.setDrawColor('#805600');
+  pdf.roundedRect(left, y, width, buttonHeight, 3, 3, 'FD');
   pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(17);
+  pdf.setTextColor('#382000');
+  pdf.text('Quero comprar mais etiquetas', left + width / 2, y + 12, {align: 'center'});
+  pdf.link(left, y, width, buttonHeight, {url: packageUrl});
+
+  pdf.setFontSize(11);
   pdf.setTextColor('#a50e4a');
-  pdf.textWithLink('Comprar o pacote de etiquetas', left, y + 2, {url: packageUrl});
-  pdf.textWithLink('Siga @acheietiquetas no Instagram', left, y + 10, {url: instagramUrl});
+  pdf.textWithLink('Siga @acheietiquetas no Instagram', left, y + buttonHeight + 9, {url: instagramUrl});
 }
 
 download.addEventListener('click', async () => {
