@@ -6,6 +6,8 @@ const result = document.getElementById('result');
 const error = document.getElementById('error');
 const qr = document.getElementById('qrcode');
 const checkout = document.getElementById('checkout');
+const packageUrl = checkout.href;
+const instagramUrl = document.getElementById('trial-instagram').href;
 const stageAction = document.getElementById('stage-action');
 const completed = document.getElementById('trial-complete');
 const title = document.getElementById('result-title');
@@ -151,6 +153,59 @@ function trackPixel(eventName) {
 let trackedTrial = false;
 checkout.addEventListener('click', () => trackPixel('CliqueComprarEtiquetas'));
 
+function addTransferGuide(pdf, image) {
+  const left = 17;
+  const width = 176;
+  pdf.setFont('helvetica', 'bold');
+  pdf.setTextColor('#a50e4a');
+  pdf.setFontSize(22);
+  pdf.text('Achei Etiquetas', left, 23);
+  pdf.setTextColor('#382530');
+  pdf.setFontSize(13);
+  pdf.text('Sua etiqueta de teste e manual de aplicação', left, 32);
+
+  pdf.addImage(image, 'PNG', left, 44, 30, 40);
+  pdf.setDrawColor('#ad8e9f');
+  pdf.setLineDashPattern([1, 1], 0);
+  pdf.rect(left - 0.6, 43.4, 31.2, 41.2);
+  pdf.setLineDashPattern([], 0);
+
+  pdf.text('Por que a etiqueta está espelhada?', 55, 50);
+  pdf.setFont('helvetica', 'normal');
+  pdf.setFontSize(11);
+  pdf.text(pdf.splitTextToSize(
+    'Ao transferir a imagem para o tecido, a etiqueta fica na posição certa. O arquivo já está preparado: imprima em tamanho real (100%) e mantenha a opção de espelhar desativada.',
+    138
+  ), 55, 57, {lineHeightFactor: 1.3});
+
+  const steps = [
+    ['1. Imprima em papel transfer para tecido',
+      'Envie este PDF a uma papelaria ou gráfica que imprima em papel transfer, ou imprima em casa com papel compatível com sua impressora e com a cor e o tipo do tecido. Peça impressão em A4, em tamanho real (100%), sem ajuste à página.'],
+    ['2. Recorte a etiqueta',
+      'Corte a etiqueta de 3 × 4 cm pelo contorno marcado. A parte com as instruções fica com você.'],
+    ['3. Aplique na roupa',
+      'Escolha uma área lisa e visível. Siga as instruções do fabricante do papel transfer para posicionar a etiqueta, aplicar com o ferro e retirar o suporte. Use a temperatura e o tempo indicados na embalagem.'],
+    ['4. Confira o QR Code',
+      'No teste digital, peça a alguém para escanear o QR na tela com outro celular e tocar em Enviar no WhatsApp. Depois de aplicar na roupa, escaneie de novo para conferir a leitura. Quem encontrar a criança usa o próprio celular para avisar o responsável.']
+  ];
+  let y = 101;
+  for (const [heading, text] of steps) {
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(12);
+    pdf.text(heading, left, y);
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(11);
+    const lines = pdf.splitTextToSize(text, width);
+    pdf.text(lines, left, y + 6, {lineHeightFactor: 1.3});
+    y += 13 + lines.length * 5;
+  }
+
+  pdf.setFont('helvetica', 'bold');
+  pdf.setTextColor('#a50e4a');
+  pdf.textWithLink('Comprar o pacote de etiquetas', left, y + 2, {url: packageUrl});
+  pdf.textWithLink('Siga @acheietiquetas no Instagram', left, y + 10, {url: instagramUrl});
+}
+
 download.addEventListener('click', async () => {
   if (completed.hidden || download.disabled) return;
   const version = previewVersion;
@@ -175,7 +230,7 @@ download.addEventListener('click', async () => {
     context.drawImage(image, 0, 0);
 
     const pdf = new jsPDF({orientation: 'portrait', unit: 'mm', format: 'a4', compress: true});
-    pdf.addImage(mirrored, 'PNG', 90, 12, 30, 40);
+    addTransferGuide(pdf, mirrored);
     pdf.save('minha-etiqueta-achei-transfer.pdf');
     downloadStatus.textContent = 'PDF pronto. Imprima em 100%, sem espelhar novamente.';
   } catch {
