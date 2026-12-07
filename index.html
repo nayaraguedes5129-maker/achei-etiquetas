@@ -63,7 +63,18 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
 .step-icons svg{width:34px;height:34px;padding:5px;background:#e3f5ee;border-radius:9px}
 .product-views .access-showcase{grid-column:1/-1;width:100%;max-width:860px;justify-self:center}.product-views .access-showcase img{width:100%}
 @media(min-width:621px){.product-views{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
-.plan-options{margin-top:clamp(24px,5vw,52px)}.purchase-details{max-width:70ch;margin:1rem 0 0}.purchase-details dt{font-weight:800;color:var(--berry)}.purchase-details dd{margin:.3rem 0 0;color:var(--muted)}.purchase-details dt:not(:first-child){margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.plan-options{max-width:860px;margin:clamp(28px,5vw,52px) auto 0;padding:clamp(18px,4vw,34px);border:1px solid var(--line);border-radius:24px;background:#fff}
+.plan-options h2{font-size:clamp(1.65rem,3vw,2.3rem);margin:0 0 16px}
+.purchase-details{display:grid;gap:12px;margin:0}
+.purchase-details>div{padding:clamp(14px,2vw,20px);border:1px solid var(--line);border-radius:14px;background:#fff5f8}
+.purchase-details dt{color:var(--berry);font-size:1.12rem;font-weight:800}
+.purchase-details dd{margin:.35rem 0 0;color:var(--muted);font-size:.92rem}
+.plan-options .plan-checkout{min-height:48px;margin-top:18px;padding-inline:22px;background:var(--berry);color:#fff;box-shadow:none}
+.plan-options .plan-checkout:hover{background:var(--deep)}
+.plan-options .plan-tip{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:.83rem;color:var(--muted)}
+.plan-tip strong{color:var(--berry)}
+@media(min-width:620px){.purchase-details{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.plan-options .plan-checkout{width:100%;justify-content:center}}
 
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.2rem}
 .hero-actions .button{width:100%;max-width:480px;min-height:58px;justify-content:center;font-size:clamp(1rem,2.5vw,1.2rem)}
@@ -146,16 +157,20 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
 
   </div>
   <section class="plan-options" aria-labelledby="planos-titulo">
-    <h2 id="planos-titulo">O que está incluído na compra</h2>
+    <h2 id="planos-titulo">Escolha suas etiquetas</h2>
     <dl class="purchase-details">
-      <dt>Essencial</dt>
-      <dd>Pagamento único para criar até 14 etiquetas infantis com QR Code.</dd>
-      <dt>Adicional opcional: Plano Familiar</dt>
-      <dd>Ao comprar o Essencial, você pode acrescentar o Familiar para criar etiquetas ilimitadas e escolher figurinhas para crianças, adultos e idosos.</dd>
+      <div>
+        <dt>Essencial</dt>
+        <dd>Até 14 etiquetas infantis com QR Code. Pagamento único.</dd>
+      </div>
+      <div>
+        <dt>Plano Familiar</dt>
+        <dd>Adicional opcional no checkout. Libera etiquetas ilimitadas e figurinhas para crianças, adultos e idosos.</dd>
+      </div>
     </dl>
-    <a class="button" href="https://pay.hotmart.com/H107287018A?checkoutMode=10">Quero criar etiquetas para as roupas do meu filho</a>
+    <a class="button plan-checkout" href="https://pay.hotmart.com/H107287018A?checkoutMode=10">Comprar etiquetas</a>
+    <p class="plan-tip"><strong>Dica de aplicação.</strong> Escolha uma parte lisa da roupa para facilitar a leitura do QR Code.</p>
   </section>
-  <p class="application-note"><strong>Para uma boa leitura:</strong> escolha uma área lisa e plana da roupa, evite tecidos muito texturizados e teste o QR com a câmera antes de usar.</p>
 </div></section>
 <section class="offer" id="oferta"><div class="wrap narrow">
   <h2>Pronta para ver sua etiqueta funcionando?</h2>
