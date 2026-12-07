@@ -202,27 +202,41 @@ function addTransferGuide(pdf, image) {
     y += 13 + lines.length * 5;
   }
 
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(13);
+  pdf.text('Viu como é fácil criar sua etiqueta?', left, y);
+  pdf.setFont('helvetica', 'normal');
+  pdf.setFontSize(11);
+  pdf.text('Crie outras para as roupas do seu filho do mesmo jeito, com a sua mensagem.', left, y + 6);
+  y += 12;
+
   const buttonHeight = 19;
   const buttonWidth = (width - 4) / 2;
   pdf.setDrawColor('#805600');
   pdf.setFont('helvetica', 'bold');
   pdf.setFontSize(14);
   pdf.setTextColor('#382000');
-  for (const [index, title] of ['Quero mais etiquetas', 'Quero etiquetas ilimitadas'].entries()) {
+  const purchaseButtons = [
+    ['Quero até 14 etiquetas', 'R$ 29,90'],
+    ['Quero etiquetas ilimitadas', 'R$ 39,80']
+  ];
+  for (const [index, [title, amount]] of purchaseButtons.entries()) {
     const x = left + index * (buttonWidth + 4);
     pdf.setFillColor(index ? '#fff3bc' : '#ffda39');
     pdf.roundedRect(x, y, buttonWidth, buttonHeight, 3, 3, 'FD');
-    pdf.text(title, x + buttonWidth / 2, y + 12, {align: 'center'});
+    pdf.text(title, x + buttonWidth / 2, y + 8, {align: 'center'});
+    pdf.text(amount, x + buttonWidth / 2, y + 14, {align: 'center'});
     pdf.link(x, y, buttonWidth, buttonHeight, {url: packageUrl});
   }
 
   pdf.setFont('helvetica', 'normal');
   pdf.setFontSize(10);
-  pdf.text('Para etiquetas ilimitadas, marque o adicional Plano Familiar na Hotmart.', left, y + buttonHeight + 7);
+  pdf.text('Essencial: cerca de R$ 2,14 por etiqueta ao criar as 14.', left, y + buttonHeight + 6);
+  pdf.text('Ilimitadas e personalizadas: marque o adicional Plano Familiar de R$ 9,90 na Hotmart.', left, y + buttonHeight + 11);
   pdf.setFont('helvetica', 'bold');
   pdf.setFontSize(11);
   pdf.setTextColor('#a50e4a');
-  const iconY = y + buttonHeight + 13;
+  const iconY = y + buttonHeight + 17;
   const instagramText = 'Siga @acheietiquetas no Instagram';
   pdf.setDrawColor('#a50e4a');
   pdf.setFillColor('#a50e4a');
