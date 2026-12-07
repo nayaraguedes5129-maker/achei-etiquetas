@@ -98,11 +98,13 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
 @media(max-width:480px){.offer-actions .button{width:100%;justify-content:center}}
 
 .testimonials{background:#fce8ef}
-.testimonials-grid{display:grid;grid-template-columns:1fr;gap:clamp(12px,2.5vw,22px);max-width:850px;margin:1.2rem 0 .85rem}
-.testimonial{padding:clamp(14px,3vw,24px);border-radius:18px;border:1px solid #f0bfd1;background:#fff}
-.testimonial blockquote{color:var(--berry);font-size:clamp(1.05rem,2vw,1.25rem);font-weight:800;line-height:1.3;margin:0 0 14px}
-.testimonial-quote figcaption{color:var(--muted);font-size:.8rem}
-.testimonial img{height:auto;max-width:100%;border-radius:9px;border:1px solid #eddfdf}
+.testimonials h2{max-width:24ch}
+.testimonials-grid{display:grid;grid-template-columns:1fr;gap:clamp(12px,2.5vw,22px);max-width:900px;margin:1.3rem 0 1rem;align-items:start}
+.testimonial{display:flex;flex-direction:column;gap:14px;min-height:100%;padding:clamp(16px,3vw,26px);border-radius:18px;border:1px solid #f0bfd1;background:#fff}
+.testimonial blockquote{color:var(--berry);font-size:clamp(1.05rem,2vw,1.25rem);font-weight:800;line-height:1.42;margin:0}
+.testimonial figcaption{margin-top:auto;color:var(--muted);font-size:.8rem}
+.testimonial summary{color:var(--berry);font-weight:800;cursor:pointer}
+.testimonial img{height:auto;max-width:100%;margin-top:10px;border-radius:9px;border:1px solid #eddfdf}
 .testimonials-source{color:var(--berry);font-weight:800;text-underline-offset:4px}
 @media(min-width:660px){.testimonials-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:no-preference){
@@ -222,15 +224,19 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
   </section>
 </div></section>
 <section class="testimonials" id="depoimentos" aria-labelledby="depoimentos-titulo"><div class="wrap">
-  <h2 id="depoimentos-titulo">O que as mães contam depois de usar</h2>
+  <h2 id="depoimentos-titulo">Veja o que as mães dizem sobre as etiquetas</h2>
   <div class="testimonials-grid">
-    <figure class="testimonial testimonial-quote">
+    <figure class="testimonial">
       <blockquote>“Comprei a plataforma e achei tudo muito simples de usar. Consegui fazer as etiquetas aqui mesmo.”</blockquote>
-      <figcaption>Trecho de conversa publicada no destaque Depoimentos.</figcaption>
+      <figcaption>Relato publicado no Instagram da Achei Etiquetas</figcaption>
     </figure>
     <figure class="testimonial">
       <blockquote>“Tudo funcionou certinho, já coloquei nas roupas da minha filha.”</blockquote>
-      <img src="assets/depoimento-b.jpg" width="222" height="216" loading="lazy" alt="Conversa publicada no Instagram da Achei. A cliente diz que aplicou a etiqueta no uniforme, nas roupas de passeio e no biquíni.">
+      <figcaption>Relato publicado no Instagram da Achei Etiquetas</figcaption>
+      <details>
+        <summary>Ver conversa do WhatsApp</summary>
+        <img src="assets/depoimento-b.jpg" width="222" height="216" loading="lazy" alt="Conversa publicada no Instagram da Achei. A cliente diz que aplicou a etiqueta no uniforme, nas roupas de passeio e no biquíni.">
+      </details>
     </figure>
   </div>
   <a class="testimonials-source" href="https://www.instagram.com/stories/highlights/18130299661683202/">Ver os depoimentos no Instagram</a>
