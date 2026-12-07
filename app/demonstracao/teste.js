@@ -6,6 +6,7 @@ const result = document.getElementById('result');
 const error = document.getElementById('error');
 const qr = document.getElementById('qrcode');
 const checkout = document.getElementById('checkout');
+const familyCheckout = document.getElementById('checkout-family');
 const packageUrl = checkout.href;
 const instagramUrl = document.getElementById('trial-instagram').href;
 const completed = document.getElementById('trial-complete');
@@ -28,6 +29,7 @@ for (const parameter of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_conten
   if (value) checkoutUrl.searchParams.set(parameter, value);
 }
 checkout.href = checkoutUrl.href;
+familyCheckout.href = checkoutUrl.href;
 
 function showError(message, field) {
   error.textContent = message;
@@ -147,6 +149,7 @@ function trackPixel(eventName) {
 
 let trackedTrial = false;
 checkout.addEventListener('click', () => trackPixel('CliqueComprarEtiquetas'));
+familyCheckout.addEventListener('click', () => trackPixel('CliqueComprarEtiquetas'));
 
 function addTransferGuide(pdf, image) {
   const left = 17;
@@ -174,14 +177,12 @@ function addTransferGuide(pdf, image) {
   ), 55, 57, {lineHeightFactor: 1.3});
 
   const steps = [
-    ['1. Imprima em papel transfer para tecido',
-      'Envie este PDF a uma papelaria ou gráfica que imprima em papel transfer, ou imprima em casa com papel compatível com sua impressora e com a cor e o tipo do tecido. Peça impressão em A4, em tamanho real (100%), sem ajuste à página.'],
-    ['2. Recorte a etiqueta',
-      'Corte a etiqueta de 3 × 4 cm pelo contorno marcado. A parte com as instruções fica com você.'],
-    ['3. Aplique na roupa',
-      'Escolha uma área lisa e visível. Siga as instruções do fabricante do papel transfer para posicionar a etiqueta, aplicar com o ferro e retirar o suporte. Use a temperatura e o tempo indicados na embalagem.'],
-    ['4. Confira o QR Code',
-      'No teste digital, peça a alguém para escanear o QR na tela com outro celular e tocar em Enviar no WhatsApp. Depois de aplicar na roupa, escaneie de novo para conferir a leitura. Quem encontrar a criança usa o próprio celular para avisar o responsável.']
+    ['1. Imprima em papel transfer',
+      'Imprima em casa ou mande este PDF pelo WhatsApp para uma papelaria e peça para imprimir em papel transfer. Imprima em tamanho real (100%).'],
+    ['2. Recorte e aplique',
+      'Recorte pelo contorno e aplique com ferro na roupa do seu filho. Siga as instruções do papel transfer.'],
+    ['3. Teste o QR Code',
+      'Peça para alguém escanear o QR na tela com outro celular e enviar a mensagem pelo WhatsApp. Depois que aplicar na roupa, teste mais uma vez. Pronto!']
   ];
   let y = 101;
   for (const [heading, text] of steps) {
@@ -196,18 +197,26 @@ function addTransferGuide(pdf, image) {
   }
 
   const buttonHeight = 19;
-  pdf.setFillColor('#ffda39');
+  const buttonWidth = (width - 4) / 2;
   pdf.setDrawColor('#805600');
-  pdf.roundedRect(left, y, width, buttonHeight, 3, 3, 'FD');
   pdf.setFont('helvetica', 'bold');
-  pdf.setFontSize(15);
+  pdf.setFontSize(14);
   pdf.setTextColor('#382000');
-  pdf.text('Quero ter várias etiquetas para as roupas do meu filho', left + width / 2, y + 12, {align: 'center'});
-  pdf.link(left, y, width, buttonHeight, {url: packageUrl});
+  for (const [index, title] of ['Quero mais etiquetas', 'Quero etiquetas ilimitadas'].entries()) {
+    const x = left + index * (buttonWidth + 4);
+    pdf.setFillColor(index ? '#fff3bc' : '#ffda39');
+    pdf.roundedRect(x, y, buttonWidth, buttonHeight, 3, 3, 'FD');
+    pdf.text(title, x + buttonWidth / 2, y + 12, {align: 'center'});
+    pdf.link(x, y, buttonWidth, buttonHeight, {url: packageUrl});
+  }
 
+  pdf.setFont('helvetica', 'normal');
+  pdf.setFontSize(10);
+  pdf.text('Para etiquetas ilimitadas, marque o adicional Plano Familiar na Hotmart.', left, y + buttonHeight + 7);
+  pdf.setFont('helvetica', 'bold');
   pdf.setFontSize(11);
   pdf.setTextColor('#a50e4a');
-  const iconY = y + buttonHeight + 5;
+  const iconY = y + buttonHeight + 13;
   const instagramText = 'Siga @acheietiquetas no Instagram';
   pdf.setDrawColor('#a50e4a');
   pdf.setFillColor('#a50e4a');
