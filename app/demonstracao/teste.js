@@ -9,6 +9,9 @@ const checkout = document.getElementById('checkout');
 const stageAction = document.getElementById('stage-action');
 const completed = document.getElementById('trial-complete');
 const title = document.getElementById('result-title');
+const download = document.getElementById('download-trial');
+const downloadStatus = document.getElementById('download-status');
+let previewVersion = 0;
 const figureField = document.getElementById('f-figura');
 const printedMessage = document.getElementById('f-msg');
 const mascot = document.getElementById('label-mascot');
@@ -97,6 +100,8 @@ function updateLabelPreview() {
 }
 
 form.addEventListener('input', (event) => {
+  previewVersion++;
+  downloadStatus.textContent = '';
   updateLabelPreview();
   if (event.target === figureField || event.target === printedMessage || event.target === nameField) return;
   completed.hidden = true;
@@ -109,6 +114,8 @@ form.addEventListener('input', (event) => {
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
+  previewVersion++;
+  downloadStatus.textContent = '';
   error.hidden = true;
   const name = nameField.value.trim();
   const message = messageField.value.trim();
@@ -143,3 +150,39 @@ function trackPixel(eventName) {
 
 let trackedTrial = false;
 checkout.addEventListener('click', () => trackPixel('CliqueComprarEtiquetas'));
+
+download.addEventListener('click', async () => {
+  if (completed.hidden || download.disabled) return;
+  const version = previewVersion;
+  download.disabled = true;
+  downloadStatus.textContent = 'Preparando a etiqueta…';
+  try {
+    const {jsPDF} = window.jspdf || {};
+    if (!window.html2canvas || !jsPDF) throw new Error('Biblioteca de impressão indisponível');
+    await document.fonts.ready;
+    if (version !== previewVersion) return;
+    const image = await window.html2canvas(document.getElementById('label-card'), {
+      scale: 4, backgroundColor: '#ffffff', logging: false
+    });
+    if (version !== previewVersion) return;
+
+    const mirrored = document.createElement('canvas');
+    mirrored.width = image.width;
+    mirrored.height = image.height;
+    const context = mirrored.getContext('2d');
+    context.translate(mirrored.width, 0);
+    context.scale(-1, 1);
+    context.drawImage(image, 0, 0);
+
+    const pdf = new jsPDF({orientation: 'portrait', unit: 'mm', format: 'a4', compress: true});
+    pdf.addImage(mirrored, 'PNG', 90, 12, 30, 40);
+    pdf.save('minha-etiqueta-achei-transfer.pdf');
+    downloadStatus.textContent = 'PDF pronto. Imprima em 100%, sem espelhar novamente.';
+  } catch {
+    if (version === previewVersion) {
+      downloadStatus.textContent = 'Não foi possível baixar o PDF. Confira sua conexão e tente outra vez.';
+    }
+  } finally {
+    download.disabled = false;
+  }
+});

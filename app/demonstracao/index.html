@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
 <script defer src="teste.js"></script>
 <style>
   :root{--teal:#174a3a;--berry:#a50e4a;--ink:#382530;--line:#e8cbd8}
@@ -39,6 +41,9 @@
   .usage-steps{padding-left:1.25rem;margin:.7rem 0}
   .usage-steps li+li{margin-top:.45rem}
   #checkout{width:100%;}
+  #download-trial{width:100%;border:1px solid var(--berry);background:#fff;color:var(--berry)}
+  #download-trial:disabled{opacity:.65;cursor:wait}
+  .download-hint{margin-top:8px}
   .stage-action .button{margin-top:7px;background:#ffda39;color:#382000;border:2px solid #805600;animation:checkout-pulse 2.4s ease-in-out infinite}
   @keyframes checkout-pulse{50%{background:#fff09a;box-shadow:0 0 0 5px #d8930040}}
   @media(prefers-reduced-motion:reduce){.stage-action .button{animation:none}}
@@ -188,7 +193,10 @@
         <p><strong>Mensagem no WhatsApp</strong></p>
         <p id="message-preview"></p>
         <a id="qr-test" class="secondary" target="_blank" rel="noopener noreferrer">Abrir a mensagem no WhatsApp ↗</a>
-        <p class="hint">Para receber a mensagem, peça pra alguém escanear o QR com outro celular e tocar em Enviar.</p>
+        <p class="hint">Para receber a mensagem no seu celular, peça para alguém escanear o QR com outro aparelho e tocar em Enviar. Você pode fazer esse teste direto na tela.</p>
+        <button id="download-trial" class="button" type="button">Salvar minha etiqueta em PDF</button>
+        <p class="hint download-hint">O PDF tem uma etiqueta de 3 × 4 cm, já espelhada para papel transfer. Imprima em tamanho real (100%) e aplique seguindo as instruções do papel.</p>
+        <p id="download-status" class="hint" role="status"></p>
       </div>
     </section>
     <aside class="panel instructions" aria-labelledby="instructions-title">
@@ -200,11 +208,11 @@
       </div>
       <h2 id="instructions-title">Como funciona na roupa</h2>
       <ol class="usage-steps">
-        <li><strong>Imprima.</strong> Após a compra, baixe o PDF e imprima em tamanho real no papel transfer adequado ao tecido.</li>
+        <li><strong>Imprima.</strong> Baixe o PDF da etiqueta e imprima em tamanho real no papel transfer adequado ao tecido.</li>
         <li><strong>Aplique.</strong> Use o ferro seguindo as instruções do papel transfer e teste a leitura do QR depois de aplicar.</li>
         <li><strong>Receba o aviso.</strong> Se alguém encontrar seu filho, essa pessoa escaneia a etiqueta com a câmera do próprio celular e pode enviar a mensagem pelo WhatsApp. Seu filho pode usar a roupa com a etiqueta mesmo sem celular.</li>
       </ol>
-      <a id="how-it-works" class="secondary" href="../../#como">Quero entender melhor como funciona</a>
+      <a id="how-it-works" class="secondary" href="../../#aplicar">Ver como aplicar na roupa</a>
     </aside>
   </div>
   <noscript><p>Ative o JavaScript para testar o QR Code.</p></noscript>
