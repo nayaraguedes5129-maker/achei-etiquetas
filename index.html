@@ -97,16 +97,13 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
 @media(min-width:720px){.contact-demo{grid-template-columns:1.1fr .9fr}}
 @media(max-width:480px){.offer-actions .button{width:100%;justify-content:center}}
 
-.testimonials{background:#fce8ef}
-.testimonials h2{max-width:24ch}
-.testimonials-grid{display:grid;grid-template-columns:1fr;gap:clamp(12px,2.5vw,22px);max-width:900px;margin:1.3rem 0 1rem;align-items:start}
-.testimonial{display:flex;flex-direction:column;gap:14px;min-height:100%;padding:clamp(16px,3vw,26px);border-radius:18px;border:1px solid #f0bfd1;background:#fff}
-.testimonial blockquote{color:var(--berry);font-size:clamp(1.05rem,2vw,1.25rem);font-weight:800;line-height:1.42;margin:0}
-.testimonial figcaption{margin-top:auto;color:var(--muted);font-size:.8rem}
-.testimonial summary{color:var(--berry);font-weight:800;cursor:pointer}
-.testimonial img{height:auto;max-width:100%;margin-top:10px;border-radius:9px;border:1px solid #eddfdf}
-.testimonials-source{color:var(--berry);font-weight:800;text-underline-offset:4px}
-@media(min-width:660px){.testimonials-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.site-footer{padding:0}
+.site-footer>.wrap{padding-block:26px}
+.testimonials{background:#fce8ef;color:var(--ink);text-align:center;padding:clamp(28px,5vw,55px) 0}
+.testimonials .wrap{display:block}
+.testimonials-grid{display:grid;grid-template-columns:1fr;justify-content:center;justify-items:center;align-items:start;gap:18px;margin:1.25rem auto 0}
+.testimonials-grid img{height:auto;max-width:100%;border:1px solid #eddfdf;border-radius:12px}
+@media(min-width:660px){.testimonials-grid{grid-template-columns:auto auto}}
 @media(prefers-reduced-motion:no-preference){
   .contact-dot{animation:contact-signal 2.8s ease-out infinite}
   .offer-actions .offer-buy{transition:transform .18s ease,box-shadow .18s ease}
@@ -223,24 +220,6 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
     <p class="plan-tip"><strong>Dica de aplicação.</strong> Escolha uma parte lisa da roupa para facilitar a leitura do QR Code.</p>
   </section>
 </div></section>
-<section class="testimonials" id="depoimentos" aria-labelledby="depoimentos-titulo"><div class="wrap">
-  <h2 id="depoimentos-titulo">Veja o que as mães dizem sobre as etiquetas</h2>
-  <div class="testimonials-grid">
-    <figure class="testimonial">
-      <blockquote>“Comprei a plataforma e achei tudo muito simples de usar. Consegui fazer as etiquetas aqui mesmo.”</blockquote>
-      <figcaption>Relato publicado no Instagram da Achei Etiquetas</figcaption>
-    </figure>
-    <figure class="testimonial">
-      <blockquote>“Tudo funcionou certinho, já coloquei nas roupas da minha filha.”</blockquote>
-      <figcaption>Relato publicado no Instagram da Achei Etiquetas</figcaption>
-      <details>
-        <summary>Ver conversa do WhatsApp</summary>
-        <img src="assets/depoimento-b.jpg" width="222" height="216" loading="lazy" alt="Conversa publicada no Instagram da Achei. A cliente diz que aplicou a etiqueta no uniforme, nas roupas de passeio e no biquíni.">
-      </details>
-    </figure>
-  </div>
-  <a class="testimonials-source" href="https://www.instagram.com/stories/highlights/18130299661683202/">Ver os depoimentos no Instagram</a>
-</div></section>
 <section class="offer" id="oferta"><div class="wrap narrow">
   <h2>Crie a primeira etiqueta grátis</h2>
   <p>É grátis criar, testar e baixar a primeira. Gostou? Faça até 14 por R$ 29,90 ou escolha o Familiar com etiquetas ilimitadas e personalizadas por R$ 39,80.</p>
@@ -260,7 +239,16 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
 
 </div></section>
 </main>
-<footer><div class="wrap"><span>© Achei Etiquetas</span></div></footer>
+<footer class="site-footer">
+  <section class="testimonials" id="depoimentos" aria-labelledby="depoimentos-titulo"><div class="wrap">
+    <h2 id="depoimentos-titulo">Veja o que as outras mães dizem</h2>
+    <div class="testimonials-grid">
+      <img src="assets/depoimento-a.jpg" width="359" height="428" loading="lazy" alt="Conversa de WhatsApp em que a mãe conta que criou, imprimiu e aplicou as etiquetas nas roupas da filha.">
+      <img src="assets/depoimento-b.jpg" width="222" height="216" loading="lazy" alt="Conversa de WhatsApp em que a mãe conta que usou as etiquetas no uniforme, nas roupas de passeio e no biquíni da filha.">
+    </div>
+  </div></section>
+  <div class="wrap"><span>© Achei Etiquetas</span></div>
+</footer>
 <script>
   const visit = new URLSearchParams(window.location.search);
   const campaignParameters = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'sck', 'fbclid'];
