@@ -10,6 +10,7 @@ const familyCheckout = document.getElementById('checkout-family');
 const packageUrl = checkout.href;
 const instagramUrl = document.getElementById('trial-instagram').href;
 const completed = document.getElementById('trial-complete');
+const purchaseOptions = document.getElementById('purchase-options');
 const title = document.getElementById('result-title');
 const download = document.getElementById('download-trial');
 const downloadStatus = document.getElementById('download-status');
@@ -106,6 +107,7 @@ form.addEventListener('input', (event) => {
   updateLabelPreview();
   if (event.target === figureField || event.target === printedMessage || event.target === nameField) return;
   completed.hidden = true;
+  purchaseOptions.hidden = true;
   title.textContent = 'Prévia da sua etiqueta';
   error.hidden = true;
   qr.textContent = 'Seu QR Code vai aparecer aqui';
@@ -135,6 +137,7 @@ form.addEventListener('submit', (event) => {
   document.getElementById('message-preview').textContent = message;
   document.getElementById('qr-test').href = url;
   completed.hidden = false;
+  purchaseOptions.hidden = false;
   if (!trackedTrial) {
     trackPixel('EtiquetaTesteGerada');
     trackedTrial = true;
