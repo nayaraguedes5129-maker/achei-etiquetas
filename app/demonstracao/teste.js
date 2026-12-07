@@ -15,6 +15,7 @@ const title = document.getElementById('result-title');
 const download = document.getElementById('download-trial');
 const downloadStatus = document.getElementById('download-status');
 let previewVersion = 0;
+let downloading = false;
 const figureField = document.getElementById('f-figura');
 const printedMessage = document.getElementById('f-msg');
 const mascot = document.getElementById('label-mascot');
@@ -107,6 +108,7 @@ form.addEventListener('input', (event) => {
   updateLabelPreview();
   if (event.target === figureField || event.target === printedMessage || event.target === nameField) return;
   completed.hidden = true;
+  download.disabled = true;
   purchaseOptions.hidden = true;
   title.textContent = 'Prévia da sua etiqueta';
   error.hidden = true;
@@ -137,6 +139,7 @@ form.addEventListener('submit', (event) => {
   document.getElementById('message-preview').textContent = message;
   document.getElementById('qr-test').href = url;
   completed.hidden = false;
+  download.disabled = downloading;
   purchaseOptions.hidden = false;
   if (!trackedTrial) {
     trackPixel('EtiquetaTesteGerada');
@@ -183,9 +186,9 @@ function addTransferGuide(pdf, image) {
     ['1. Imprima em papel transfer',
       'Imprima em casa ou mande este PDF pelo WhatsApp para uma papelaria e peça para imprimir em papel transfer. Imprima em tamanho real (100%).'],
     ['2. Recorte e aplique',
-      'Recorte pelo contorno e aplique com ferro na roupa do seu filho. Siga as instruções do papel transfer.'],
-    ['3. Teste o QR Code',
-      'Peça para alguém escanear o QR na tela com outro celular e enviar a mensagem pelo WhatsApp. Depois que aplicar na roupa, teste mais uma vez. Pronto!']
+      'Recorte pelo contorno e aplique com ferro na roupa do seu filho, seguindo as instruções do papel transfer.'],
+    ['Pronto!',
+      'Quem encontrar seu filho pode escanear a etiqueta na roupa e avisar você pelo WhatsApp.']
   ];
   let y = 101;
   for (const [heading, text] of steps) {
@@ -233,6 +236,7 @@ function addTransferGuide(pdf, image) {
 download.addEventListener('click', async () => {
   if (completed.hidden || download.disabled) return;
   const version = previewVersion;
+  downloading = true;
   download.disabled = true;
   downloadStatus.textContent = 'Preparando a etiqueta…';
   try {
@@ -262,6 +266,7 @@ download.addEventListener('click', async () => {
       downloadStatus.textContent = 'Não foi possível baixar o PDF. Confira sua conexão e tente outra vez.';
     }
   } finally {
-    download.disabled = false;
+    downloading = false;
+    download.disabled = completed.hidden;
   }
 });

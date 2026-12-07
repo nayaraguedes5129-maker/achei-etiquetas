@@ -10,7 +10,7 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
-<script defer src="teste.js?v=teste-gratis-primeiro"></script>
+<script defer src="teste.js?v=baixar-e-aplicar"></script>
 <style>
   :root{--teal:#174a3a;--berry:#a50e4a;--ink:#382530;--line:#e8cbd8}
   *{box-sizing:border-box}
@@ -47,7 +47,7 @@
   #checkout{display:flex;width:100%;min-height:76px;justify-content:center;align-items:center;padding:14px 12px;font-size:clamp(1.18rem,2vw,1.5rem);line-height:1.2;box-shadow:0 4px 0 #805600;}
   #checkout-family{width:100%;margin-top:14px;background:#fff3bc;animation:none}
   #download-trial{display:block;width:100%;min-height:76px;margin-top:12px;padding:14px 12px;font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.2;box-shadow:0 4px 0 #6e0b36}
-  #download-trial:disabled{opacity:.65;cursor:wait}
+  #download-trial:disabled{opacity:.65;cursor:not-allowed;box-shadow:none}
   .download-hint{margin-top:8px}
   .stage-action .button{margin-top:7px;background:#ffda39;color:#382000;border:2px solid #805600;animation:checkout-pulse 2.4s ease-in-out infinite}
   @keyframes checkout-pulse{50%{background:#fff09a;box-shadow:0 0 0 5px #d8930040}}
@@ -195,8 +195,8 @@
             <div class="label-brand">@acheietiquetas</div>
           </div>
       </div>
+      <button id="download-trial" class="button" type="button" disabled>Quero baixar minha etiqueta gratuitamente</button>
       <div id="trial-complete" hidden>
-        <button id="download-trial" class="button" type="button">Quero baixar minha etiqueta gratuitamente</button>
         <p class="hint download-hint">PDF grátis. Imprima em papel transfer ou envie o arquivo pelo WhatsApp para uma papelaria.</p>
         <p id="download-status" class="hint" role="status"></p>
         <p><strong>Mensagem no WhatsApp</strong></p>
