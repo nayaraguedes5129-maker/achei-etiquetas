@@ -217,8 +217,8 @@ function addTransferGuide(pdf, image) {
   pdf.setFontSize(14);
   pdf.setTextColor('#382000');
   const purchaseButtons = [
-    ['Quero até 14 etiquetas', 'R$ 29,90'],
-    ['Quero etiquetas ilimitadas', 'R$ 39,80']
+    ['Quero até 14 etiquetas', 'R$ 14,90'],
+    ['Quero etiquetas ilimitadas', 'R$ 24,80']
   ];
   for (const [index, [title, amount]] of purchaseButtons.entries()) {
     const x = left + index * (buttonWidth + 4);
@@ -231,7 +231,7 @@ function addTransferGuide(pdf, image) {
 
   pdf.setFont('helvetica', 'normal');
   pdf.setFontSize(10);
-  pdf.text('Essencial: cerca de R$ 2,14 por etiqueta ao criar as 14.', left, y + buttonHeight + 6);
+  pdf.text('Essencial: cerca de R$ 1,06 por etiqueta ao criar as 14.', left, y + buttonHeight + 6);
   pdf.text('Ilimitadas e personalizadas: marque o adicional Plano Familiar de R$ 9,90 na Hotmart.', left, y + buttonHeight + 11);
   pdf.setFont('helvetica', 'bold');
   pdf.setFontSize(11);
