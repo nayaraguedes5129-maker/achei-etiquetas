@@ -348,6 +348,10 @@
         </div>
         <button class="btn btn-secondary" id="btn-sheet">Baixar folha A4 (PDF)</button>
         <p class="print-note" id="download-note" role="status">O arquivo já está espelhado para transfer. Imprima em 100% (tamanho real), sem ajustar à página nem espelhar novamente.</p>
+        <details class="print-note" open><summary><strong>Onde encontro meu PDF?</strong></summary>
+        <p><b>Android</b> · Abra Arquivos ou Meus Arquivos e entre em Downloads.</p>
+        <p><b>iPhone</b> · Se o PDF abrir na tela, toque em Compartilhar e em Salvar em Arquivos. Escolha a pasta e toque em Salvar. No app Arquivos, procure na pasta escolhida ou em Downloads.</p>
+        <p>Pesquise por <b>achei-etiquetas</b>. Para enviar pelo WhatsApp, abra o PDF salvo, toque em Compartilhar e escolha uma conversa de confiança. Não é preciso gerar outra folha.</p></details>
       </div>
     </div>
   </div>
@@ -893,7 +897,21 @@ $('btn-sheet').addEventListener('click', async ()=>{
     const url=URL.createObjectURL(blob);
     saveDataUrl(url,'achei-etiquetas-'+qty+'un'+(mirrored?'-espelhada':'')+'.pdf');
     setTimeout(()=>URL.revokeObjectURL(url),60000);
-    $('download-note').textContent = 'PDF espelhado baixado! Imprima em tamanho real (100%), sem espelhar novamente. Teste a leitura após aplicar.';
+    $('download-note').textContent = 'PDF pronto. Procure por achei-etiquetas nos downloads do navegador. Se abrir na tela, salve uma cópia. Imprima em tamanho real (100%), sem espelhar novamente. Teste a leitura após aplicar.';
+    if (navigator.share && navigator.canShare && typeof File === 'function') {
+      const file = new File([blob],'achei-etiquetas-'+qty+'un'+(mirrored?'-espelhada':'')+'.pdf',{type:'application/pdf'});
+      if (navigator.canShare({files:[file]})) {
+        const share = document.createElement('button');
+        share.type='button';
+        share.textContent='Compartilhar último PDF pelo WhatsApp';
+        share.style.cssText='display:block;margin:12px auto;padding:12px;border:0;border-radius:12px;background:#126443;color:white;font-weight:bold;white-space:normal';
+        share.onclick=async()=>{
+          try { await navigator.share({files:[file]}); }
+          catch(e) { if(e.name!=='AbortError') share.replaceWith('Abra o WhatsApp e anexe o PDF salvo como Documento.'); }
+        };
+        $('download-note').append(share,'Escolha WhatsApp e a conversa. Você pode enviar para você.');
+      }
+    }
   } catch(e) {
     $('download-note').textContent = e.message || 'Não foi possível gerar o PDF. Confira sua conexão e tente novamente.';
   } finally {setBusy(false);}
