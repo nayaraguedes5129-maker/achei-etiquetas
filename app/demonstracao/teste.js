@@ -168,23 +168,21 @@ function addTransferGuide(pdf, image) {
   pdf.setFontSize(13);
   pdf.text('Sua etiqueta de teste e manual de aplicação', left, 32);
 
-  pdf.addImage(image, 'PNG', left, 44, 30, 40);
-  pdf.setDrawColor('#ad8e9f');
-  pdf.setLineDashPattern([1, 1], 0);
-  pdf.rect(left - 0.6, 43.4, 31.2, 41.2);
-  pdf.setLineDashPattern([], 0);
-
-  pdf.text('Por que a etiqueta está espelhada?', 55, 50);
+  pdf.setFillColor('#fff3bc');
+  pdf.roundedRect(left, 40, width, 18, 3, 3, 'F');
+  pdf.setFontSize(13);
+  pdf.text('Imprima somente a página 2 deste PDF em papel transfer.', left + 5, 51);
+  pdf.text('Por que a etiqueta está espelhada?', left, 70);
   pdf.setFont('helvetica', 'normal');
   pdf.setFontSize(11);
   pdf.text(pdf.splitTextToSize(
     'Ao transferir a imagem para o tecido, a etiqueta fica na posição certa. O arquivo já está preparado: imprima em tamanho real (100%) e mantenha a opção de espelhar desativada.',
-    138
-  ), 55, 57, {lineHeightFactor: 1.3});
+    width
+  ), left, 77, {lineHeightFactor: 1.3});
 
   const steps = [
-    ['1. Imprima em papel transfer',
-      'Imprima em casa ou mande este PDF pelo WhatsApp para uma papelaria e peça para imprimir em papel transfer. Imprima em tamanho real (100%).'],
+    ['1. Selecione apenas a página 2',
+      'Imprima em casa ou mande este PDF pelo WhatsApp para uma papelaria e peça para imprimir somente a página 2 em papel transfer. Imprima em tamanho real (100%).'],
     ['2. Recorte e aplique',
       'Recorte pelo contorno e aplique com ferro na roupa do seu filho, seguindo as instruções do papel transfer.'],
     ['Pronto!',
@@ -247,6 +245,16 @@ function addTransferGuide(pdf, image) {
   pdf.link(left, iconY - 1, 8 + pdf.getTextWidth(instagramText), 8, {url: instagramUrl});
 }
 
+const helpPDF = document.createElement('section');
+helpPDF.style.cssText = 'text-align:left;padding:16px;margin:12px auto;background:#fff7dd;color:#43283a;border-radius:16px;line-height:1.5;font-size:15px;max-width:520px;overflow-wrap:anywhere';
+helpPDF.innerHTML = '<strong>Imprima somente a página 2 em papel transfer.</strong> A página 1 traz as instruções. Use tamanho real (100%) e não espelhe novamente.<hr><strong>Onde encontro o PDF?</strong><p><b>Android</b> · Abra Arquivos ou Meus Arquivos e toque em Downloads.</p><p><b>iPhone</b> · Se abrir uma prévia, toque em Compartilhar, depois em Salvar em Arquivos. Escolha a pasta e toque em Salvar. Para encontrar depois, abra Arquivos e procure nessa pasta ou em Downloads.</p><b>Nome do arquivo</b><br>minha-etiqueta-achei-transfer.pdf<p>Para enviar à papelaria, abra o PDF e toque em Compartilhar. Escolha WhatsApp e peça a impressão apenas da página 2. Compartilhe só com quem você confia.</p>';
+downloadStatus.after(helpPDF);
+familyCheckout.textContent = 'Quero o Plano Familiar por R$ 24,80';
+const familyNote = document.createElement('div');
+familyNote.style.cssText = 'font-weight:bold;padding:10px;line-height:1.45';
+familyNote.textContent = 'Na Hotmart, o total começa em R$ 14,90. Toque em Adicionar produto no Plano Familiar (+ R$ 9,90) e confira o total de R$ 24,80 antes de pagar.';
+familyCheckout.before(familyNote);
+
 download.addEventListener('click', async () => {
   if (completed.hidden || download.disabled) return;
   const version = previewVersion;
@@ -273,8 +281,24 @@ download.addEventListener('click', async () => {
 
     const pdf = new jsPDF({orientation: 'portrait', unit: 'mm', format: 'a4', compress: true});
     addTransferGuide(pdf, mirrored);
-    pdf.save('minha-etiqueta-achei-transfer.pdf');
-    downloadStatus.textContent = 'PDF pronto. Imprima em 100%, sem espelhar novamente.';
+    pdf.addPage('a4', 'portrait');
+    pdf.addImage(mirrored, 'PNG', 17, 17, 30, 40);
+    const filename = 'minha-etiqueta-achei-transfer.pdf';
+    const file = new File([pdf.output('blob')], filename, {type:'application/pdf'});
+    pdf.save(filename);
+    downloadStatus.textContent = 'Procure ' + filename + ' nos downloads do navegador. Se o PDF abriu na tela, salve uma cópia antes de fechar.';
+    if (navigator.share && navigator.canShare?.({files:[file]})) {
+      const share = document.createElement('button');
+      share.type = 'button';
+      share.textContent = 'Compartilhar PDF pelo WhatsApp';
+      share.style.cssText = 'display:block;margin:12px auto;padding:12px 16px;border:0;border-radius:12px;background:#126443;color:white;font-weight:bold;cursor:pointer;white-space:normal';
+      share.onclick = async () => {
+        if (version !== previewVersion || completed.hidden) return;
+        try { await navigator.share({files:[file]}); }
+        catch (err) { if (err.name !== 'AbortError') share.replaceWith('No WhatsApp, abra a conversa e anexe o PDF como Documento.'); }
+      };
+      downloadStatus.append(share, 'Escolha WhatsApp e a conversa. Para guardar, envie para você.');
+    }
   } catch {
     if (version === previewVersion) {
       downloadStatus.textContent = 'Não foi possível baixar o PDF. Confira sua conexão e tente outra vez.';
