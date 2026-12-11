@@ -166,7 +166,9 @@ function addTransferGuide(pdf, image) {
   pdf.text('Achei Etiquetas', left, 23);
   pdf.setTextColor('#382530');
   pdf.setFontSize(13);
-  pdf.text('Sua etiqueta de teste e manual de aplicação', left, 32);
+  pdf.text('Sua etiqueta está logo abaixo, na página 2.', left, 31);
+  pdf.setFontSize(11);
+  pdf.text('Antes de imprimir, leia estas informações importantes.', left, 37);
 
   pdf.setFillColor('#fff3bc');
   pdf.roundedRect(left, 40, width, 18, 3, 3, 'F');
