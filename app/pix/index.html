@@ -205,6 +205,21 @@
   .safety-box h3{font-family:'Fredoka',sans-serif;font-size:15px;color:var(--terracota-dark);margin:0 0 10px;}
   .safety-box ul{margin:0;padding-left:18px;}
   .safety-box li{font-size:13.5px;color:#613B48;line-height:1.65;}
+
+.label-card{background:#fffcf5;border:4px solid #d9af98;border-radius:22px;padding:2px 5px;grid-template-rows:29px 23px 168px 20px 12px;gap:2px}
+.label-logo-text .achei{color:#23413b;font-size:19px}
+.label-logo-text .etiquetas{color:#785a48;font-size:7px;letter-spacing:1.8px}
+.label-bear{width:29px;height:29px;flex-basis:29px;transform:rotate(-9deg)}
+.label-sparkle{right:14px;top:5px;width:17px;height:17px}
+.label-name{background:#eee7d8;color:#422d22;border-radius:14px;height:23px}
+.label-name span{line-height:1}
+.label-name-heart path,.label-msg-heart path{fill:#ca8874}
+.label-qr{background:white}
+.label-msg{background:#ffded3;color:#412d21;height:20px;font-size:9px;border-radius:12px;font-weight:800}
+.label-brand{color:#46352b;line-height:12px}
+.label-brand:before,.label-brand:after{content:'♥';color:#ce8c78;margin:0 9px}
+#qrcode,#qrcode canvas{width:168px;height:168px}
+.bear #label-mascot{display:none}.bear:after{content:"♥";color:#cc8978;font-size:15px}
 </style>
 </head>
 <body>
@@ -299,7 +314,7 @@
                 </svg>
                 <div class="label-logo-text"><span class="achei">Achei</span><span class="etiquetas">ETIQUETAS</span></div>
               </div>
-              <svg class="label-sparkle" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l1.7 7.3L21 11l-7.3 1.7L12 20l-1.7-7.3L3 11l7.3-1.7L12 2z" fill="#C2185B"/></svg>
+              <svg class="label-sparkle" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 12L7 2M10 15L20 6M14 21L23 18" stroke="#c99c82" stroke-width="3" stroke-linecap="round"/></svg>
             </div>
             <div class="label-name" id="prev-nome"><span>Nome da criança</span>
               <svg id="label-mascot" class="label-figure" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -713,7 +728,8 @@ function buildWhatsAppLink(){
 function renderPreview(){
   const d = getFormData();
   $('prev-nome').querySelector('span').textContent = d.nome || (usage.family?'Nome do familiar':'Nome da criança');
-  $('prev-nome').style.fontSize = d.nome.length > 22 ? '11px' : '13px';
+  $('prev-nome').style.fontSize = d.nome.length > 20 ? '10px' : d.nome.length && d.nome.length <= 9 ? '18px' : '13px';
+  $('prev-nome').classList.toggle('bear',familyFigure()==='urso');
   $('prev-msg').querySelector('span').textContent = d.msg || defaultMessage();
   drawMascot();
   const valid = validForm();
