@@ -15,7 +15,15 @@ const title = document.getElementById('result-title');
 const download = document.getElementById('download-trial');
 const downloadStatus = document.getElementById('download-status');
 let previewVersion = 0;
-let downloading = false;
+const delivery=document.getElementById('delivery'),openPdf=document.getElementById('openpdf'),sendPdf=document.getElementById('sendpdf'),tip=document.getElementById('pdf-tip');
+let blobUrl;
+function resetPdf(){
+  if(blobUrl)URL.revokeObjectURL(blobUrl);
+  blobUrl=null;
+  delivery.hidden=download.hidden=openPdf.hidden=sendPdf.hidden=tip.hidden=true;
+  sendPdf.onclick=download.onclick=openPdf.onclick=null;
+  download.removeAttribute('href');openPdf.removeAttribute('href');
+}
 const figureField = document.getElementById('f-figura');
 const printedMessage = document.getElementById('f-msg');
 const mascot = document.getElementById('label-mascot');
@@ -129,9 +137,9 @@ form.addEventListener('input', (event) => {
   previewVersion++;
   downloadStatus.textContent = '';
   updateLabelPreview();
-  if (event.target === figureField || event.target === printedMessage || event.target === nameField) return;
+  resetPdf();
   completed.hidden = true;
-  download.disabled = true;
+
   purchaseOptions.hidden = true;
   title.textContent = 'Prévia da sua etiqueta';
   error.hidden = true;
@@ -162,14 +170,14 @@ form.addEventListener('submit', (event) => {
   document.getElementById('message-preview').textContent = message;
   document.getElementById('qr-test').href = url;
   completed.hidden = false;
-  download.disabled = downloading;
+  resetPdf();
   startOffer();purchaseOptions.hidden = false;
   if (!trackedTrial) {
     trackPixel('EtiquetaTesteGerada');
     trackedTrial = true;
   }
   title.textContent = 'Sua etiqueta de teste está pronta';
-  result.focus();
+  preparePdf();
 });
 
 function trackPixel(eventName) {
@@ -273,20 +281,22 @@ function addTransferGuide(pdf, image) {
 const helpPDF = document.createElement('section');
 helpPDF.style.cssText = 'text-align:left;padding:16px;margin:12px auto;background:#fff7dd;color:#43283a;border-radius:16px;line-height:1.5;font-size:15px;max-width:520px;overflow-wrap:anywhere';
 helpPDF.innerHTML = '<strong>Imprima somente a página 2 em papel transfer.</strong> A página 1 traz as instruções. Use tamanho real (100%) e não espelhe novamente.<hr><strong>Onde encontro o PDF?</strong><p><b>Android</b> · Abra Arquivos ou Meus Arquivos e toque em Downloads.</p><p><b>iPhone</b> · Se abrir uma prévia, toque em Compartilhar, depois em Salvar em Arquivos. Escolha a pasta e toque em Salvar. Para encontrar depois, abra Arquivos e procure nessa pasta ou em Downloads.</p><b>Nome do arquivo</b><br>minha-etiqueta-achei-transfer.pdf<p>Para enviar à papelaria, abra o PDF e toque em Compartilhar. Escolha WhatsApp e peça a impressão apenas da página 2. Compartilhe só com quem você confia.</p>';
-downloadStatus.after(helpPDF);
+completed.prepend(helpPDF);
 
 
-download.addEventListener('click', async () => {
-  if (completed.hidden || download.disabled) return;
-  const version = previewVersion;
-  downloading = true;
-  download.disabled = true;
-  downloadStatus.textContent = 'Preparando a etiqueta…';
+async function preparePdf(){
+  const version=previewVersion;
+  delivery.hidden=false;
+  downloadStatus.textContent='Preparando seu PDF…';
+  delivery.focus({preventScroll:true});
+  delivery.scrollIntoView({block:'center'});
   try {
     const sample = JSON.stringify([nameField.value.trim(),document.getElementById('qr-test').href,figureField.value,printedMessage.value.trim()]);
     const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(sample)))).join('-');
-    const key='achei-sample-v1';
-    const previous=localStorage.getItem(key);
+    if(version!==previewVersion)return;
+    const key='achei-sample-v2';
+    let previous;
+    try{previous=localStorage.getItem(key)}catch{}
     if(previous && previous!==hash){
       downloadStatus.textContent='Você já baixou a amostra neste navegador. Use os mesmos dados e desenho para repetir o download ou escolha um plano para criar outras etiquetas.';
       return;
@@ -313,29 +323,25 @@ download.addEventListener('click', async () => {
     pdf.addPage('a4', 'portrait');
     pdf.addImage(mirrored, 'PNG', 17, 17, 30, 40);
     const filename = 'minha-etiqueta-achei-transfer.pdf';
-    const file = new File([pdf.output('blob')], filename, {type:'application/pdf'});
+    const blob=pdf.output('blob');
     if(version!==previewVersion)return;
-    pdf.save(filename);
-    localStorage.setItem(key,hash);
-    downloadStatus.textContent = 'Procure ' + filename + ' nos downloads do navegador. Se o PDF abriu na tela, salve uma cópia antes de fechar.';
-    if (navigator.share && navigator.canShare?.({files:[file]})) {
-      const share = document.createElement('button');
-      share.type = 'button';
-      share.textContent = 'Compartilhar PDF pelo WhatsApp';
-      share.style.cssText = 'display:block;margin:12px auto;padding:12px 16px;border:0;border-radius:12px;background:#126443;color:white;font-weight:bold;cursor:pointer;white-space:normal';
-      share.onclick = async () => {
-        if (version !== previewVersion || completed.hidden) return;
-        try { await navigator.share({files:[file]}); }
-        catch (err) { if (err.name !== 'AbortError') share.replaceWith('No WhatsApp, abra a conversa e anexe o PDF como Documento.'); }
-      };
-      downloadStatus.append(share, 'Escolha WhatsApp e a conversa. Para guardar, envie para você.');
+    blobUrl=URL.createObjectURL(blob);
+    download.href=openPdf.href=blobUrl;
+    download.hidden=openPdf.hidden=tip.hidden=false;
+    downloadStatus.textContent='Seu PDF está pronto!';
+    function remember(){try{localStorage.setItem(key,hash)}catch{}}
+    download.onclick=openPdf.onclick=remember;
+    if(window.File && navigator.share && navigator.canShare){
+      const file=new File([blob],filename,{type:'application/pdf'});
+      if(navigator.canShare({files:[file]})){
+        sendPdf.hidden=false;
+        sendPdf.onclick=async()=>{
+          try{await navigator.share({files:[file]});remember()}
+          catch(err){if(err.name!=='AbortError')downloadStatus.textContent='Baixe o PDF e anexe como Documento no WhatsApp.'}
+        };
+      }
     }
-  } catch {
-    if (version === previewVersion) {
-      downloadStatus.textContent = 'Não foi possível baixar o PDF. Confira sua conexão e tente outra vez.';
-    }
-  } finally {
-    downloading = false;
-    download.disabled = completed.hidden;
+  }catch{
+    if(version===previewVersion && !blobUrl)downloadStatus.textContent='Não foi possível preparar o PDF. Abra esta página no Chrome ou Safari e toque em Gerar novamente.';
   }
-});
+}

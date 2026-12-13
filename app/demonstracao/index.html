@@ -10,7 +10,7 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
-<script defer src="teste.js?v=pix02"></script>
+<script defer src="teste.js?v=pdf03"></script>
 <style>
   :root{--teal:#174a3a;--berry:#a50e4a;--ink:#382530;--line:#e8cbd8}
   *{box-sizing:border-box}
@@ -91,6 +91,12 @@
   .label-msg span{overflow-wrap:anywhere;min-width:0;}
   .label-msg-heart{width:8px;height:8px;flex:0 0 8px;margin:0 2px;}
 
+#trial-form .wa{display:flex;align-items:center;justify-content:center;gap:10px;background:#08794d;width:100%;color:white;line-height:1.25;min-height:56px}
+#trial-form button[type=submit]{width:100%;min-height:56px}
+#delivery{scroll-margin-top:18px;margin-top:12px;text-align:center}
+#delivery [hidden],#delivery[hidden]{display:none!important}
+#delivery a.button{box-sizing:border-box}
+#openpdf{display:block;text-decoration:underline;font-weight:800;color:#93204c;margin:16px auto}
 </style>
 <script>
   if (!window.fbq) {
@@ -148,7 +154,15 @@
         <label for="f-msg">Frase impressa na etiqueta</label>
         <input id="f-msg" maxlength="40" value="Escaneie para avisar meu responsável">
       </div>
+      <a class="button wa" href="https://wa.me/?text=Uma%20etiqueta%20gr%C3%A1tis%20para%20voc%C3%AA!%20Crie%20e%20baixe%20a%20sua%20aqui%20https%3A%2F%2Facheietiquetas.com.br%2Fapp%2Fdemonstracao%2F%3Fcampanha%3Dpresente" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="currentColor" style="flex:none"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3.8 17.1a10 10 0 1 1 3.3 3.1L2 21.7z"/><path d="M8 6.6c.5-.2 1-.1 1.2.4l1 2.3c.3.7-.7 1.3-1 1.8.8 1.6 2 2.7 3.8 3.4l1.2-1.4c.3-.3.6-.2 1-.1l2.2 1.1c.6.3.2 1.7-.2 2.2-1 1.2-2.5 1.4-4.4.6-3.2-1.2-6.4-4.6-6.6-7.2-.1-1.3.8-2.8 1.8-3.1Z"/></svg> Presentear outra mãe pelo WhatsApp</a>
       <button type="submit" class="button">Gerar minha etiqueta grátis</button>
+      <div id="delivery" hidden tabindex="-1">
+        <p id="download-status" role="status"></p>
+        <a id="download-trial" hidden class="button" download="minha-etiqueta-achei-transfer.pdf">↓ Baixar minha etiqueta em PDF</a>
+        <button id="sendpdf" class="button wa" hidden type="button"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="currentColor" style="flex:none"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3.8 17.1a10 10 0 1 1 3.3 3.1L2 21.7z"/><path d="M8 6.6c.5-.2 1-.1 1.2.4l1 2.3c.3.7-.7 1.3-1 1.8.8 1.6 2 2.7 3.8 3.4l1.2-1.4c.3-.3.6-.2 1-.1l2.2 1.1c.6.3.2 1.7-.2 2.2-1 1.2-2.5 1.4-4.4.6-3.2-1.2-6.4-4.6-6.6-7.2-.1-1.3.8-2.8 1.8-3.1Z"/></svg> Compartilhar meu PDF</button>
+        <a id="openpdf" hidden target="_blank" rel="noopener">Abrir PDF em outra aba</a>
+        <p id="pdf-tip" class="hint" hidden>Se o download não começar, abra o PDF e use Salvar ou Compartilhar. No WhatsApp, anexe como Documento. Imprima apenas a página 2.</p>
+      </div>
       <p class="hint">Confira os dados antes de baixar. Uma arte grátis por navegador. Você pode baixar a mesma arte novamente.</p>
       <p id="error" class="error" role="alert" hidden></p>
     </form>
@@ -195,13 +209,11 @@
             <div class="label-brand">@acheietiquetas</div>
           </div>
       </div>
-      <button id="download-trial" class="button" type="button" disabled>Quero baixar minha etiqueta gratuitamente</button>
       <div id="trial-complete" hidden>
         <p class="hint download-hint">PDF grátis. Imprima em papel transfer ou envie o arquivo pelo WhatsApp para uma papelaria.</p>
-        <p id="download-status" class="hint" role="status"></p>
         <p><strong>Mensagem no WhatsApp</strong></p>
         <p id="message-preview"></p>
-        <a id="qr-test" class="secondary" target="_blank" rel="noopener noreferrer">Abrir a mensagem no WhatsApp ↗</a>
+        <a id="qr-test" class="secondary" target="_blank" rel="noopener noreferrer">Testar o QR no WhatsApp ↗</a>
         <p class="hint">Para receber a mensagem no seu celular, peça para alguém escanear o QR com outro aparelho e tocar em Enviar. Você pode fazer esse teste direto na tela.</p>
         <a id="trial-instagram" class="secondary" href="https://www.instagram.com/acheietiquetas/" target="_blank" rel="noopener noreferrer">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
@@ -225,7 +237,7 @@
 <a id="checkout-family" class="button" style="background:#126443;border-color:#126443;color:white" target="_blank" rel="noopener noreferrer">Familiar</a>
 <p>Crie quantas quiser, com mais desenhos para toda a família.</p>
 <details><summary>Como funcionam os preços?</summary><p>Essencial e Familiar, respectivamente, a partir da primeira geração neste navegador. Nos primeiros 30 minutos, R$ 19,90 e R$ 29,90. Depois, até completar 24 horas, R$ 24,90 e R$ 34,90. Após esse prazo, R$ 29,90 e R$ 49,90. Vale o preço do pedido enviado no prazo, mesmo que a resposta demore.</p></details>
-<p><a href="https://wa.me/?text=Crie%20sua%20primeira%20etiqueta%20gr%C3%A1tis%20em%20https%3A%2F%2Facheietiquetas.com.br%2Fapp%2Fdemonstracao%2F" target="_blank" rel="noopener noreferrer">Presentear outra família com o teste grátis</a></p>
+
 </div>
     </aside>
   </div>
