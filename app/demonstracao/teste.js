@@ -1,11 +1,13 @@
 const trialPalette = document.createElement('style');
 trialPalette.textContent = `
-#label-card { background: white; border-color: #f279a7; }
-#label-card .achei, #label-card .label-msg-heart, #label-card .label-name span { color: #d50961; }
+#label-card { background: white; border: 1px solid #ded8da; border-radius: 11px; }
+#label-card .achei, #label-card .label-msg-heart { color: #ad1454; }
 #label-card .etiquetas, #label-card .label-brand { color: #00796e; }
-#label-card .label-name.bear { background: #c1f5e8; color: #064d45; }
-#label-card .label-msg { background: #ffe1ee; border-color: #ffb5d2; color: #812047; }
-#label-card .label-msg span:not(.label-msg-heart) { color: #812047; }
+#label-card .label-name { background: #e5f6ef; color: #183e37; }
+#label-card .label-name span { color: #183e37; }
+#label-card .label-name::after, #label-card .label-brand::before, #label-card .label-brand::after { color: #ad1454; }
+#label-card .label-msg { background: #fceaf0; border-color: #f8e5ed; color: #213e38; }
+#label-card .label-msg span:not(.label-msg-heart) { color: #213e38; }
 `;
 document.head.appendChild(trialPalette);
 
