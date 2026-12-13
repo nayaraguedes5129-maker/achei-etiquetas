@@ -283,6 +283,14 @@ download.addEventListener('click', async () => {
   download.disabled = true;
   downloadStatus.textContent = 'Preparando a etiqueta…';
   try {
+    const sample = JSON.stringify([nameField.value.trim(),document.getElementById('qr-test').href,figureField.value,printedMessage.value.trim()]);
+    const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(sample)))).join('-');
+    const key='achei-sample-v1';
+    const previous=localStorage.getItem(key);
+    if(previous && previous!==hash){
+      downloadStatus.textContent='Você já baixou a amostra neste navegador. Use os mesmos dados e desenho para repetir o download ou escolha um plano para criar outras etiquetas.';
+      return;
+    }
     const {jsPDF} = window.jspdf || {};
     if (!window.html2canvas || !jsPDF) throw new Error('Biblioteca de impressão indisponível');
     await document.fonts.ready;
@@ -306,7 +314,9 @@ download.addEventListener('click', async () => {
     pdf.addImage(mirrored, 'PNG', 17, 17, 30, 40);
     const filename = 'minha-etiqueta-achei-transfer.pdf';
     const file = new File([pdf.output('blob')], filename, {type:'application/pdf'});
+    if(version!==previewVersion)return;
     pdf.save(filename);
+    localStorage.setItem(key,hash);
     downloadStatus.textContent = 'Procure ' + filename + ' nos downloads do navegador. Se o PDF abriu na tela, salve uma cópia antes de fechar.';
     if (navigator.share && navigator.canShare?.({files:[file]})) {
       const share = document.createElement('button');
