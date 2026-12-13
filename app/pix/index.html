@@ -568,7 +568,7 @@ async function apiCall(path,method,payload,session=token){
  if(extra!==undefined||!/^AE-[A-F0-9]{12}$/.test(id)||!['E','F'].includes(plan)||!sig)return fail;
  const raw=Uint8Array.from(atob(sig.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
  let valid=false;
- for(const jwk of [{"kty":"EC","x":"nWq3xn8K2Z7agGBKhZD7-fXFEJnMTSiVFRP8qkbyXWA","y":"X9thGCi4BDd5Sq8Geb2c8u8PGD52OifCSMC_u9pdikQ","crv":"P-256"},{"kty":"EC","x":"LQt7TopiVx3ucooyhw4Rgwda2eNJqYTbt4ZJIzC62iY","y":"p7qpCmodXvzdpCr7yJI-jjESJ0wrmhdlV3BlKTGU0RM","crv":"P-256"}]){
+ for(const jwk of [{"kty":"EC","x":"nWq3xn8K2Z7agGBKhZD7-fXFEJnMTSiVFRP8qkbyXWA","y":"X9thGCi4BDd5Sq8Geb2c8u8PGD52OifCSMC_u9pdikQ","crv":"P-256"},{"kty":"EC","x":"R3OVtpPocuyhwGVHD35JU7xjEDvALU9_Y-cxoab-l88","y":"BymKLNzNKjRuhHCUvy9iIFz4qt--qu5QhAlHZy9lwVA","crv":"P-256"}]){
    const key=await crypto.subtle.importKey('jwk',jwk,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
    if(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,raw,new TextEncoder().encode(id+'.'+plan))){valid=true;break;}
  }
