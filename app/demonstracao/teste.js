@@ -241,33 +241,44 @@ function addTransferGuide(pdf, image) {
   pdf.text('Crie outras para as roupas do seu filho do mesmo jeito, com a sua mensagem.', left, y + 6);
   y += 12;
 
-  const buttonHeight = 19;
-  const buttonWidth = (width - 4) / 2;
-  pdf.setDrawColor('#805600');
-  pdf.setFont('helvetica', 'bold');
-  pdf.setFontSize(14);
-  pdf.setTextColor('#382000');
-  const purchaseButtons = [
-    ['Quero até 14 etiquetas', 'Consultar pelo WhatsApp'],
-    ['Quero etiquetas ilimitadas', 'Consultar pelo WhatsApp']
-  ];
-  for (const [index, [title, amount]] of purchaseButtons.entries()) {
-    const x = left + index * (buttonWidth + 4);
-    pdf.setFillColor(index ? '#fff3bc' : '#ffda39');
-    pdf.roundedRect(x, y, buttonWidth, buttonHeight, 3, 3, 'FD');
-    pdf.text(title, x + buttonWidth / 2, y + 8, {align: 'center'});
-    pdf.text(amount, x + buttonWidth / 2, y + 14, {align: 'center'});
-    pdf.link(x, y, buttonWidth, buttonHeight, {url: sales+encodeURIComponent('Olá! '+title+'. Pedido '+deal.id+'. Qual o valor atual?')});
+  const buttonHeight = 32, buttonWidth = (width - 6) / 2;
+  const [e,f,end]=priceAt(Math.max(0,Date.now()-deal.start));
+  const money=n=>'R$ '+(n/100).toFixed(2).replace('.',',');
+  const stamp=ms=>new Date(deal.start+ms).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const validity=end?'Valores até '+stamp(end)+' (Brasília).':'Valores regulares.';
+  for(const i of [0,1]){
+    const x=left+i*(buttonWidth+6), center=x+buttonWidth/2;
+    const plan=i?'Familiar ilimitado':'Essencial até 14';
+    const price=money(i?f:e);
+    pdf.setFillColor(i?'#064936':'#b57a04');
+    pdf.roundedRect(x,y+1,buttonWidth,buttonHeight,4,4,'F');
+    pdf.setFillColor(i?'#096447':'#ffda46');
+    pdf.roundedRect(x,y,buttonWidth,buttonHeight,4,4,'F');
+    pdf.setTextColor(i?'#ffffff':'#442700');
+    pdf.setFont('helvetica','bold');
+    pdf.setFontSize(12);
+    pdf.text(i?'Familiar  /  Etiquetas ilimitadas':'Essencial  /  Até 14 etiquetas',center,y+7,{align:'center'});
+    pdf.setFontSize(22);
+    pdf.text(price,center,y+17,{align:'center'});
+    pdf.setFontSize(11);
+    pdf.text('Pedir pelo WhatsApp  >',center,y+26,{align:'center'});
+    const msg='Olá! Quero o plano '+plan+'. Pedido '+deal.id+'. Vi '+price+' no PDF. '+validity+' Pode confirmar o valor e enviar o Pix?';
+    pdf.link(x,y,buttonWidth,buttonHeight,{url:sales+encodeURIComponent(msg)});
   }
-
-  pdf.setFont('helvetica', 'normal');
+  pdf.setTextColor('#382530');
   pdf.setFontSize(10);
-  pdf.text('Toque no plano desejado para consultar o valor pelo WhatsApp.', left, y + buttonHeight + 6);
-  pdf.text('Pagamento único via Pix. Impressão por sua conta.', left, y + buttonHeight + 11);
-  pdf.setFont('helvetica', 'bold');
+  pdf.text(validity+' Pagamento único via Pix. Impressão por sua conta.',left,y+buttonHeight+7);
+  pdf.setFont('helvetica','normal');
+  let noteY=y+buttonHeight+13;
+  if(end===1800000){
+    pdf.text('Depois, até '+stamp(86400000)+' (Brasília), Essencial por R$ 24,90 e Familiar por R$ 34,90.',left,noteY);
+    noteY+=6;
+  }
+  if(end){pdf.text('Após a promoção, Essencial por R$ 29,90 e Familiar por R$ 49,90.',left,noteY);noteY+=6;}
+  pdf.setFont('helvetica','bold');
   pdf.setFontSize(11);
   pdf.setTextColor('#a50e4a');
-  const iconY = y + buttonHeight + 17;
+  const iconY=noteY+1;
   const instagramText = 'Siga @acheietiquetas no Instagram';
   pdf.setDrawColor('#a50e4a');
   pdf.setFillColor('#a50e4a');
