@@ -7,7 +7,7 @@ const error = document.getElementById('error');
 const qr = document.getElementById('qrcode');
 const checkout = document.getElementById('checkout');
 const familyCheckout = document.getElementById('checkout-family');
-const packageUrl = checkout.href;
+
 const instagramUrl = document.getElementById('trial-instagram').href;
 const completed = document.getElementById('trial-complete');
 const purchaseOptions = document.getElementById('purchase-options');
@@ -24,15 +24,38 @@ const originalMascot = mascot.innerHTML;
 const namePreview = document.querySelector('#prev-nome span');
 const printedPreview = document.querySelector('#prev-msg span');
 
-const visit = new URLSearchParams(window.location.search);
-const checkoutUrl = new URL(packageUrl);
-for (const parameter of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'sck', 'fbclid']) {
-  const value = visit.get(parameter);
-  if (value) checkoutUrl.searchParams.set(parameter, value);
+const sales='https://wa.me/5519992348473?text=';
+let deal;
+function priceAt(age){
+ return age<1800000?[1990,2990,1800000]:age<86400000?[2490,3490,86400000]:[2990,4990,0];
 }
-checkout.href = checkoutUrl.href;
-familyCheckout.href = checkoutUrl.href;
-
+function updateOffer(){
+ if(!deal)return;
+ const age=Math.max(0,Date.now()-deal.start);
+ const [e,f,end]=priceAt(age);
+ const time=new Date(Math.max(0,end-age)).toISOString().slice(11,19);
+ document.getElementById('clock').textContent=end?'Valores válidos por mais '+time:'Valores regulares';
+ [checkout,familyCheckout].forEach((a,i)=>{
+ const plan=i?'Familiar ilimitado':'Essencial até 14';
+ const price='R$ '+((i?f:e)/100).toFixed(2).replace('.',',');
+ const msg='Olá! Quero o plano '+plan+' por '+price+'. Pedido '+deal.id+'. Pode enviar o Pix?';
+ a.href=sales+encodeURIComponent(msg);
+ const label=plan+' • '+price;
+ if(a.textContent!==label)a.textContent=label;
+ });
+}
+function startOffer(){
+ if(!deal){
+ try{deal=JSON.parse(localStorage.getItem('achei-offer1'))}catch{}
+ if(!/^AE-[A-F0-9]{12}$/.test(deal?.id)||!Number.isFinite(deal.start)){
+ deal={id:'AE-'+crypto.randomUUID().replaceAll('-','').slice(0,12).toUpperCase(),start:Date.now()};
+ try{localStorage.setItem('achei-offer1',JSON.stringify(deal))}catch{}
+ }
+ setInterval(updateOffer,1000);
+ }
+ updateOffer();
+}
+document.addEventListener('visibilitychange',updateOffer);
 function showError(message, field) {
   error.textContent = message;
   error.hidden = false;
@@ -140,7 +163,7 @@ form.addEventListener('submit', (event) => {
   document.getElementById('qr-test').href = url;
   completed.hidden = false;
   download.disabled = downloading;
-  purchaseOptions.hidden = false;
+  startOffer();purchaseOptions.hidden = false;
   if (!trackedTrial) {
     trackPixel('EtiquetaTesteGerada');
     trackedTrial = true;
@@ -217,8 +240,8 @@ function addTransferGuide(pdf, image) {
   pdf.setFontSize(14);
   pdf.setTextColor('#382000');
   const purchaseButtons = [
-    ['Quero até 14 etiquetas', 'R$ 14,90'],
-    ['Quero etiquetas ilimitadas', 'R$ 24,80']
+    ['Quero até 14 etiquetas', 'Consultar pelo WhatsApp'],
+    ['Quero etiquetas ilimitadas', 'Consultar pelo WhatsApp']
   ];
   for (const [index, [title, amount]] of purchaseButtons.entries()) {
     const x = left + index * (buttonWidth + 4);
@@ -226,13 +249,13 @@ function addTransferGuide(pdf, image) {
     pdf.roundedRect(x, y, buttonWidth, buttonHeight, 3, 3, 'FD');
     pdf.text(title, x + buttonWidth / 2, y + 8, {align: 'center'});
     pdf.text(amount, x + buttonWidth / 2, y + 14, {align: 'center'});
-    pdf.link(x, y, buttonWidth, buttonHeight, {url: packageUrl});
+    pdf.link(x, y, buttonWidth, buttonHeight, {url: sales+encodeURIComponent('Olá! '+title+'. Pedido '+deal.id+'. Qual o valor atual?')});
   }
 
   pdf.setFont('helvetica', 'normal');
   pdf.setFontSize(10);
-  pdf.text('Essencial: cerca de R$ 1,06 por etiqueta ao criar as 14.', left, y + buttonHeight + 6);
-  pdf.text('Ilimitadas e personalizadas: marque o adicional Plano Familiar de R$ 9,90 na Hotmart.', left, y + buttonHeight + 11);
+  pdf.text('Toque no plano desejado para consultar o valor pelo WhatsApp.', left, y + buttonHeight + 6);
+  pdf.text('Pagamento único via Pix. Impressão por sua conta.', left, y + buttonHeight + 11);
   pdf.setFont('helvetica', 'bold');
   pdf.setFontSize(11);
   pdf.setTextColor('#a50e4a');
@@ -251,11 +274,7 @@ const helpPDF = document.createElement('section');
 helpPDF.style.cssText = 'text-align:left;padding:16px;margin:12px auto;background:#fff7dd;color:#43283a;border-radius:16px;line-height:1.5;font-size:15px;max-width:520px;overflow-wrap:anywhere';
 helpPDF.innerHTML = '<strong>Imprima somente a página 2 em papel transfer.</strong> A página 1 traz as instruções. Use tamanho real (100%) e não espelhe novamente.<hr><strong>Onde encontro o PDF?</strong><p><b>Android</b> · Abra Arquivos ou Meus Arquivos e toque em Downloads.</p><p><b>iPhone</b> · Se abrir uma prévia, toque em Compartilhar, depois em Salvar em Arquivos. Escolha a pasta e toque em Salvar. Para encontrar depois, abra Arquivos e procure nessa pasta ou em Downloads.</p><b>Nome do arquivo</b><br>minha-etiqueta-achei-transfer.pdf<p>Para enviar à papelaria, abra o PDF e toque em Compartilhar. Escolha WhatsApp e peça a impressão apenas da página 2. Compartilhe só com quem você confia.</p>';
 downloadStatus.after(helpPDF);
-familyCheckout.textContent = 'Quero o Plano Familiar por R$ 24,80';
-const familyNote = document.createElement('div');
-familyNote.style.cssText = 'font-weight:bold;padding:10px;line-height:1.45';
-familyNote.textContent = 'Na Hotmart, o total começa em R$ 14,90. Toque em Adicionar produto no Plano Familiar (+ R$ 9,90) e confira o total de R$ 24,80 antes de pagar.';
-familyCheckout.before(familyNote);
+
 
 download.addEventListener('click', async () => {
   if (completed.hidden || download.disabled) return;
