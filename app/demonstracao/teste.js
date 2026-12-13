@@ -1,3 +1,14 @@
+const trialPalette = document.createElement('style');
+trialPalette.textContent = `
+#label-card { background: white; border-color: #f279a7; }
+#label-card .achei, #label-card .label-msg-heart, #label-card .label-name span { color: #d50961; }
+#label-card .etiquetas, #label-card .label-brand { color: #00796e; }
+#label-card .label-name.bear { background: #c1f5e8; color: #064d45; }
+#label-card .label-msg { background: #ffe1ee; border-color: #ffb5d2; color: #812047; }
+#label-card .label-msg span:not(.label-msg-heart) { color: #812047; }
+`;
+document.head.appendChild(trialPalette);
+
 const form = document.getElementById('trial-form');
 const nameField = document.getElementById('f-nome');
 const phoneField = document.getElementById('f-tel1');
