@@ -101,6 +101,23 @@
 #delivery [hidden],#delivery[hidden]{display:none!important}
 #delivery a.button{box-sizing:border-box}
 #openpdf{display:block;text-decoration:underline;font-weight:800;color:#93204c;margin:16px auto}
+
+.label-card{background:#fffcf5;border:4px solid #d9af98;border-radius:22px;padding:2px 5px;grid-template-rows:29px 23px 168px 20px 12px;gap:2px}
+.label-logo-text .achei{color:#23413b;font-size:19px}
+.label-logo-text .etiquetas{color:#785a48;font-size:7px;letter-spacing:1.8px}
+.label-bear{width:29px;height:29px;flex-basis:29px;transform:rotate(-9deg)}
+.label-sparkle{right:14px;top:5px;width:17px;height:17px}
+.label-name{background:#eee7d8;color:#422d22;border-radius:14px;height:23px}
+.label-name span{line-height:1}
+.label-name-heart path,.label-msg-heart path{fill:#ca8874}
+.label-qr{background:white}
+.label-msg{background:#ffded3;color:#412d21;height:20px;font-size:9px;border-radius:12px;font-weight:800}
+.label-brand{color:#46352b;line-height:12px}
+.label-brand:before,.label-brand:after{content:'♥';color:#ce8c78;margin:0 9px}
+
+#qrcode,#qrcode canvas{width:168px;height:168px}
+.bear #label-mascot{display:none}
+.bear:after{content:'♥';color:#cc8978;font-size:15px}
 </style>
 <script>
   if (!window.fbq) {
@@ -128,7 +145,7 @@
   <a class="brand" href="../../"><img src="data:image/webp;base64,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" width="104" height="104" alt="Achei Etiquetas · página inicial"></a>
   <header>
     <h1>Crie e teste sua etiqueta grátis</h1>
-    <p>Personalize uma etiqueta e teste como o QR abre o WhatsApp de quem cuida da criança. A etiqueta é feita para aplicar na roupa com papel transfer.</p>
+    <p>Perdeu o uniforme? Quem encontrar pode escanear a etiqueta e falar com você pelo WhatsApp. Teste no celular agora e imprima quando quiser.</p>
   </header>
   <div class="layout">
     <form id="trial-form" class="panel">
@@ -156,12 +173,12 @@
       </div>
       <div class="field">
         <label for="f-msg">Frase impressa na etiqueta</label>
-        <input id="f-msg" maxlength="40" value="Escaneie para avisar meu responsável">
+        <input id="f-msg" maxlength="40" value="Se me encontrar, fale com minha mãe">
       </div>
       <button type="submit" class="button">Gerar minha etiqueta grátis</button>
       <a class="button wa" href="https://wa.me/?text=Uma%20etiqueta%20gr%C3%A1tis%20para%20voc%C3%AA!%20Crie%20e%20baixe%20a%20sua%20aqui%20https%3A%2F%2Facheietiquetas.com.br%2Fapp%2Fdemonstracao%2F%3Fcampanha%3Dpresente" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="currentColor" style="flex:none"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3.8 17.1a10 10 0 1 1 3.3 3.1L2 21.7z"/><path d="M8 6.6c.5-.2 1-.1 1.2.4l1 2.3c.3.7-.7 1.3-1 1.8.8 1.6 2 2.7 3.8 3.4l1.2-1.4c.3-.3.6-.2 1-.1l2.2 1.1c.6.3.2 1.7-.2 2.2-1 1.2-2.5 1.4-4.4.6-3.2-1.2-6.4-4.6-6.6-7.2-.1-1.3.8-2.8 1.8-3.1Z"/></svg> Presentear outra mãe pelo WhatsApp</a>
       <div id="delivery" hidden tabindex="-1">
-        <p id="download-status" role="status"></p>
+        <a href="#purchase-options" class="button" style="background:#ffda39;color:#382000">Ver kits para mais uniformes ↓</a><p id="download-status" role="status"></p>
         <a id="download-trial" hidden class="button" download="minha-etiqueta-achei-transfer.pdf">↓ Baixar minha etiqueta em PDF</a>
         <button id="sendpdf" class="button wa" hidden type="button"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="currentColor" style="flex:none"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3.8 17.1a10 10 0 1 1 3.3 3.1L2 21.7z"/><path d="M8 6.6c.5-.2 1-.1 1.2.4l1 2.3c.3.7-.7 1.3-1 1.8.8 1.6 2 2.7 3.8 3.4l1.2-1.4c.3-.3.6-.2 1-.1l2.2 1.1c.6.3.2 1.7-.2 2.2-1 1.2-2.5 1.4-4.4.6-3.2-1.2-6.4-4.6-6.6-7.2-.1-1.3.8-2.8 1.8-3.1Z"/></svg> Compartilhar meu PDF</button>
         <a id="openpdf" hidden target="_blank" rel="noopener">Abrir PDF em outra aba</a>
@@ -185,7 +202,7 @@
                 </svg>
                 <div class="label-logo-text"><span class="achei">Achei</span><span class="etiquetas">ETIQUETAS</span></div>
               </div>
-              <svg class="label-sparkle" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l1.7 7.3L21 11l-7.3 1.7L12 20l-1.7-7.3L3 11l7.3-1.7L12 2z" fill="#C2185B"/></svg>
+              <svg class="label-sparkle" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 12L7 2M10 15L20 6M14 21L23 18" stroke="#c99c82" stroke-width="3" stroke-linecap="round"/></svg>
             </div>
             <div class="label-name" id="prev-nome"><span>Nome da criança</span>
               <svg id="label-mascot" class="label-figure" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -209,15 +226,25 @@
               </svg>
             </div>
             <div class="label-qr"><div id="qrcode">Seu QR Code vai aparecer aqui</div></div>
-            <div class="label-msg" id="prev-msg"><svg class="label-msg-heart" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 20.5S4 15.4 4 9.5C4 6.6 6.1 5 8.5 5c1.6 0 2.8.8 3.5 2 0.7-1.2 1.9-2 3.5-2C17.9 5 20 6.6 20 9.5c0 5.9-8 11-8 11z" fill="#C2185B"/></svg><span>Escaneie para avisar meu responsável</span><svg class="label-msg-heart" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 20.5S4 15.4 4 9.5C4 6.6 6.1 5 8.5 5c1.6 0 2.8.8 3.5 2 0.7-1.2 1.9-2 3.5-2C17.9 5 20 6.6 20 9.5c0 5.9-8 11-8 11z" fill="#C2185B"/></svg></div>
+            <div class="label-msg" id="prev-msg"><svg class="label-msg-heart" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 20.5S4 15.4 4 9.5C4 6.6 6.1 5 8.5 5c1.6 0 2.8.8 3.5 2 0.7-1.2 1.9-2 3.5-2C17.9 5 20 6.6 20 9.5c0 5.9-8 11-8 11z" fill="#C2185B"/></svg><span>Se me encontrar, fale com minha mãe</span><svg class="label-msg-heart" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 20.5S4 15.4 4 9.5C4 6.6 6.1 5 8.5 5c1.6 0 2.8.8 3.5 2 0.7-1.2 1.9-2 3.5-2C17.9 5 20 6.6 20 9.5c0 5.9-8 11-8 11z" fill="#C2185B"/></svg></div>
             <div class="label-brand">@acheietiquetas</div>
           </div>
       </div>
       <div id="trial-complete" hidden>
-        <p class="hint download-hint">PDF grátis. Imprima em papel transfer ou envie o arquivo pelo WhatsApp para uma papelaria.</p>
+        <p class="hint download-hint">Sua etiqueta digital de 3 × 4 cm é grátis. O botão abaixo abre a mesma conversa que o QR Code. Nenhuma mensagem é enviada automaticamente.</p>
         <p><strong>Mensagem no WhatsApp</strong></p>
         <p id="message-preview"></p>
-        <a id="qr-test" class="secondary" target="_blank" rel="noopener noreferrer">Testar o QR no WhatsApp ↗</a>
+        <a id="qr-test" class="secondary" target="_blank" rel="noopener noreferrer">Testar no meu WhatsApp ↗</a><figure style="margin:14px auto;text-align:center">
+<svg viewBox="0 0 320 192" style="display:block;width:100%;max-width:340px;margin:auto" role="img" aria-label="Simulação da etiqueta na parte interna da gola">
+<defs><linearGradient id="cotton" x2=".25" y2="1"><stop stop-color="#91bdb9"/><stop offset=".5" stop-color="#d6efea"/><stop offset="1" stop-color="#a4d4cb"/></linearGradient></defs>
+<rect width="320" height="192" rx="18" fill="#faf3e8"/>
+<path d="M85 18Q160 0 235 18L282 36L319 103L272 129L252 98V192H68V98L48 129L1 103L38 36Z" fill="url(#cotton)"/>
+<path d="M85 18Q160 0 235 18C226 130 94 130 85 18" fill="#87b5af"/>
+<path d="M86 18Q160 0 234 18" stroke="#618f89" stroke-width="8" fill="none"/>
+<image id="shirtSample" x="138" y="27" width="44" height="59"/>
+<path d="M85 18C94 130 226 130 235 18" fill="none" stroke="#659f98" stroke-width="12"/>
+<path d="M85 20C94 132 226 132 235 20M38 36L68 98M282 36L252 98" fill="none" stroke="#edf9f6" stroke-dasharray="3 2"/>
+</svg><figcaption class="hint">Na gola da camiseta · simulação sem escala</figcaption></figure><a class="secondary" href="#purchase-options">Quero etiquetas para mais peças ↓</a>
         <p class="hint">Para receber a mensagem no seu celular, peça para alguém escanear o QR com outro aparelho e tocar em Enviar. Você pode fazer esse teste direto na tela.</p>
         <a id="trial-instagram" class="secondary" href="https://www.instagram.com/acheietiquetas/" target="_blank" rel="noopener noreferrer">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
@@ -226,14 +253,14 @@
       </div>
     </section>
     <aside class="panel instructions" aria-labelledby="instructions-title">
-      <h2 id="instructions-title">Agora é simples</h2>
+      <h2 id="instructions-title">Como aplicar na roupa</h2>
       <ol class="usage-steps">
-        <li>Imprima o PDF em papel transfer ou mande o arquivo pelo WhatsApp para uma papelaria e peça para imprimir em papel transfer.</li>
+        <li>O PDF grátis já vem espelhado. Use papel transfer que exija imagem invertida e seja compatível com a impressora e o tecido. Imprima somente a página 2 em tamanho real (100%), sem espelhar de novo.</li>
         <li>Recorte a etiqueta e aplique com ferro na roupa do seu filho, seguindo as instruções do papel.</li>
-        <li>Pronto! Quem encontrar seu filho pode escanear o QR da roupa e avisar você pelo WhatsApp.</li>
+        <li>Teste o QR depois da aplicação. Quem encontrar a peça poderá avisar você pelo WhatsApp.</li>
       </ol>
       <div id="purchase-options" class="stage-action purchase" hidden>
-        <h2>Sua primeira etiqueta é grátis!</h2>
+        <h2>Quer identificar mais uniformes?</h2>
 <p>Quer mais? Escolha um plano e envie o pedido pelo WhatsApp. Pague uma vez via Pix e receba o link do gerador após a confirmação manual. Impressão à parte.</p>
 <strong id="clock" style="display:block;font-size:1.15rem;font-variant-numeric:tabular-nums"></strong>
 <a id="checkout" class="button" target="_blank" rel="noopener noreferrer">Essencial</a>
@@ -247,5 +274,29 @@
   </div>
   <noscript><p>Ative o JavaScript para testar o QR Code.</p></noscript>
 </main>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const el=id=>document.getElementById(id),card=el('label-card'),sample=el('shirtSample');
+ function fitName(){
+ const field=el('prev-nome'),n=el('f-nome').value.trim().length;
+ field.style.fontSize=(n && n<=9?18:n>20?10:13)+'px';
+ field.classList.toggle('bear',el('f-figura').value==='urso');
+ }
+ fitName();
+ el('trial-form').addEventListener('input',fitName);
+ let serial=0;
+ new MutationObserver(async()=>{
+ const current=++serial;
+ sample.removeAttribute('href');
+ if(el('trial-complete').hidden)return;
+ fitName();
+ try{
+ await document.fonts.ready;
+ const canvas=await window.html2canvas(card,{scale:2,logging:false,backgroundColor:null});
+ if(current===serial){sample.setAttribute('href',canvas.toDataURL());sample.closest('figure').hidden=false}
+ }catch{sample.closest('figure').hidden=true}
+ }).observe(el('trial-complete'),{attributes:true,attributeFilter:['hidden']});
+});
+</script>
 </body>
 </html>
