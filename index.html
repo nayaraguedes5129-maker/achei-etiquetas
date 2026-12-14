@@ -191,11 +191,42 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
 .guide li{margin:10px 0}
 .guide ul{padding:0;list-style:none}
 .guide li::before{content:"✓";color:#986209;margin-right:10px}
+
+.chats{max-width:580px;cursor:zoom-in}
+.chat p{font-size:17px;line-height:1.45}
+.slider-nav{margin:12px auto 0}
+.expand,#reader button{color:var(--berry);font:700 15px Inter,sans-serif;padding:12px;background:none;border:0;cursor:pointer;text-decoration:underline}
+#reader{width:min(96%,740px);max-height:94dvh;border:0;padding:0;border-radius:20px}
+#reader::backdrop{background:#27091ed9}
+#reader>div{position:sticky;top:0;background:white;display:flex;justify-content:space-between;align-items:center;padding:6px 14px;color:var(--berry)}
+#reader section{padding:0}
+#reader .chat p{font-size:clamp(19px,3vw,24px);max-width:97%}
+body:has(#reader[open]){overflow:hidden}
+#depoimentos{background:linear-gradient(120deg,#68143c,#ac2457);text-align:center;padding:48px 0;color:white}
+#depoimentos h2{color:white;margin:14px auto 25px}
+#depoimentos small,.report small{font-weight:800;letter-spacing:2px}
+#depoimentos .button{white-space:normal;max-width:100%}
+.family{background:#fcf0e9;padding:40px 0}
+.family .guide{margin:0 auto 44px}
+.family li::before{display:none}
+.family label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:6px}
+.family input{width:21px;height:21px;flex:none;accent-color:#106359}
+.family label:has(:checked){background:#e6f6ef;border-radius:10px;color:#106359}
+.family progress{width:calc(100% - 76px);accent-color:#106359;margin-right:15px}
+.family output{font-weight:700}
+.report{display:flex;gap:5%;align-items:center;border-top:2px solid #951644;padding-top:35px}
+.report h2{font:700 clamp(26px,3vw,38px)/1.1 Georgia,serif;margin:12px 0}
+.report figure{flex:0 0 25%}
+.report img{width:100%;box-shadow:0 12px 28px #46162933}
+.report summary{cursor:pointer;font-weight:700}
+.report a{display:inline-block;color:#851441;text-decoration:underline;margin-top:16px;font-weight:700}
+@media(max-width:650px){.report{display:block}.report figure{width:140px;margin:22px auto}.chat p{font-size:16px}.slider-nav{gap:7px}}
+@media(prefers-reduced-motion:no-preference){@keyframes appear{from{opacity:.3;transform:translateY(18px)}to{opacity:1;transform:none}}.arrived,#reader[open]{animation:appear .55s ease-out}}
 </style><script defer src="assets/prazo.js"></script></head>
 <body>
 <header><div class="wrap header-inner">
   <img class="logo" src="data:image/webp;base64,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" width="56" height="56" alt="Achei Etiquetas, logotipo do ursinho">
-  <nav aria-label="Navegação"><a href="#como">Como usar</a><a href="#depoimentos">Exemplos</a></nav>
+  <nav aria-label="Navegação"><a href="#como">Como usar</a><a href="#depoimentos">Depoimentos</a></nav>
 </div></header>
 <div id="free-window"><strong>Uma etiqueta grátis por navegador</strong><time role="timer">5:00</time><a href="app/demonstracao/">Criar agora</a></div>
 <main>
@@ -231,14 +262,16 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
   </div>
   
 </div></section>
-<section class="testimonials" id="depoimentos"><div class="wrap">
-<h2>A nossa etiqueta no dia a dia das mães</h2><p>Exemplos fictícios de uso em família</p>
+<section class="testimonials" id="exemplos"><div class="wrap">
+<h2>A nossa etiqueta no dia a dia das mães</h2><p>Conversas ilustrativas</p>
 <div class="slider-nav">
 <button type="button" aria-label="Conversa anterior">←</button>
 <span>1 de 4</span>
 <button type="button" aria-label="Próxima conversa">→</button>
 <button type="button" class="toggle">Pausar</button>
 </div>
+<button class="expand" type="button" aria-haspopup="dialog">⤢ Ampliar conversa</button>
+<dialog id="reader" aria-label="Conversa ilustrativa"><div><b>Exemplo ilustrativo</b><button type="button" autofocus>Fechar ×</button></div><section></section></dialog>
 <div class="chats" tabindex="0" role="region" aria-label="Conversas simuladas" aria-roledescription="carrossel"><article class="chat"><h3>Contato pelo WhatsApp</h3>
 <p>Oi! Vim contar que testei a etiqueta na camiseta do meu filho 😊 <time>09:12</time></p>
 <p>Minha irmã apontou a câmera pro QR Code e já conseguiu me chamar aqui no WhatsApp. Achei tão prático! ❤️ <time>09:13</time></p>
@@ -298,6 +331,15 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
  prev.onclick=()=>{pause();move(-1)};
  next.onclick=()=>{pause();move(1)};
  toggle.onclick=()=>{active=!active;schedule()};
+ const reader=document.querySelector('#reader');
+ document.querySelector('.expand').onclick=()=>{
+   pause();
+   reader.querySelector('section').replaceChildren(slides[index].cloneNode(true));
+   reader.showModal();
+   reader.scrollTop=0;
+ };
+ reader.querySelector('button').onclick=()=>reader.close();
+ rail.onclick=()=>document.querySelector('.expand').click();
  rail.onpointerdown=pause;
  rail.onfocus=pause;
  rail.onkeydown=e=>{
@@ -339,26 +381,6 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
   </div>
   <figure id="aplicar" class="scene application-scene"><img src="assets/aplicacao-transfer.webp" alt="Detalhe de mãos usando um ferro sobre o papel transfer na manga de uma camiseta infantil" loading="lazy" width="960" height="640"><figcaption><strong>Como aplicar na roupa</strong><br>Use o papel transfer adequado ao tecido e siga as instruções do fabricante. Depois de aplicar a etiqueta, teste a leitura do QR Code com a câmera do celular.</figcaption></figure>
 </div></section>
-<article class="guide wrap news" aria-labelledby="info">
-<strong>ACHEI ETIQUETAS &nbsp; / &nbsp; Proteção infantil</strong>
-<h2 id="info">ONU registra aumento de crianças identificadas como vítimas de tráfico no mundo</h2>
-<img src="assets/relatorio-onu.jpg" alt="Capa do Relatório Global sobre Tráfico de Pessoas de 2024 da ONU" loading="lazy">
-<p>O relatório mundial de 2024 do Escritório das Nações Unidas sobre Drogas e Crime (UNODC) registrou um aumento de cerca de um terço no número de crianças e adolescentes identificados como vítimas de tráfico entre 2019 e 2022. O dado reúne casos detectados em vários países e não mede o risco de uma criança se perder durante um passeio.</p>
-<p>O relatório descreve diferentes formas de exploração, como trabalho forçado e exploração sexual. No Brasil, denúncias de violações dos direitos de crianças e adolescentes podem ser feitas pelo <a href="tel:100">Disque 100</a>. Em caso de perigo imediato, ligue <a href="tel:190">190</a>.</p>
-<h3>Se vocês se desencontrarem, como alguém pode avisar?</h3>
-<p>Antes de sair, combine um ponto de encontro com seu filho. Se ele ainda não sabe seu telefone de memória, um adulto que estiver ajudando pode escanear o código na roupa e enviar uma mensagem pelo WhatsApp. Confira antes do passeio se o número está correto.</p>
-<p>Uma etiqueta com QR Code pode facilitar o contato com a família em um desencontro. Ela não rastreia a criança, não substitui a supervisão de um adulto e não previne o tráfico de pessoas.</p>
-<a href="https://www.unodc.org/documents/data-and-analysis/glotip/2024/GLOTIP2024_BOOK.pdf">Ler a fonte original • Relatório do UNODC de 2024 (PDF em inglês)</a>
-</article>
-<aside class="guide wrap" aria-labelledby="cuidados">
-<div aria-hidden="true" style="letter-spacing:4px;font-size:23px">⭐⭐⭐⭐⭐</div><h2 id="cuidados">Cinco cuidados antes de sair com as crianças</h2>
-<ul>
-<li>Combine um ponto de encontro fácil de reconhecer.</li>
-<li>Mostre à criança a quem pedir ajuda, como um funcionário identificado.</li>
-<li>Escolha qual adulto vai acompanhar a criança em cada momento.</li>
-<li>Evite expor endereço e informações de saúde na etiqueta.</li>
-<li>Teste o QR Code na roupa e confira se abre o contato certo.</li>
-</ul></aside>
 <section id="como"><div class="wrap">
   <h2>Da criação ao primeiro contato</h2>
 <p class="section-lead">Do celular para a roupa em quatro passos.</p>
@@ -369,7 +391,11 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
     <li class="surface"><span class="step-icons" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><rect x="8" y="8" width="3" height="3"/><path d="M15 8h1v3m-8 4h3m4 0h1v1"/></svg></span><h3>O QR facilita o contato</h3><p>Quem encontrar a criança pode usar a câmera do celular para abrir o WhatsApp.</p></li>
   </ol>
 </div></section>
-<section class="plans-section"><div class="wrap">
+<section id="depoimentos"><div class="wrap">
+<small>DEPOIMENTOS</small>
+<h2>Como foi usar a etiqueta na sua família?</h2>
+<a class="button" href="https://wa.me/5519992348473?text=Oi%21%20Quero%20contar%20como%20foi%20usar%20a%20etiqueta%20Achei.">Enviar meu depoimento pelo WhatsApp</a>
+</div></section><section class="plans-section"><div class="wrap">
   <h2>Etiquetas com QR Code para roupas infantis</h2>
   <p class="section-lead">Veja como a etiqueta fica na tela e personalize a sua antes de escolher um plano.</p>
   <div class="examples product-views">
@@ -393,15 +419,34 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
 <p class="plan-tip"><strong>Dica de aplicação.</strong> Escolha uma parte lisa da roupa para facilitar a leitura do QR Code.</p>
   </section>
 </div></section>
-<section class="offer" id="oferta"><div class="wrap narrow">
-<h2>Identifique o uniforme e as roupas de passeio</h2>
-<p>Você recebe acesso ao gerador digital e imprime o PDF por conta própria.</p>
-  <div class="offer-actions">
-    <a class="button motion" href="app/demonstracao/">Criar minha etiqueta grátis</a>
-
-  </div>
-</div></section>
-<section class="faq" id="duvidas"><div class="wrap narrow">
+<div class="family"><aside class="guide wrap" aria-labelledby="cuidados">
+<div aria-hidden="true" style="letter-spacing:4px;font-size:23px">⭐⭐⭐⭐⭐</div><h2 id="cuidados">Cinco cuidados antes de sair com as crianças</h2>
+<progress max="5" value="0" aria-label="Cuidados conferidos"></progress><output>0 de 5</output><ul>
+<li><label><input type="checkbox">Combine um ponto de encontro fácil de reconhecer.</label></li>
+<li><label><input type="checkbox">Mostre à criança a quem pedir ajuda, como um funcionário identificado.</label></li>
+<li><label><input type="checkbox">Escolha qual adulto vai acompanhar a criança em cada momento.</label></li>
+<li><label><input type="checkbox">Evite expor endereço e informações de saúde na etiqueta.</label></li>
+<li><label><input type="checkbox">Teste o QR Code na roupa e confira se abre o contato certo.</label></li>
+</ul></aside>
+<script>
+const list=document.querySelector('aside.guide');
+list.onchange=()=>{
+ const n=list.querySelectorAll(':checked').length;
+ list.querySelector('progress').value=n;
+ list.querySelector('output').textContent=n+' de 5';
+};
+list.onchange();
+</script><article class="report wrap" aria-labelledby="info">
+<div><small>PROTEÇÃO INFANTIL &nbsp; / &nbsp; ONU • 2024</small>
+<h2 id="info">O que o relatório da ONU revela sobre o tráfico infantil</h2>
+<p>Entre 2019 e 2022, o número de crianças e adolescentes identificados como vítimas de tráfico no mundo cresceu cerca de um terço, segundo o UNODC. O levantamento inclui casos de trabalho forçado e exploração sexual.</p>
+<details><summary>Entenda os dados e saiba onde denunciar</summary>
+<p>O estudo contabiliza casos identificados pelas autoridades. Esse número não indica o risco de uma criança se perder em um passeio. A etiqueta facilita o contato em caso de desencontro. Ela não rastreia a criança nem previne o tráfico.</p>
+<p>No Brasil, denuncie violações de direitos pelo <a href="tel:100">Disque 100</a>. Em caso de perigo imediato, ligue <a href="tel:190">190</a>.</p></details>
+<a href="https://www.unodc.org/documents/data-and-analysis/glotip/2024/GLOTIP2024_BOOK.pdf">Ler a fonte original • Relatório do UNODC de 2024 (PDF em inglês)</a>
+</div>
+<figure><img src="assets/relatorio-onu.jpg" alt="Capa do Relatório Global sobre Tráfico de Pessoas de 2024 da ONU" loading="lazy"></figure></article>
+</div><section class="faq" id="duvidas"><div class="wrap narrow">
   <h2>Perguntas frequentes</h2>
   <details><summary>O que recebo depois da compra?</summary><p>Você recebe o acesso ao aplicativo gerador de etiquetas personalizadas. Escolha o plano pelo WhatsApp. Após a confirmação manual do Pix, você recebe seu link na conversa. Você faz a impressão em casa ou em uma gráfica.</p></details>
   <details><summary>Preciso instalar algum aplicativo para escanear?</summary><p>A câmera de um celular compatível pode ler o QR Code e abrir o link do WhatsApp. O contato depende de um número válido e de conexão à internet.</p></details>
@@ -412,7 +457,23 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
 <details><summary>A etiqueta rastreia meu filho?</summary><p>Não há GPS. A pessoa que escaneia o QR Code pode enviar uma mensagem e compartilhar a localização pelo WhatsApp.</p>
 </div></section>
 
+<section class="offer" id="oferta"><div class="wrap narrow">
+<h2>Identifique o uniforme e as roupas de passeio</h2>
+<p>Você recebe acesso ao gerador digital e imprime o PDF por conta própria.</p>
+  <div class="offer-actions">
+    <a class="button motion" href="app/demonstracao/">Criar minha etiqueta grátis</a>
+
+  </div>
+</div></section>
 </main>
+<script>
+if('IntersectionObserver' in window){
+ const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{
+ if(entry.isIntersecting){entry.target.classList.add('arrived');reveal.unobserve(entry.target)}
+ }));
+ document.querySelectorAll('#como li,#depoimentos .wrap,.report,.family aside,.plan-options').forEach(el=>reveal.observe(el));
+}
+</script>
 <footer class="site-footer">
   <div class="wrap"><span>© Achei Etiquetas</span></div>
 </footer>
