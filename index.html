@@ -180,11 +180,6 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
 #free-window{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 12px;background:#fff2c7;color:#53142f;font-size:clamp(13px,3.5vw,16px);line-height:1.3;text-align:center}
 #free-window time{font:bold 21px monospace}
 #free-window a{background:#871143;color:white;padding:8px 13px;border-radius:22px;white-space:nowrap}
-.news{display:flow-root;border-top:5px solid var(--berry);text-align:left}
-.news h2{font-family:Georgia,serif;line-height:1.13;margin:14px 0}
-.news img{float:left;width:30%;margin:6px 20px 10px 0;border-radius:5px}
-.news h3{clear:both;padding-top:16px;border-top:1px solid #ead8df}
-.news p{line-height:1.65}
 .guide{max-width:760px;margin:40px auto;padding:clamp(18px,4vw,36px);background:white;border-radius:22px;border:1px solid #edd5df}
 .guide h2{font-size:clamp(24px,4vw,34px);line-height:1.18}
 .guide a{color:#86134a;font-weight:700;text-decoration:underline}
@@ -204,7 +199,7 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
 body:has(#reader[open]){overflow:hidden}
 #depoimentos{background:linear-gradient(120deg,#68143c,#ac2457);text-align:center;padding:48px 0;color:white}
 #depoimentos h2{color:white;margin:14px auto 25px}
-#depoimentos small,.report small{font-weight:800;letter-spacing:2px}
+#depoimentos small{font-weight:800;letter-spacing:2px}
 #depoimentos .button{white-space:normal;max-width:100%}
 .family{background:#fcf0e9;padding:40px 0}
 .family .guide{margin:0 auto 44px}
@@ -214,14 +209,34 @@ body:has(#reader[open]){overflow:hidden}
 .family label:has(:checked){background:#e6f6ef;border-radius:10px;color:#106359}
 .family progress{width:calc(100% - 76px);accent-color:#106359;margin-right:15px}
 .family output{font-weight:700}
-.report{display:flex;gap:5%;align-items:center;border-top:2px solid #951644;padding-top:35px}
-.report h2{font:700 clamp(26px,3vw,38px)/1.1 Georgia,serif;margin:12px 0}
-.report figure{flex:0 0 25%}
-.report img{width:100%;box-shadow:0 12px 28px #46162933}
-.report summary{cursor:pointer;font-weight:700}
-.report a{display:inline-block;color:#851441;text-decoration:underline;margin-top:16px;font-weight:700}
-@media(max-width:650px){.report{display:block}.report figure{width:140px;margin:22px auto}.chat p{font-size:16px}.slider-nav{gap:7px}}
+@media(max-width:650px){.chat p{font-size:16px}.slider-nav{gap:7px}}
 @media(prefers-reduced-motion:no-preference){@keyframes appear{from{opacity:.3;transform:translateY(18px)}to{opacity:1;transform:none}}.arrived,#reader[open]{animation:appear .55s ease-out}}
+
+.signals{text-align:center;padding:36px clamp(14px,3vw,36px);border-radius:28px;background:linear-gradient(145deg,#661337,#961950);color:white}
+.signals h2{color:white;font-size:clamp(25px,3vw,36px);line-height:1.15;margin:0 auto 12px}
+.signals .bubbles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 22px;align-items:start;max-width:800px;margin:32px auto 18px}
+.bubbles details{position:relative;--fill:#ffe087;background:var(--fill);color:#45132c;border:0;border-radius:36px 36px 36px 9px;padding:0;box-shadow:0 8px 0 #42092142;text-align:left}
+.bubbles details:nth-child(even){border-radius:36px 36px 9px;--fill:#c2f4df;animation-delay:-2s}
+.bubbles details:nth-child(3){--fill:#ffdaeb;animation-delay:-1s}
+.bubbles details:nth-child(4){--fill:#fff8ed;animation-delay:-3s}
+.bubbles summary{cursor:pointer;list-style:none;min-height:154px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:20px 50px 20px 23px;font-weight:700;line-height:1.3}
+.bubbles summary::-webkit-details-marker{display:none}
+.bubbles summary b{font-size:clamp(28px,4vw,40px);line-height:1.2;margin-bottom:5px}
+.bubbles summary small{margin-top:6px}
+.bubbles summary::after{content:"+";position:absolute;right:14px;top:22px;background:#48132d;color:white;width:32px;height:32px;line-height:31px;border-radius:50%;text-align:center;font-size:23px}
+.bubbles details[open] summary::after{content:"−"}
+.bubbles details p{margin:0 22px;padding:14px 0 22px;border-top:1px solid #45132c44;line-height:1.5}
+.still{background:transparent;border:1px solid #ffffff99;color:white;border-radius:30px;padding:12px 18px;cursor:pointer;font-weight:700}
+.signals .bridge{max-width:640px;margin:24px auto}
+.bridge strong{display:block;color:#ffe087;font-size:20px}
+.sources{font-size:14px}.sources a{text-decoration:underline;display:inline-block;padding:6px}
+@keyframes drift{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
+@media(prefers-reduced-motion:no-preference){
+.bubbles details{animation:drift 2.5s ease-in-out infinite alternate}
+.paused .bubbles details,.bubbles details:is([open],:focus-within,:hover){animation-play-state:paused}
+.bubbles details[open] p{animation:appear .3s ease-out}}
+@media(prefers-reduced-motion:reduce){.still{display:none}}
+@media(max-width:680px){.signals .bubbles{grid-template-columns:100%;gap:24px}.bubbles details{width:94%}.bubbles details:nth-child(even){justify-self:end}.bubbles summary{min-height:110px;padding:16px 50px 16px 18px}}
 </style><script defer src="assets/prazo.js"></script></head>
 <body>
 <header><div class="wrap header-inner">
@@ -436,16 +451,31 @@ list.onchange=()=>{
  list.querySelector('output').textContent=n+' de 5';
 };
 list.onchange();
-</script><article class="report wrap" aria-labelledby="info">
-<div><small>PROTEÇÃO INFANTIL &nbsp; / &nbsp; ONU • 2024</small>
-<h2 id="info">O que o relatório da ONU revela sobre o tráfico infantil</h2>
-<p>Entre 2019 e 2022, o número de crianças e adolescentes identificados como vítimas de tráfico no mundo cresceu cerca de um terço, segundo o UNODC. O levantamento inclui casos de trabalho forçado e exploração sexual.</p>
-<details><summary>Entenda os dados e saiba onde denunciar</summary>
-<p>O estudo contabiliza casos identificados pelas autoridades. Esse número não indica o risco de uma criança se perder em um passeio. A etiqueta facilita o contato em caso de desencontro. Ela não rastreia a criança nem previne o tráfico.</p>
-<p>No Brasil, denuncie violações de direitos pelo <a href="tel:100">Disque 100</a>. Em caso de perigo imediato, ligue <a href="tel:190">190</a>.</p></details>
-<a href="https://www.unodc.org/documents/data-and-analysis/glotip/2024/GLOTIP2024_BOOK.pdf">Ler a fonte original • Relatório do UNODC de 2024 (PDF em inglês)</a>
+</script><section class="signals wrap" id="seguranca" aria-labelledby="info">
+<h2 id="info">Se vocês se perderem de vista, o que fazer?</h2>
+<p>Toque nos balões para ver dados e orientações do Ministério da Justiça.</p>
+<div class="bubbles">
+<details><summary><b>100</b>Alertas Amber no Brasil<small>ago/2023 a jul/2026</small></summary>
+<p>O Brasil emitiu 100 alertas para ajudar nas buscas por crianças e adolescentes em risco iminente. Esse número conta alertas emitidos. O total de desaparecimentos e o de buscas ainda abertas são indicadores diferentes.</p></details>
+<details><summary><b>9</b>crianças e adolescentes localizados após o alerta<small>ago/2023 a jul/2026</small></summary>
+<p>O Ministério informou que nove crianças e adolescentes foram localizados após o acionamento do Alerta Amber nesse período. O balanço não informa quantos casos continuam em aberto.</p></details>
+<details><summary><b>24 horas?</b>Não espere para agir</summary>
+<p>Se uma criança desaparecer, comunique imediatamente a Polícia Civil e registre a ocorrência. Não há prazo mínimo de espera. Informe onde ela foi vista pela última vez e como estava vestida.</p></details>
+<details><summary><b>1 foto</b>antes de sair de casa</summary>
+<p>Fotografe seu filho com a roupa do passeio. Se precisar de ajuda, você terá uma imagem atual para mostrar à polícia. Combine também um ponto de encontro fácil de reconhecer.</p></details>
 </div>
-<figure><img src="assets/relatorio-onu.jpg" alt="Capa do Relatório Global sobre Tráfico de Pessoas de 2024 da ONU" loading="lazy"></figure></article>
+<button type="button" class="still">Pausar movimento</button>
+<p class="bridge"><strong>Seu filho sabe seu telefone de memória?</strong> Um contato na roupa pode ajudar quem o encontrar a avisar você. Teste o QR Code antes do passeio e mantenha a criança por perto. A etiqueta não tem GPS.</p>
+<div class="sources">Ministério da Justiça e Segurança Pública<br>
+<a href="https://www.gov.br/mj/pt-br/assuntos/noticias/df-concentra-quase-metade-dos-alertas-amber-emitidos-no-pais-desde-2023">Dados do Alerta Amber</a> ·
+<a href="https://www.gov.br/mj/pt-br/assuntos/noticias/ferias-escolares-exigem-atencao-redobrada-para-evitar-o-desaparecimento-de-criancas">Orientações para famílias</a></div>
+</section>
+<script>
+(()=>{
+ const area=document.querySelector('.signals'),btn=area.querySelector('.still');
+ btn.onclick=()=>{btn.textContent=area.classList.toggle('paused')?'Retomar movimento':'Pausar movimento'};
+})();
+</script>
 </div><section class="faq" id="duvidas"><div class="wrap narrow">
   <h2>Perguntas frequentes</h2>
   <details><summary>O que recebo depois da compra?</summary><p>Você recebe o acesso ao aplicativo gerador de etiquetas personalizadas. Escolha o plano pelo WhatsApp. Após a confirmação manual do Pix, você recebe seu link na conversa. Você faz a impressão em casa ou em uma gráfica.</p></details>
@@ -471,7 +501,7 @@ if('IntersectionObserver' in window){
  const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{
  if(entry.isIntersecting){entry.target.classList.add('arrived');reveal.unobserve(entry.target)}
  }));
- document.querySelectorAll('#como li,#depoimentos .wrap,.report,.family aside,.plan-options').forEach(el=>reveal.observe(el));
+ document.querySelectorAll('#como li,#depoimentos .wrap,.signals,.family aside,.plan-options').forEach(el=>reveal.observe(el));
 }
 </script>
 <footer class="site-footer">
