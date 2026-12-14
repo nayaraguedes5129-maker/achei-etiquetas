@@ -162,7 +162,14 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
 .hero .hero-figure{max-width:440px;order:1}
 @media(max-width:700px){.hero .hero-grid{width:96%;max-width:620px;gap:12px}}
 
-.chats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;max-width:900px;margin:24px auto 0;align-items:start}
+ .chats{display:flex;gap:20px;align-items:flex-start;max-width:490px;margin:auto;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:18px;box-shadow:0 10px 28px #68113620}
+.chats .chat{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;background:radial-gradient(#d8cabb66 1px,transparent 1px) 0 0/14px 14px,#f3ebe1}
+.chats .chat h3{background:#106359}
+.slider-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px auto;color:var(--berry);font-weight:700}
+.slider-nav button{border:1px solid #edc4d4;background:white;color:inherit;min-width:44px;height:44px;border-radius:24px;font:700 24px/1 Inter,sans-serif;cursor:pointer}
+.slider-nav .toggle{font-size:14px;padding:0 15px}
+.slider-nav button:hover{background:var(--berry);color:white}
+@media(prefers-reduced-motion:no-preference){.chats{transition:height .4s ease}}
 .chat{text-align:left;background:#f1e9df;border-radius:18px;padding:0 12px 14px;overflow:hidden}
 .chat h3{margin:0 -12px 14px;padding:12px 18px;background:var(--berry);color:white;font:700 18px/1.45 Inter,sans-serif}
 .chat small{display:block;color:#fff1bf;font-size:13px}
@@ -247,7 +254,13 @@ if(end)run();
 </div></section>
 <section class="testimonials" id="depoimentos"><div class="wrap">
 <h2>A nossa etiqueta no dia a dia das mães</h2>
-<div class="chats"><article class="chat"><h3><small>Conversa simulada</small>Contato pelo WhatsApp</h3>
+<div class="slider-nav">
+<button type="button" aria-label="Conversa anterior">←</button>
+<span>1 de 4</span>
+<button type="button" aria-label="Próxima conversa">→</button>
+<button type="button" class="toggle">Pausar</button>
+</div>
+<div class="chats" tabindex="0" role="region" aria-label="Conversas simuladas" aria-roledescription="carrossel"><article class="chat"><h3><small>Conversa simulada</small>Contato pelo WhatsApp</h3>
 <p>Oi! Vim contar que testei a etiqueta na camiseta do meu filho 😊 <time>09:12</time></p>
 <p>Minha irmã apontou a câmera pro QR Code e já conseguiu me chamar aqui no WhatsApp. Achei tão prático! ❤️ <time>09:13</time></p>
 <p class="reply">Que bom que deu certo! Obrigada por contar pra gente 💕 <time>09:15</time></p>
@@ -276,7 +289,50 @@ if(end)run();
 <p>Testei sim, deu certinho! Posso usar o mesmo QR Code nos outros vestidos dela também? <time>16:29</time></p>
 <p class="reply">Pode sim! É só imprimir mais cópias da mesma etiqueta. Depois de aplicar, teste com a câmera do celular em cada vestido 😊 <time>16:34</time></p>
 </article>
-</div>
+</div><script>
+(()=>{
+ const rail=document.querySelector('.chats'),slides=[...rail.children];
+ const [prev,next,toggle]=document.querySelectorAll('.slider-nav button');
+ const count=document.querySelector('.slider-nav span');
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let index=0,active=!motion.matches,visible=false,timer;
+ function schedule(){
+   clearTimeout(timer);
+   toggle.textContent=active?'Pausar':'Retomar';
+   if(active && visible && !document.hidden){
+     const words=slides[index].innerText.trim().split(/\s+/).length;
+     timer=setTimeout(()=>move(1),Math.max(9000,words*290));
+   }
+ }
+ function size(){rail.style.height=slides[index].offsetHeight+'px'}
+ function sync(){
+   index=Math.round(rail.scrollLeft/((rail.scrollWidth-rail.clientWidth)/(slides.length-1)));
+   index=Math.max(0,Math.min(index,slides.length-1));
+   count.textContent=(index+1)+' de '+slides.length;
+   size();schedule();
+ }
+ function move(dir){
+   const target=(index+dir+slides.length)%slides.length;
+   rail.scrollTo({left:target*(rail.scrollWidth-rail.clientWidth)/(slides.length-1),behavior:motion.matches?'instant':'smooth'});
+ }
+ function pause(){active=false;schedule()}
+ prev.onclick=()=>{pause();move(-1)};
+ next.onclick=()=>{pause();move(1)};
+ toggle.onclick=()=>{active=!active;schedule()};
+ rail.onpointerdown=pause;
+ rail.onfocus=pause;
+ rail.onkeydown=e=>{
+   if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();pause();move(e.key==='ArrowLeft'?-1:1)}
+ };
+ rail.onscroll=sync;
+ document.addEventListener('visibilitychange',schedule);
+ motion.onchange=pause;
+ const observer=new ResizeObserver(size);
+ slides.forEach(slide=>observer.observe(slide));
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(rail);
+ sync();
+})();
+</script>
 </div></section>
 <section class="context"><div class="wrap context-grid">
   <div class="context-copy"><h2>Um instante basta para vocês se desencontrarem.</h2>
