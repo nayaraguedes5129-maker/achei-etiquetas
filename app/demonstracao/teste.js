@@ -65,11 +65,27 @@ function updateOffer(){
  if(a.textContent!==label)a.textContent=label;
  });
 }
+const zapService='https://etiquetas-zap.nayaraguedes5129.workers.dev';
+let reference;
+try{reference=JSON.parse(localStorage.getItem('achei-offer1'))?.id||localStorage.getItem('zap-code')}catch{}
+if(!/^AE-[A-F0-9]{12}$/.test(reference))reference='AE-'+crypto.randomUUID().replaceAll('-','').slice(0,12).toUpperCase();
+try{localStorage.setItem('zap-code',reference)}catch{}
+function sendStage(stage,plan='',amount=0){
+ const id=deal?.id||reference;
+ fetch(zapService+'/event',{method:'POST',referrerPolicy:'no-referrer',credentials:'omit',keepalive:true,body:JSON.stringify({id,stage,plan,amount})}).catch(()=>{});
+}
+sendStage(1);
+[checkout,familyCheckout].forEach((a,i)=>a.addEventListener('click',()=>{
+ updateOffer();
+ const prices=priceAt(Math.max(0,Date.now()-deal.start));
+ sendStage(4,i?'F':'E',prices[i]);
+}));
+
 function startOffer(){
  if(!deal){
  try{deal=JSON.parse(localStorage.getItem('achei-offer1'))}catch{}
  if(!/^AE-[A-F0-9]{12}$/.test(deal?.id)||!Number.isFinite(deal.start)){
- deal={id:'AE-'+crypto.randomUUID().replaceAll('-','').slice(0,12).toUpperCase(),start:Date.now()};
+ deal={id:reference,start:Date.now()};
  try{localStorage.setItem('achei-offer1',JSON.stringify(deal))}catch{}
  }
  setInterval(updateOffer,1000);
@@ -184,7 +200,7 @@ form.addEventListener('submit', (event) => {
   document.getElementById('qr-test').href = url;
   completed.hidden = false;
   resetPdf();
-  startOffer();purchaseOptions.hidden = false;
+  startOffer();sendStage(2);purchaseOptions.hidden = false;
   if (!trackedTrial) {
     trackPixel('EtiquetaTesteGerada');
     trackedTrial = true;
@@ -353,7 +369,7 @@ async function preparePdf(){
     download.href=openPdf.href=blobUrl;
     download.hidden=openPdf.hidden=tip.hidden=false;
     downloadStatus.textContent='Seu PDF está pronto!';
-    function remember(){try{localStorage.setItem(key,hash)}catch{}}
+    function remember(){sendStage(3);try{localStorage.setItem(key,hash)}catch{}}
     download.onclick=openPdf.onclick=remember;
     if(window.File && navigator.share && navigator.canShare){
       const file=new File([blob],filename,{type:'application/pdf'});
