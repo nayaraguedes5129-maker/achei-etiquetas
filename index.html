@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Achei Etiquetas | Identificação infantil com QR Code</title>
-<meta name="description" content="Crie e imprima até 14 etiquetas com QR Code para roupas infantis. Facilite o contato com você em caso de imprevisto.">
+<meta name="description" content="Gere etiquetas ilimitadas com QR Code para roupas infantis no Plano Familiar. Facilite o contato com você em caso de imprevisto.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -99,9 +99,6 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
 
 .site-footer{padding:0}
 .site-footer>.wrap{padding-block:26px}
-.testimonials{background:#fce8ef;color:var(--ink);text-align:center;padding:clamp(28px,5vw,55px) 0}
-.testimonials .wrap{display:block}
-.testimonials h2{font-size:clamp(1.3rem,2.1vw,1.8rem);line-height:1.25}
 
 
 @media(prefers-reduced-motion:no-preference){
@@ -162,42 +159,13 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
 .hero .hero-figure{max-width:440px;order:1}
 @media(max-width:700px){.hero .hero-grid{width:96%;max-width:620px;gap:12px}}
 
- .chats{display:flex;gap:20px;align-items:flex-start;max-width:490px;margin:auto;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:18px;box-shadow:0 10px 28px #68113620}
-.chats .chat{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;background:radial-gradient(#d8cabb66 1px,transparent 1px) 0 0/14px 14px,#f3ebe1}
-.chats .chat h3{background:#106359}
-.slider-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px auto;color:var(--berry);font-weight:700}
-.slider-nav button{border:1px solid #edc4d4;background:white;color:inherit;min-width:44px;height:44px;border-radius:24px;font:700 24px/1 Inter,sans-serif;cursor:pointer}
-.slider-nav .toggle{font-size:14px;padding:0 15px}
-.slider-nav button:hover{background:var(--berry);color:white}
-@media(prefers-reduced-motion:no-preference){.chats{transition:height .4s ease}}
-.chat{text-align:left;background:#f1e9df;border-radius:18px;padding:0 12px 14px;overflow:hidden}
-.chat h3{margin:0 -12px 14px;padding:12px 18px;background:var(--berry);color:white;font:700 18px/1.45 Inter,sans-serif}
-.chat small{display:block;color:#fff1bf;font-size:13px}
-.chat p{display:flow-root;margin:7px 0 0;padding:9px 12px;background:white;color:#202321;border-radius:4px 14px 14px;width:fit-content;max-width:92%;font:400 16px/1.38 Inter,sans-serif;box-shadow:0 1px 2px #40241020}
-.chat .reply{margin-left:auto;background:#dcf8ce;border-radius:14px 4px 14px 14px}
-.chat time{float:right;margin:5px 0 0 10px;color:#505c57;font-size:12px}
 
 #free-window{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 12px;background:#fff2c7;color:#53142f;font-size:clamp(13px,3.5vw,16px);line-height:1.3;text-align:center}
 #free-window time{font:bold 21px monospace}
 #free-window a{background:#871143;color:white;padding:8px 13px;border-radius:22px;white-space:nowrap}
 
-.chats{max-width:580px;cursor:zoom-in}
-.chat p{font-size:17px;line-height:1.45}
-.slider-nav{margin:12px auto 0}
-.expand,#reader button{color:var(--berry);font:700 15px Inter,sans-serif;padding:12px;background:none;border:0;cursor:pointer;text-decoration:underline}
-#reader{width:min(96%,740px);max-height:94dvh;border:0;padding:0;border-radius:20px}
-#reader::backdrop{background:#27091ed9}
-#reader>div{position:sticky;top:0;background:white;display:flex;justify-content:space-between;align-items:center;padding:6px 14px;color:var(--berry)}
-#reader section{padding:0}
-#reader .chat p{font-size:clamp(19px,3vw,24px);max-width:97%}
-body:has(#reader[open]){overflow:hidden}
-#depoimentos{background:linear-gradient(120deg,#68143c,#ac2457);text-align:center;padding:48px 0;color:white}
-#depoimentos h2{color:white;margin:14px auto 25px}
-#depoimentos small{font-weight:800;letter-spacing:2px}
-#depoimentos .button{white-space:normal;max-width:100%}
 .family{background:#fcf0e9;padding:40px 0}
-@media(max-width:650px){.chat p{font-size:16px}.slider-nav{gap:7px}}
-@media(prefers-reduced-motion:no-preference){@keyframes appear{from{opacity:.3;transform:translateY(18px)}to{opacity:1;transform:none}}.arrived,#reader[open]{animation:appear .55s ease-out}}
+@media(prefers-reduced-motion:no-preference){@keyframes appear{from{opacity:.3;transform:translateY(18px)}to{opacity:1;transform:none}}.arrived{animation:appear .55s ease-out}}
 
 .signals{text-align:center;padding:36px clamp(14px,3vw,36px);border-radius:28px;background:linear-gradient(145deg,#661337,#961950);color:white}
 .signals h2{color:white;font-size:clamp(25px,3vw,36px);line-height:1.15;margin:0 auto 12px}
@@ -223,16 +191,36 @@ body:has(#reader[open]){overflow:hidden}
 .bubbles details[open] p{animation:appear .3s ease-out}}
 @media(prefers-reduced-motion:reduce){.still{display:none}}
 @media(max-width:680px){.signals .bubbles{grid-template-columns:100%;gap:24px}.bubbles details{width:94%}.bubbles details:nth-child(even){justify-self:end}.bubbles summary{min-height:110px;padding:16px 50px 16px 18px}}
+
+.opening{text-align:center;padding:4px 6px 0}
+.tagline{display:inline-flex;align-items:center;gap:7px;color:#ffea93;font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:1.7px}
+.opening h1{font:800 clamp(25px,7.6vw,42px)/1.04 "Baloo 2",system-ui;margin:5px 0 8px;letter-spacing:-.035em}
+.opening h1 em{color:#ffe277;font-style:normal}
+.opening p{max-width:43ch;font-size:clamp(14px,3.7vw,18px);line-height:1.42;margin:auto;text-wrap:balance}
+.hero .filme{box-shadow:0 0 0 3px #fff8,0 16px 36px #46032750;border-radius:22px}
+@media(min-width:880px){
+.hero .hero-grid{max-width:1140px;grid-template-columns:1fr 1fr;gap:24px 44px;padding-top:20px}
+.opening,.hero .hero-copy{text-align:left;grid-column:1;justify-items:start;width:100%;padding:0}
+.opening{align-self:end}
+.opening h1{font-size:clamp(34px,4.2vw,54px);margin:14px 0}
+.opening p{margin:0}
+.hero .filme{grid-area:1/2/3/3;align-self:center}
+.hero .hero-figure{grid-column:1/-1}
+}
 </style><script defer src="assets/prazo.js"></script></head>
 <body>
 <header><div class="wrap header-inner">
   <img class="logo" src="data:image/webp;base64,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" width="56" height="56" alt="Achei Etiquetas, logotipo do ursinho">
-  <nav aria-label="Navegação"><a href="#como">Como usar</a><a href="#depoimentos">Depoimentos</a></nav>
+  <nav aria-label="Navegação"><a href="#como">Como usar</a><a href="#planos-titulo">Ver planos</a></nav>
 </div></header>
 <div id="free-window"><strong>Uma etiqueta grátis por navegador</strong><time role="timer">5:00</time><a href="app/demonstracao/">Criar agora</a></div>
 <main>
 <section class="hero" aria-labelledby="titulo"><div class="wrap hero-grid">
-  <p class="intro">Veja como funciona a etiqueta Achei</p>
+  <div class="opening">
+<span class="tagline"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h10l9 9-10 10-9-9Z"/><circle cx="8" cy="8" r="1.5"/></svg>Achei Etiquetas</span>
+<h1 id="titulo">Seu contato na roupa.<br><em>Um jeito de te avisar.</em></h1>
+<p>Quem encontrar seu filho pode ler o QR Code da etiqueta e chamar você no WhatsApp.</p>
+</div>
   <div class="filme">
 <video id="video-achei" aria-label="Como funciona a etiqueta com QR Code" src="assets/achei.mp4" preload="auto" autoplay muted playsinline controls loop poster="data:image/jpeg;base64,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"></video>
 <button type="button" id="som-achei">Ativar som</button>
@@ -251,9 +239,7 @@ body:has(#reader[open]){overflow:hidden}
  if(v.paused) await v.play().catch(()=>{b.textContent='Assistir com som';b.hidden=false});
 })();
 </script><div class="hero-copy">
-    <h1 id="titulo">Se seu filho se perder na multidão, <em>como alguém vai avisar você?</em></h1>
-    <p class="hero-description">Com a etiqueta Achei na roupa, quem encontrar seu filho pode escanear o QR Code e falar com você pelo WhatsApp.</p>
-<p class="hero-proof"><strong>Sua primeira etiqueta é grátis.</strong> Personalize pelo celular e baixe o PDF para imprimir em papel transfer em casa ou na gráfica.</p>
+    <p class="hero-proof"><strong>Sua primeira etiqueta é grátis.</strong> Personalize pelo celular e baixe o PDF para imprimir em papel transfer em casa ou na gráfica.</p>
 
 <div class="hero-actions">
     <a class="button motion" href="app/demonstracao/">Criar minha etiqueta grátis</a>
@@ -262,99 +248,6 @@ body:has(#reader[open]){overflow:hidden}
 <a class="hero-reviews" href="https://wa.me/5519992348473">Tirar dúvidas pelo WhatsApp</a>
   </div>
   
-</div></section>
-<section class="testimonials" id="exemplos"><div class="wrap">
-<h2>A nossa etiqueta no dia a dia das mães</h2><p>Conversas ilustrativas</p>
-<div class="slider-nav">
-<button type="button" aria-label="Conversa anterior">←</button>
-<span>1 de 4</span>
-<button type="button" aria-label="Próxima conversa">→</button>
-<button type="button" class="toggle">Pausar</button>
-</div>
-<button class="expand" type="button" aria-haspopup="dialog">⤢ Ampliar conversa</button>
-<dialog id="reader" aria-label="Conversa ilustrativa"><div><b>Exemplo ilustrativo</b><button type="button" autofocus>Fechar ×</button></div><section></section></dialog>
-<div class="chats" tabindex="0" role="region" aria-label="Conversas simuladas" aria-roledescription="carrossel"><article class="chat"><h3>Contato pelo WhatsApp</h3>
-<p>Oi! Vim contar que testei a etiqueta na camiseta do meu filho 😊 <time>09:12</time></p>
-<p>Minha irmã apontou a câmera pro QR Code e já conseguiu me chamar aqui no WhatsApp. Achei tão prático! ❤️ <time>09:13</time></p>
-<p class="reply">Que bom que deu certo! Obrigada por contar pra gente 💕 <time>09:15</time></p>
-</article>
-<article class="chat"><h3>Teste em família</h3>
-<p>Oii, vim te contar que deu certo aqui 😍 <time>10:21</time></p>
-<p>Coloquei a etiqueta na camiseta do meu pequeno e pedi pro meu marido testar <time>10:22</time></p>
-<p>Ele apontou a câmera pro QR Code e já abriu a conversa comigo no WhatsApp kkk <time>10:22</time></p>
-<p>Amei! Já vou colocar nas outras camisetas também ❤️ <time>10:22</time></p>
-<p class="reply">Ahh, que bom! Obrigada por contar pra gente 🥰 <time>10:25</time></p>
-</article>
-<article class="chat"><h3>Passeio da escola</h3>
-<p>Oii! Consegui imprimir aqui em casa 🥰 <time>18:36</time></p>
-<p>Achei que ia ter que ir na gráfica kkk <time>18:36</time></p>
-<p>Já coloquei uma na camiseta da minha filha pro passeio da escola amanhã <time>18:37</time></p>
-<p>Testei o QR Code e deu certinho ❤️ <time>18:37</time></p>
-<p class="reply">Oba! Que ela aproveite muito o passeio 🥰 <time>18:39</time></p>
-</article>
-<article class="chat"><h3>Cuidado com a mãe</h3>
-<p>Oi! Consegui colocar a etiqueta até na blusa da minha mãe ❤️ <time>15:34</time></p>
-<p>Ela tem Alzheimer e às vezes fica tão confusa que nem reconhece a gente <time>15:34</time></p>
-<p>Tenho muito medo dela se perder <time>15:35</time></p>
-<p>Uma vez ela saiu correndo do nada. Tive que chamar a polícia e tudo <time>15:35</time></p>
-<p>Pelo menos é uma proteção a mais pra ela, né? Se alguém ler o QR Code, consegue falar comigo <time>15:36</time></p>
-<p class="reply">Nossa, que susto deve ter sido pra vocês duas! ❤️ A etiqueta pode ajudar alguém a falar com você se sua mãe precisar de ajuda. Você já testou o QR Code na blusa? <time>16:23</time></p>
-<p>Testei sim, deu certinho! Posso usar o mesmo QR Code nos outros vestidos dela também? <time>16:29</time></p>
-<p class="reply">Pode sim! É só imprimir mais cópias da mesma etiqueta. Depois de aplicar, teste com a câmera do celular em cada vestido 😊 <time>16:34</time></p>
-</article>
-</div><script>
-(()=>{
- const rail=document.querySelector('.chats'),slides=[...rail.children];
- const [prev,next,toggle]=document.querySelectorAll('.slider-nav button');
- const count=document.querySelector('.slider-nav span');
- const motion=matchMedia('(prefers-reduced-motion: reduce)');
- let index=0,active=!motion.matches,visible=false,timer;
- function schedule(){
-   clearTimeout(timer);
-   toggle.textContent=active?'Pausar':'Retomar';
-   if(active && visible && !document.hidden){
-     const words=slides[index].innerText.trim().split(/\s+/).length;
-     timer=setTimeout(()=>move(1),Math.max(9000,words*290));
-   }
- }
- function size(){rail.style.height=slides[index].offsetHeight+'px'}
- function sync(){
-   index=Math.round(rail.scrollLeft/((rail.scrollWidth-rail.clientWidth)/(slides.length-1)));
-   index=Math.max(0,Math.min(index,slides.length-1));
-   count.textContent=(index+1)+' de '+slides.length;
-   size();schedule();
- }
- function move(dir){
-   const target=(index+dir+slides.length)%slides.length;
-   rail.scrollTo({left:target*(rail.scrollWidth-rail.clientWidth)/(slides.length-1),behavior:motion.matches?'instant':'smooth'});
- }
- function pause(){active=false;schedule()}
- prev.onclick=()=>{pause();move(-1)};
- next.onclick=()=>{pause();move(1)};
- toggle.onclick=()=>{active=!active;schedule()};
- const reader=document.querySelector('#reader');
- document.querySelector('.expand').onclick=()=>{
-   pause();
-   reader.querySelector('section').replaceChildren(slides[index].cloneNode(true));
-   reader.showModal();
-   reader.scrollTop=0;
- };
- reader.querySelector('button').onclick=()=>reader.close();
- rail.onclick=()=>document.querySelector('.expand').click();
- rail.onpointerdown=pause;
- rail.onfocus=pause;
- rail.onkeydown=e=>{
-   if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();pause();move(e.key==='ArrowLeft'?-1:1)}
- };
- rail.onscroll=sync;
- document.addEventListener('visibilitychange',schedule);
- motion.onchange=pause;
- const observer=new ResizeObserver(size);
- slides.forEach(slide=>observer.observe(slide));
- new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(rail);
- sync();
-})();
-</script>
 </div></section>
 <section class="context"><div class="wrap context-grid">
   <div class="context-copy"><h2>Um instante basta para vocês se desencontrarem.</h2>
@@ -392,11 +285,7 @@ body:has(#reader[open]){overflow:hidden}
     <li class="surface"><span class="step-icons" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><rect x="8" y="8" width="3" height="3"/><path d="M15 8h1v3m-8 4h3m4 0h1v1"/></svg></span><h3>O QR facilita o contato</h3><p>Quem encontrar a criança pode usar a câmera do celular para abrir o WhatsApp.</p></li>
   </ol>
 </div></section>
-<section id="depoimentos"><div class="wrap">
-<small>DEPOIMENTOS</small>
-<h2>Como foi usar a etiqueta na sua família?</h2>
-<a class="button" href="https://wa.me/5519992348473?text=Oi%21%20Quero%20contar%20como%20foi%20usar%20a%20etiqueta%20Achei.">Enviar meu depoimento pelo WhatsApp</a>
-</div></section><div class="family"><section class="signals wrap" id="seguranca" aria-labelledby="info">
+<div class="family"><section class="signals wrap" id="seguranca" aria-labelledby="info">
 <h2 id="info">E se, na hora do susto, seu filho só conseguir dizer “quero minha mãe”?</h2>
 <p class="lead-qr">Com a etiqueta Achei na roupa, ele não precisa lembrar seu telefone. Quem estiver ajudando pode escanear o QR Code e falar com você pelo WhatsApp.</p>
 <div class="bubbles">
@@ -406,8 +295,8 @@ body:has(#reader[open]){overflow:hidden}
 <p>O QR Code abre uma conversa com você. A pessoa pode tocar em enviar para avisar que está com seu filho e dizer onde vocês podem se encontrar.</p></details>
 <details><summary><b>Do seu jeito</b>Você escolhe o que aparece</summary>
 <p>Personalize a etiqueta com o apelido que ele reconhece, uma figurinha e o contato de quem vai atender.</p></details>
-<details><summary><b>Até 14 peças</b>Uma para cada ocasião</summary>
-<p>Com o plano Essencial, você cria até 14 etiquetas para o uniforme, a camiseta do parque e as roupas de passeio. Baixe o PDF e imprima em papel transfer em casa ou na gráfica.</p></details>
+<details><summary><b>Sem limite</b>Gere etiquetas ilimitadas no Plano Familiar</summary>
+<p>No Plano Familiar, personalize quantas etiquetas quiser para os uniformes, as camisetas de passeio e as roupas dos irmãos. Baixe o PDF e imprima em papel transfer em casa ou na gráfica.</p></details>
 </div>
 <button type="button" class="still">Pausar movimento</button>
 <p class="bridge"><strong>Qual camiseta ele vai usar no próximo passeio?</strong>Comece por ela.</p>
@@ -436,11 +325,10 @@ body:has(#reader[open]){overflow:hidden}
       </div>
       <div>
         <dt>Plano Familiar</dt>
-        <dd>Opção premium com etiquetas ilimitadas e mais figurinhas.</dd>
+        <dd>Gere etiquetas ilimitadas para toda a família e escolha entre mais figurinhas.</dd>
       </div>
     </dl>
     <a class="button plan-checkout" href="app/demonstracao/">Criar minha etiqueta grátis</a>
-    <p class="plan-tip"><strong>Quanto custa cada etiqueta?</strong> Nos primeiros 30 minutos após gerar a primeira etiqueta neste navegador, o Essencial custa R$ 19,90. Se criar as 14 etiquetas, cada uma sai por cerca de R$ 1,42, sem contar papel e impressão.</p>
 <p class="plan-tip"><strong>Dica de aplicação.</strong> Escolha uma parte lisa da roupa para facilitar a leitura do QR Code.</p>
   </section>
 </div></section>
@@ -469,7 +357,7 @@ if('IntersectionObserver' in window){
  const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{
  if(entry.isIntersecting){entry.target.classList.add('arrived');reveal.unobserve(entry.target)}
  }));
- document.querySelectorAll('#como li,#depoimentos .wrap,.signals,.plan-options').forEach(el=>reveal.observe(el));
+ document.querySelectorAll('#como li,.signals,.plan-options').forEach(el=>reveal.observe(el));
 }
 </script>
 <footer class="site-footer">
