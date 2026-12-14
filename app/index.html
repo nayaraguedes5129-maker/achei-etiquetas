@@ -459,8 +459,9 @@ function updateUsageCounter(){
   if(countEl) countEl.textContent = count;
   const box = $('usage-counter');
   if(box){
-    box.innerHTML = count >= LABEL_LIMIT
-      ? 'Limite atingido: você já gerou 14 de 14 etiquetas.'
+    box.hidden = count >= LABEL_LIMIT;
+    box.innerHTML = box.hidden
+      ? ''
       : 'Etiquetas geradas: <span id="usage-count">' + count + '</span> de 14. Restam ' + (LABEL_LIMIT-count) + '.';
   }
   const remaining = remainingLabels();
@@ -477,7 +478,7 @@ function updateUsageCounter(){
   $('sheet-mirror').disabled = locked || busy;
   $('btn-download').disabled = locked || !valid || busy;
   $('btn-sheet').disabled = locked || !valid || busy;
-  $('btn-download').title = $('btn-sheet').title = locked ? 'Você já atingiu o limite de 14 etiquetas.' : '';
+  $('btn-download').title = $('btn-sheet').title = locked ? 'Para gerar mais etiquetas, fale com a Achei Etiquetas.' : '';
   if (!busy) $('btn-sheet').textContent = 'Baixar folha A4 (PDF)' + (remaining ? ' · ' + qty.value + ' un.' : '');
 }
 function consumeLabels(amount){
