@@ -1,3 +1,29 @@
+
+// Anonymous, independent milestones. Never submit form values or order data.
+const trackAcheiStep = (() => {
+  const key = 'achei-fb-journey-v1';
+  let session;
+  return function record(step) {
+    try {
+      const now = Date.now();
+      if (!session) {
+        try { session = JSON.parse(sessionStorage.getItem(key)); } catch {}
+      }
+      if (!session || !/^[A-F0-9]{9}$/.test(session.id) || !(now - session.last >= 0 && now - session.last < 1800000)) {
+        const bytes = crypto.getRandomValues(new Uint8Array(5));
+        session = {id:Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('').slice(0,9).toUpperCase()};
+      }
+      session.last = now;
+      try { sessionStorage.setItem(key,JSON.stringify(session)); } catch {}
+      const body = JSON.stringify({id:'AE-FB'+session.id+step,stage:1});
+      const send = () => fetch('https://etiquetas-zap.nayaraguedes5129.workers.dev/event',{
+        method:'POST',body,credentials:'omit',referrerPolicy:'no-referrer',keepalive:true
+      }).then(r=>{if(!r.ok) throw Error('evento');});
+      send().catch(()=>setTimeout(()=>send().catch(()=>{}),1500));
+    } catch {}
+  };
+})();
+trackAcheiStep('2');
 const trialPalette = document.createElement('style');
 trialPalette.textContent = `
 #label-card { background: white; border: 1px solid #ded8da; border-radius: 11px; }
@@ -151,6 +177,7 @@ form.addEventListener('submit', (event) => {
   try {
     renderCode(url);
   } catch {
+    trackAcheiStep('B');
     return showError('Não foi possível gerar o QR Code. Confira sua conexão e tente novamente.', form.querySelector('button'));
   }
   updateLabelPreview();
@@ -159,6 +186,7 @@ form.addEventListener('submit', (event) => {
   completed.hidden = false;
   resetPdf();
   purchaseOptions.hidden = false;
+  trackAcheiStep('3');
   if (!trackedTrial) {
     trackPixel('EtiquetaTesteGerada');
     trackedTrial = true;
@@ -172,7 +200,7 @@ function trackPixel(eventName) {
 }
 
 let trackedTrial = false;
-checkout.addEventListener('click', () => trackPixel('CliqueComprarEtiquetas'));
+checkout.addEventListener('click', () => {trackAcheiStep('7');trackPixel('CliqueComprarEtiquetas');});
 
 
 function addTransferGuide(pdf, image) {
@@ -266,6 +294,8 @@ async function preparePdf(){
     let previous;
     try{previous=localStorage.getItem(key)}catch{}
     if(previous && previous!==hash){
+      trackAcheiStep('8');
+      title.textContent='Prévia da etiqueta • amostra já utilizada';
       downloadStatus.textContent='Você já baixou a amostra neste navegador. Use os mesmos dados e desenho para repetir o download ou escolha um plano para criar outras etiquetas.';
       return;
     }
@@ -298,18 +328,21 @@ async function preparePdf(){
     download.hidden=openPdf.hidden=tip.hidden=false;
     downloadStatus.textContent='Seu PDF está pronto!';
     function remember(){try{localStorage.setItem(key,hash)}catch{}}
-    download.onclick=openPdf.onclick=remember;
+    trackAcheiStep('4');
+    download.onclick=()=>{remember();trackAcheiStep('5')};
+    openPdf.onclick=()=>{remember();trackAcheiStep('6')};
     if(window.File && navigator.share && navigator.canShare){
       const file=new File([blob],filename,{type:'application/pdf'});
       if(navigator.canShare({files:[file]})){
         sendPdf.hidden=false;
         sendPdf.onclick=async()=>{
-          try{await navigator.share({files:[file]});remember()}
+          try{await navigator.share({files:[file]});remember();trackAcheiStep('A')}
           catch(err){if(err.name!=='AbortError')downloadStatus.textContent='Baixe o PDF e anexe como Documento no WhatsApp.'}
         };
       }
     }
   }catch{
+    if(version===previewVersion && !blobUrl)trackAcheiStep('9');
     if(version===previewVersion && !blobUrl)downloadStatus.textContent='Não foi possível preparar o PDF. Abra esta página no Chrome ou Safari e toque em Gerar novamente.';
   }
 }
