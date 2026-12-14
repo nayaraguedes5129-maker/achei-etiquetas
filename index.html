@@ -180,12 +180,6 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
 #free-window{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 12px;background:#fff2c7;color:#53142f;font-size:clamp(13px,3.5vw,16px);line-height:1.3;text-align:center}
 #free-window time{font:bold 21px monospace}
 #free-window a{background:#871143;color:white;padding:8px 13px;border-radius:22px;white-space:nowrap}
-.guide{max-width:760px;margin:40px auto;padding:clamp(18px,4vw,36px);background:white;border-radius:22px;border:1px solid #edd5df}
-.guide h2{font-size:clamp(24px,4vw,34px);line-height:1.18}
-.guide a{color:#86134a;font-weight:700;text-decoration:underline}
-.guide li{margin:10px 0}
-.guide ul{padding:0;list-style:none}
-.guide li::before{content:"✓";color:#986209;margin-right:10px}
 
 .chats{max-width:580px;cursor:zoom-in}
 .chat p{font-size:17px;line-height:1.45}
@@ -202,13 +196,6 @@ body:has(#reader[open]){overflow:hidden}
 #depoimentos small{font-weight:800;letter-spacing:2px}
 #depoimentos .button{white-space:normal;max-width:100%}
 .family{background:#fcf0e9;padding:40px 0}
-.family .guide{margin:0 auto 44px}
-.family li::before{display:none}
-.family label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:6px}
-.family input{width:21px;height:21px;flex:none;accent-color:#106359}
-.family label:has(:checked){background:#e6f6ef;border-radius:10px;color:#106359}
-.family progress{width:calc(100% - 76px);accent-color:#106359;margin-right:15px}
-.family output{font-weight:700}
 @media(max-width:650px){.chat p{font-size:16px}.slider-nav{gap:7px}}
 @media(prefers-reduced-motion:no-preference){@keyframes appear{from{opacity:.3;transform:translateY(18px)}to{opacity:1;transform:none}}.arrived,#reader[open]{animation:appear .55s ease-out}}
 
@@ -221,15 +208,14 @@ body:has(#reader[open]){overflow:hidden}
 .bubbles details:nth-child(4){--fill:#fff8ed;animation-delay:-3s}
 .bubbles summary{cursor:pointer;list-style:none;min-height:154px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:20px 50px 20px 23px;font-weight:700;line-height:1.3}
 .bubbles summary::-webkit-details-marker{display:none}
-.bubbles summary b{font-size:clamp(28px,4vw,40px);line-height:1.2;margin-bottom:5px}
+.bubbles summary b{font-size:clamp(21px,3vw,30px);line-height:1.2;margin-bottom:5px}
 .bubbles summary small{margin-top:6px}
 .bubbles summary::after{content:"+";position:absolute;right:14px;top:22px;background:#48132d;color:white;width:32px;height:32px;line-height:31px;border-radius:50%;text-align:center;font-size:23px}
 .bubbles details[open] summary::after{content:"−"}
 .bubbles details p{margin:0 22px;padding:14px 0 22px;border-top:1px solid #45132c44;line-height:1.5}
 .still{background:transparent;border:1px solid #ffffff99;color:white;border-radius:30px;padding:12px 18px;cursor:pointer;font-weight:700}
-.signals .bridge{max-width:640px;margin:24px auto}
+.signals .lead-qr{max-width:650px;margin:0 auto}.signals h2{max-width:36ch}.signals>small{display:block;margin-top:12px}.signals .button{max-width:100%;white-space:normal}.signals .bridge{max-width:640px;margin:24px auto}
 .bridge strong{display:block;color:#ffe087;font-size:20px}
-.sources{font-size:14px}.sources a{text-decoration:underline;display:inline-block;padding:6px}
 @keyframes drift{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
 @media(prefers-reduced-motion:no-preference){
 .bubbles details{animation:drift 2.5s ease-in-out infinite alternate}
@@ -410,7 +396,31 @@ body:has(#reader[open]){overflow:hidden}
 <small>DEPOIMENTOS</small>
 <h2>Como foi usar a etiqueta na sua família?</h2>
 <a class="button" href="https://wa.me/5519992348473?text=Oi%21%20Quero%20contar%20como%20foi%20usar%20a%20etiqueta%20Achei.">Enviar meu depoimento pelo WhatsApp</a>
-</div></section><section class="plans-section"><div class="wrap">
+</div></section><div class="family"><section class="signals wrap" id="seguranca" aria-labelledby="info">
+<h2 id="info">E se, na hora do susto, seu filho só conseguir dizer “quero minha mãe”?</h2>
+<p class="lead-qr">Com a etiqueta Achei na roupa, ele não precisa lembrar seu telefone. Quem estiver ajudando pode escanear o QR Code e falar com você pelo WhatsApp.</p>
+<div class="bubbles">
+<details><summary><b>Na camiseta</b>Seu contato vai com ele</summary>
+<p>A mochila pode ficar no ônibus. A etiqueta fica na roupa que seu filho está usando, até quando ele sai para brincar.</p></details>
+<details><summary><b>No WhatsApp</b>Uma mensagem já pronta</summary>
+<p>O QR Code abre uma conversa com você. A pessoa pode tocar em enviar para avisar que está com seu filho e dizer onde vocês podem se encontrar.</p></details>
+<details><summary><b>Do seu jeito</b>Você escolhe o que aparece</summary>
+<p>Personalize a etiqueta com o apelido que ele reconhece, uma figurinha e o contato de quem vai atender.</p></details>
+<details><summary><b>Até 14 peças</b>Uma para cada ocasião</summary>
+<p>Com o plano Essencial, você cria até 14 etiquetas para o uniforme, a camiseta do parque e as roupas de passeio. Baixe o PDF e imprima em papel transfer em casa ou na gráfica.</p></details>
+</div>
+<button type="button" class="still">Pausar movimento</button>
+<p class="bridge"><strong>Qual camiseta ele vai usar no próximo passeio?</strong>Comece por ela.</p>
+<a class="button" href="app/demonstracao/">Criar minha etiqueta grátis</a>
+<small>Produto digital · Impressão por sua conta · Sem mensalidade</small>
+</section>
+<script>
+(()=>{
+ const area=document.querySelector('.signals'),btn=area.querySelector('.still');
+ btn.onclick=()=>{btn.textContent=area.classList.toggle('paused')?'Retomar movimento':'Pausar movimento'};
+})();
+</script>
+</div><section class="plans-section"><div class="wrap">
   <h2>Etiquetas com QR Code para roupas infantis</h2>
   <p class="section-lead">Veja como a etiqueta fica na tela e personalize a sua antes de escolher um plano.</p>
   <div class="examples product-views">
@@ -434,49 +444,7 @@ body:has(#reader[open]){overflow:hidden}
 <p class="plan-tip"><strong>Dica de aplicação.</strong> Escolha uma parte lisa da roupa para facilitar a leitura do QR Code.</p>
   </section>
 </div></section>
-<div class="family"><aside class="guide wrap" aria-labelledby="cuidados">
-<div aria-hidden="true" style="letter-spacing:4px;font-size:23px">⭐⭐⭐⭐⭐</div><h2 id="cuidados">Cinco cuidados antes de sair com as crianças</h2>
-<progress max="5" value="0" aria-label="Cuidados conferidos"></progress><output>0 de 5</output><ul>
-<li><label><input type="checkbox">Combine um ponto de encontro fácil de reconhecer.</label></li>
-<li><label><input type="checkbox">Mostre à criança a quem pedir ajuda, como um funcionário identificado.</label></li>
-<li><label><input type="checkbox">Escolha qual adulto vai acompanhar a criança em cada momento.</label></li>
-<li><label><input type="checkbox">Evite expor endereço e informações de saúde na etiqueta.</label></li>
-<li><label><input type="checkbox">Teste o QR Code na roupa e confira se abre o contato certo.</label></li>
-</ul></aside>
-<script>
-const list=document.querySelector('aside.guide');
-list.onchange=()=>{
- const n=list.querySelectorAll(':checked').length;
- list.querySelector('progress').value=n;
- list.querySelector('output').textContent=n+' de 5';
-};
-list.onchange();
-</script><section class="signals wrap" id="seguranca" aria-labelledby="info">
-<h2 id="info">Se vocês se perderem de vista, o que fazer?</h2>
-<p>Toque nos balões para ver dados e orientações do Ministério da Justiça.</p>
-<div class="bubbles">
-<details><summary><b>100</b>Alertas Amber no Brasil<small>ago/2023 a jul/2026</small></summary>
-<p>O Brasil emitiu 100 alertas para ajudar nas buscas por crianças e adolescentes em risco iminente. Esse número conta alertas emitidos. O total de desaparecimentos e o de buscas ainda abertas são indicadores diferentes.</p></details>
-<details><summary><b>9</b>crianças e adolescentes localizados após o alerta<small>ago/2023 a jul/2026</small></summary>
-<p>O Ministério informou que nove crianças e adolescentes foram localizados após o acionamento do Alerta Amber nesse período. O balanço não informa quantos casos continuam em aberto.</p></details>
-<details><summary><b>24 horas?</b>Não espere para agir</summary>
-<p>Se uma criança desaparecer, comunique imediatamente a Polícia Civil e registre a ocorrência. Não há prazo mínimo de espera. Informe onde ela foi vista pela última vez e como estava vestida.</p></details>
-<details><summary><b>1 foto</b>antes de sair de casa</summary>
-<p>Fotografe seu filho com a roupa do passeio. Se precisar de ajuda, você terá uma imagem atual para mostrar à polícia. Combine também um ponto de encontro fácil de reconhecer.</p></details>
-</div>
-<button type="button" class="still">Pausar movimento</button>
-<p class="bridge"><strong>Seu filho sabe seu telefone de memória?</strong> Um contato na roupa pode ajudar quem o encontrar a avisar você. Teste o QR Code antes do passeio e mantenha a criança por perto. A etiqueta não tem GPS.</p>
-<div class="sources">Ministério da Justiça e Segurança Pública<br>
-<a href="https://www.gov.br/mj/pt-br/assuntos/noticias/df-concentra-quase-metade-dos-alertas-amber-emitidos-no-pais-desde-2023">Dados do Alerta Amber</a> ·
-<a href="https://www.gov.br/mj/pt-br/assuntos/noticias/ferias-escolares-exigem-atencao-redobrada-para-evitar-o-desaparecimento-de-criancas">Orientações para famílias</a></div>
-</section>
-<script>
-(()=>{
- const area=document.querySelector('.signals'),btn=area.querySelector('.still');
- btn.onclick=()=>{btn.textContent=area.classList.toggle('paused')?'Retomar movimento':'Pausar movimento'};
-})();
-</script>
-</div><section class="faq" id="duvidas"><div class="wrap narrow">
+<section class="faq" id="duvidas"><div class="wrap narrow">
   <h2>Perguntas frequentes</h2>
   <details><summary>O que recebo depois da compra?</summary><p>Você recebe o acesso ao aplicativo gerador de etiquetas personalizadas. Escolha o plano pelo WhatsApp. Após a confirmação manual do Pix, você recebe seu link na conversa. Você faz a impressão em casa ou em uma gráfica.</p></details>
   <details><summary>Preciso instalar algum aplicativo para escanear?</summary><p>A câmera de um celular compatível pode ler o QR Code e abrir o link do WhatsApp. O contato depende de um número válido e de conexão à internet.</p></details>
@@ -501,7 +469,7 @@ if('IntersectionObserver' in window){
  const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{
  if(entry.isIntersecting){entry.target.classList.add('arrived');reveal.unobserve(entry.target)}
  }));
- document.querySelectorAll('#como li,#depoimentos .wrap,.signals,.family aside,.plan-options').forEach(el=>reveal.observe(el));
+ document.querySelectorAll('#como li,#depoimentos .wrap,.signals,.plan-options').forEach(el=>reveal.observe(el));
 }
 </script>
 <footer class="site-footer">
