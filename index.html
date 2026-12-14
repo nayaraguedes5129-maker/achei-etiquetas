@@ -169,6 +169,18 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
 .chat p{display:flow-root;margin:7px 0 0;padding:9px 12px;background:white;color:#202321;border-radius:4px 14px 14px;width:fit-content;max-width:92%;font:400 16px/1.38 Inter,sans-serif;box-shadow:0 1px 2px #40241020}
 .chat .reply{margin-left:auto;background:#dcf8ce;border-radius:14px 4px 14px 14px}
 .chat time{float:right;margin:5px 0 0 10px;color:#505c57;font-size:12px}
+
+.trial{background:#fff7e6;color:#45182e;padding:20px;border-radius:20px;width:min(100%,520px);text-align:center}
+.trial strong{display:block;font-size:1.22rem}
+.trial time{display:block;font:700 44px/1.25 monospace;color:#90134b}
+.trial button{cursor:pointer;border:1px solid #90134b;color:#90134b;background:white;border-radius:28px;font:700 16px Inter,sans-serif;padding:11px 20px;margin:8px}
+.trial small{display:block;line-height:1.45}
+.guide{max-width:760px;margin:40px auto;padding:clamp(18px,4vw,36px);background:white;border-radius:22px;border:1px solid #edd5df}
+.guide h2{font-size:clamp(24px,4vw,34px);line-height:1.18}
+.guide a{color:#86134a;font-weight:700;text-decoration:underline}
+.guide li{margin:10px 0}
+.guide ul{padding:0;list-style:none}
+.guide li::before{content:"★";color:#986209;margin-right:10px}
 </style></head>
 <body>
 <header><div class="wrap header-inner">
@@ -200,7 +212,32 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
     <p class="hero-description">Com a etiqueta Achei na roupa, quem encontrar seu filho pode escanear o QR Code e falar com você pelo WhatsApp.</p>
 <p class="hero-proof"><strong>Sua primeira etiqueta é grátis.</strong> Personalize pelo celular e baixe o PDF para imprimir em papel transfer em casa ou na gráfica.</p>
 
-    <div class="hero-actions">
+    <div class="trial">
+<strong>Tem cinco minutos para testar?</strong>
+<time role="timer" id="clock">05:00</time>
+<button type="button" id="start">Iniciar teste</button>
+<small id="note" role="status">O cronômetro é opcional. Sua primeira etiqueta continua grátis quando o tempo acabar.</small>
+</div>
+<script>
+(()=>{
+const clock=document.querySelector('#clock'),start=document.querySelector('#start'),note=document.querySelector('#note');
+let end=0,interval;
+try{end=Number(sessionStorage.getItem('acheiTrialEnd'))}catch{}
+function tick(){
+ const n=Math.max(0,Math.ceil((end-Date.now())/1000));
+ clock.textContent=[Math.floor(n/60),n%60].map(v=>String(v).padStart(2,'0')).join(':');
+ if(!n){clearInterval(interval);start.hidden=false;start.textContent='Reiniciar teste';note.textContent='Tempo encerrado. Você pode continuar criando sua etiqueta grátis.'}
+}
+function run(){
+ start.hidden=true;
+ note.textContent='Toque em “Criar minha etiqueta grátis” para começar. O tempo não altera o preço.';
+ interval=setInterval(tick,500);tick();
+}
+start.onclick=()=>{end=Date.now()+300000;try{sessionStorage.setItem('acheiTrialEnd',end)}catch{}run()};
+if(end)run();
+})();
+</script>
+<div class="hero-actions">
     <a class="button motion" href="app/demonstracao/">Criar minha etiqueta grátis</a>
     </div>
 <p class="purchase-note">Produto digital • Impressão por sua conta • Sem mensalidade</p>
@@ -209,7 +246,7 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
   
 </div></section>
 <section class="testimonials" id="depoimentos"><div class="wrap">
-<h2>Veja como a nossa etiqueta pode ajudar outras famílias</h2>
+<h2>A nossa etiqueta no dia a dia das mães</h2>
 <div class="chats"><article class="chat"><h3><small>Conversa simulada</small>Contato pelo WhatsApp</h3>
 <p>Oi! Vim contar que testei a etiqueta na camiseta do meu filho 😊 <time>09:12</time></p>
 <p>Minha irmã apontou a câmera pro QR Code e já conseguiu me chamar aqui no WhatsApp. Achei tão prático! ❤️ <time>09:13</time></p>
@@ -267,6 +304,15 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
   </div>
   <figure id="aplicar" class="scene application-scene"><img src="assets/aplicacao-transfer.webp" alt="Detalhe de mãos usando um ferro sobre o papel transfer na manga de uma camiseta infantil" loading="lazy" width="960" height="640"><figcaption><strong>Como aplicar na roupa</strong><br>Use o papel transfer adequado ao tecido e siga as instruções do fabricante. Depois de aplicar a etiqueta, teste a leitura do QR Code com a câmera do celular.</figcaption></figure>
 </div></section>
+<aside class="guide wrap" aria-labelledby="cuidados">
+<h2 id="cuidados">Cinco cuidados antes de sair com as crianças</h2>
+<ul>
+<li>Combine um ponto de encontro fácil de reconhecer.</li>
+<li>Mostre à criança a quem pedir ajuda, como um funcionário identificado.</li>
+<li>Escolha qual adulto vai acompanhar a criança em cada momento.</li>
+<li>Evite expor endereço e informações de saúde na etiqueta.</li>
+<li>Teste o QR Code na roupa e confira se abre o contato certo.</li>
+</ul></aside>
 <section id="como"><div class="wrap">
   <h2>Da criação ao primeiro contato</h2>
 <p class="section-lead">Do celular para a roupa em quatro passos.</p>
@@ -293,11 +339,12 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
       </div>
       <div>
         <dt>Plano Familiar</dt>
-        <dd>Etiquetas ilimitadas e personalizadas, com mais figurinhas.</dd>
+        <dd>Opção premium com etiquetas ilimitadas e mais figurinhas.</dd>
       </div>
     </dl>
     <a class="button plan-checkout" href="app/demonstracao/">Criar minha etiqueta grátis</a>
-    <p class="plan-tip"><strong>Dica de aplicação.</strong> Escolha uma parte lisa da roupa para facilitar a leitura do QR Code.</p>
+    <p class="plan-tip"><strong>Quanto custa cada etiqueta?</strong> Nos primeiros 30 minutos após gerar a primeira etiqueta neste navegador, o Essencial custa R$ 19,90. Se criar as 14 etiquetas, cada uma sai por cerca de R$ 1,42, sem contar papel e impressão.</p>
+<p class="plan-tip"><strong>Dica de aplicação.</strong> Escolha uma parte lisa da roupa para facilitar a leitura do QR Code.</p>
   </section>
 </div></section>
 <section class="offer" id="oferta"><div class="wrap narrow">
@@ -318,6 +365,14 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
   <details><summary>O que acontece quando alguém escaneia o QR Code?</summary><p>A câmera lê o código e abre um link para o WhatsApp com o contato que você cadastrou. Quem escaneia pode enviar a mensagem para avisar você. Para incluir um pedido na mensagem que abre no WhatsApp, escreva no campo <strong>Informação importante</strong> do gerador. Por exemplo: “Por favor, me envie sua localização pelo WhatsApp para eu ir até vocês.” Quem escaneia escolhe se vai compartilhar a localização.</p></details>
 <details><summary>A etiqueta rastreia meu filho?</summary><p>Não há GPS. A pessoa que escaneia o QR Code pode enviar uma mensagem e compartilhar a localização pelo WhatsApp.</p>
 </div></section>
+<article class="guide wrap" aria-labelledby="info">
+<strong>Proteção infantil • Informação para famílias</strong>
+<h2 id="info">O que a ONU aponta sobre o tráfico de crianças</h2>
+<p>O relatório mundial de 2024 do Escritório das Nações Unidas sobre Drogas e Crime (UNODC) registrou um aumento de cerca de um terço no número de crianças e adolescentes identificados como vítimas de tráfico entre 2019 e 2022. O dado reúne casos detectados em vários países e não mede o risco de uma criança se perder durante um passeio.</p>
+<p>O relatório descreve diferentes formas de exploração, como trabalho forçado e exploração sexual. No Brasil, denúncias de violações dos direitos de crianças e adolescentes podem ser feitas pelo <a href="tel:100">Disque 100</a>. Em caso de perigo imediato, ligue <a href="tel:190">190</a>.</p>
+<p>Uma etiqueta com QR Code pode facilitar o contato com a família em um desencontro. Ela não rastreia a criança, não substitui a supervisão de um adulto e não previne o tráfico de pessoas.</p>
+<a href="https://www.unodc.org/documents/data-and-analysis/glotip/2024/GLOTIP2024_BOOK.pdf">Consultar o relatório do UNODC de 2024 (PDF em inglês)</a>
+</article>
 </main>
 <footer class="site-footer">
   <div class="wrap"><span>© Achei Etiquetas</span></div>
