@@ -168,11 +168,11 @@ form.addEventListener('submit', (event) => {
 });
 
 function trackPixel(eventName) {
-  if (typeof window.fbq === 'function') window.fbq('trackCustom', eventName);
+  if (typeof window.fbq === 'function') window.fbq('trackCustom', eventName, {canal: 'facebook_grupos'});
 }
 
 let trackedTrial = false;
-checkout.addEventListener('click', () => trackPixel('CliqueComprarEtiquetas'));
+checkout.addEventListener('click', () => trackPixel('CliqueComprarHotmart'));
 
 
 function addTransferGuide(pdf, image) {
@@ -237,7 +237,9 @@ function addTransferGuide(pdf, image) {
   pdf.setFontSize(14);
   pdf.text('Kit Essencial com até 14 etiquetas', center,y+12,{align:'center'});
   pdf.text('Comprar na Hotmart por R$ 19,90 >',center,y+23,{align:'center'});
-  pdf.link(left,y,width,buttonHeight,{url:checkout.href});
+  const pdfCheckout = new URL(checkout.href);
+  pdfCheckout.searchParams.set('sck','facebook_grupos_pdf');
+  pdf.link(left,y,width,buttonHeight,{url:pdfCheckout.href});
   pdf.setTextColor('#382530');
   pdf.setFont('helvetica','normal');
   pdf.setFontSize(10);

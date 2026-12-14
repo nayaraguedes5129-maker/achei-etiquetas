@@ -210,12 +210,12 @@ form.addEventListener('submit', (event) => {
 });
 
 function trackPixel(eventName) {
-  if (typeof window.fbq === 'function') window.fbq('trackCustom', eventName);
+  if (typeof window.fbq === 'function') window.fbq('trackCustom', eventName, {canal: 'whatsapp'});
 }
 
 let trackedTrial = false;
-checkout.addEventListener('click', () => trackPixel('CliqueComprarEtiquetas'));
-familyCheckout.addEventListener('click', () => trackPixel('CliqueComprarEtiquetas'));
+checkout.addEventListener('click', () => { if (checkout.href) trackPixel('CliqueComprarWhatsApp'); });
+familyCheckout.addEventListener('click', () => { if (familyCheckout.href) trackPixel('CliqueComprarWhatsApp'); });
 
 function addTransferGuide(pdf, image) {
   const left = 17;
