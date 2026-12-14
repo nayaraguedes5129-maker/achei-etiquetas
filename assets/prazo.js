@@ -30,10 +30,11 @@
      }
      if(created)box.hidden=true;
    }else if(!open){
+     const facebook=location.pathname.endsWith('/facebook.html');
      document.querySelector('.hero-proof strong').textContent=created?'Sua amostra já foi criada.':'Conheça os planos de etiquetas.';
      document.querySelectorAll('a[href*="app/demonstracao/"]').forEach(link=>{
-       link.textContent=created?'Acessar o gerador':'Ver planos pelo WhatsApp';
-       if(!created)link.href=contact;
+       link.textContent=created?'Acessar o gerador':'Ver planos';
+       if(!created && !facebook)link.href=contact;
        if(box.contains(link))link.textContent=created?"Abrir":"Ver planos";
      });
    }
