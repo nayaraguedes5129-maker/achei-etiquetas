@@ -226,31 +226,27 @@ function addTransferGuide(pdf, image) {
   pdf.text('Achei Etiquetas', left, 23);
   pdf.setTextColor('#382530');
   pdf.setFontSize(13);
-  pdf.text('Sua etiqueta está logo abaixo, na página 2.', left, 31);
+  pdf.text('Como aplicar sua etiqueta de 3 × 4 cm', left, 31);
   pdf.setFontSize(11);
-  pdf.text('Antes de imprimir, leia estas informações importantes.', left, 37);
+  pdf.text('Guarde este guia no celular. Você só precisa imprimir a etiqueta.', left, 37);
 
   pdf.setFillColor('#fff3bc');
   pdf.roundedRect(left, 40, width, 18, 3, 3, 'F');
   pdf.setFontSize(13);
   pdf.text('Imprima somente a página 2 deste PDF em papel transfer.', left + 5, 51);
-  pdf.text('Por que a etiqueta está espelhada?', left, 70);
-  pdf.setFont('helvetica', 'normal');
-  pdf.setFontSize(11);
-  pdf.text(pdf.splitTextToSize(
-    'Ao transferir a imagem para o tecido, a etiqueta fica na posição certa. O arquivo já está preparado: imprima em tamanho real (100%) e mantenha a opção de espelhar desativada.',
-    width
-  ), left, 77, {lineHeightFactor: 1.3});
-
   const steps = [
-    ['1. Selecione apenas a página 2',
-      'Imprima em casa ou mande este PDF pelo WhatsApp para uma papelaria e peça para imprimir somente a página 2 em papel transfer. Imprima em tamanho real (100%).'],
-    ['2. Recorte e aplique',
-      'Recorte pelo contorno e aplique com ferro na roupa do seu filho, seguindo as instruções do papel transfer.'],
-    ['Pronto!',
-      'Quem encontrar seu filho pode escanear a etiqueta na roupa e avisar você pelo WhatsApp.']
+    ['1. Escolha o papel e a roupa',
+      'Prefira roupa branca ou clara. Use papel transfer que peça imagem espelhada e seja compatível com o tecido e a impressora (jato de tinta ou laser). Confira a embalagem.'],
+    ['2. Por que a etiqueta está invertida?',
+      'A imagem fica de frente para o tecido e volta à posição certa na aplicação. O PDF já está espelhado. Desative o espelhamento na impressora, inclusive se for automático.'],
+    ['3. Imprima em casa ou envie à papelaria',
+      'Envie o PDF como documento pelo WhatsApp. Peça apenas a página 2 em A4, tamanho real (100%), sem ajustar à folha. Imprima no lado indicado pelo fabricante do papel.'],
+    ['4. Recorte e aplique',
+      'Recorte sem cortar a borda branca do QR Code. Com a roupa limpa, seca e lisa, evite costuras. Siga a embalagem para temperatura, pressão, tempo e retirada do suporte.'],
+    ['5. Confira antes de usar',
+      'Depois de esfriar, escaneie o QR com outro celular e confira o contato no WhatsApp. Se a leitura falhar, refaça a etiqueta. Respeite o prazo do fabricante antes de lavar.']
   ];
-  let y = 101;
+  let y = 69;
   for (const [heading, text] of steps) {
     pdf.setFont('helvetica', 'bold');
     pdf.setFontSize(12);
@@ -259,7 +255,7 @@ function addTransferGuide(pdf, image) {
     pdf.setFontSize(11);
     const lines = pdf.splitTextToSize(text, width);
     pdf.text(lines, left, y + 6, {lineHeightFactor: 1.3});
-    y += 13 + lines.length * 5;
+    y += 11 + lines.length * 5;
   }
 
   pdf.setFont('helvetica', 'bold');
@@ -318,10 +314,7 @@ function addTransferGuide(pdf, image) {
   pdf.link(left, iconY - 1, 8 + pdf.getTextWidth(instagramText), 8, {url: instagramUrl});
 }
 
-const helpPDF = document.createElement('section');
-helpPDF.style.cssText = 'text-align:left;padding:16px;margin:12px auto;background:#fff7dd;color:#43283a;border-radius:16px;line-height:1.5;font-size:15px;max-width:520px;overflow-wrap:anywhere';
-helpPDF.innerHTML = '<strong>Imprima somente a página 2 em papel transfer.</strong> A página 1 traz as instruções. Use tamanho real (100%) e não espelhe novamente.<hr><strong>Onde encontro o PDF?</strong><p><b>Android</b> · Abra Arquivos ou Meus Arquivos e toque em Downloads.</p><p><b>iPhone</b> · Se abrir uma prévia, toque em Compartilhar, depois em Salvar em Arquivos. Escolha a pasta e toque em Salvar. Para encontrar depois, abra Arquivos e procure nessa pasta ou em Downloads.</p><b>Nome do arquivo</b><br>minha-etiqueta-achei-transfer.pdf<p>Para enviar à papelaria, abra o PDF e toque em Compartilhar. Escolha WhatsApp e peça a impressão apenas da página 2. Compartilhe só com quem você confia.</p>';
-completed.prepend(helpPDF);
+
 
 
 async function preparePdf(){
@@ -385,3 +378,4 @@ async function preparePdf(){
     if(version===previewVersion && !blobUrl)downloadStatus.textContent='Não foi possível preparar o PDF. Abra esta página no Chrome ou Safari e toque em Gerar novamente.';
   }
 }
+
