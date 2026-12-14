@@ -102,9 +102,8 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
 .testimonials{background:#fce8ef;color:var(--ink);text-align:center;padding:clamp(28px,5vw,55px) 0}
 .testimonials .wrap{display:block}
 .testimonials h2{font-size:clamp(1.3rem,2.1vw,1.8rem);line-height:1.25}
-.testimonials-grid{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:clamp(14px,2.5vw,28px);max-width:750px;margin:1rem auto 0}
-.testimonials-grid img{width:100%;max-width:360px;height:auto;justify-self:center;border:1px solid #eddfdf;border-radius:12px}
-@media(min-width:700px){.testimonials-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
 @media(prefers-reduced-motion:no-preference){
   .contact-dot{animation:contact-signal 2.8s ease-out infinite}
   .offer-actions .offer-buy{transition:transform .18s ease,box-shadow .18s ease}
@@ -162,6 +161,16 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
 .hero .filme{width:min(100%,760px,max(480px,calc(80svh - 116px)))}
 .hero .hero-figure{max-width:440px;order:1}
 @media(max-width:700px){.hero .hero-grid{width:96%;max-width:620px;gap:12px}}
+
+.testimonials .original{width:min(100%,359px);height:auto;margin:20px auto 0;border-radius:14px}
+.examples{text-align:center;padding:36px 0}
+.chats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;max-width:900px;margin:24px auto 0;align-items:start}
+.chat{text-align:left;background:#f1e9df;border-radius:18px;padding:0 12px 14px;overflow:hidden}
+.chat h3{margin:0 -12px 14px;padding:12px 18px;background:var(--berry);color:white;font:700 18px/1.45 Inter,sans-serif}
+.chat small{display:block;color:#fff1bf;font-size:13px}
+.chat p{display:flow-root;margin:7px 0 0;padding:9px 12px;background:white;color:#202321;border-radius:4px 14px 14px;width:fit-content;max-width:92%;font:400 16px/1.38 Inter,sans-serif;box-shadow:0 1px 2px #40241020}
+.chat .reply{margin-left:auto;background:#dcf8ce;border-radius:14px 4px 14px 14px}
+.chat time{float:right;margin:5px 0 0 10px;color:#505c57;font-size:12px}
 </style></head>
 <body>
 <header><div class="wrap header-inner">
@@ -201,6 +210,44 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
   </div>
   
 </div></section>
+<section class="testimonials" id="depoimentos"><div class="wrap">
+<h2>Veja o que nossos clientes dizem sobre a nossa etiqueta</h2>
+<img class="original" width="359" height="428" loading="lazy" src="assets/depoimento-a.jpg" alt="Uma mãe conta que personalizou, imprimiu e aplicou as etiquetas nas roupas da filha.">
+</div></section>
+<section class="examples"><div class="wrap">
+<h2>Veja como usar a etiqueta no dia a dia</h2>
+<p>Estas quatro conversas são simulações criadas para ilustrar o uso da etiqueta.</p>
+<div class="chats"><article class="chat"><h3><small>Conversa simulada</small>Contato pelo WhatsApp</h3>
+<p>Oi! Vim contar que testei a etiqueta na camiseta do meu filho 😊 <time>09:12</time></p>
+<p>Minha irmã apontou a câmera pro QR Code e já conseguiu me chamar aqui no WhatsApp. Achei tão prático! ❤️ <time>09:13</time></p>
+<p class="reply">Que bom que deu certo! Obrigada por contar pra gente 💕 <time>09:15</time></p>
+</article>
+<article class="chat"><h3><small>Conversa simulada</small>Teste em família</h3>
+<p>Oii, vim te contar que deu certo aqui 😍 <time>10:21</time></p>
+<p>Coloquei a etiqueta na camiseta do meu pequeno e pedi pro meu marido testar <time>10:22</time></p>
+<p>Ele apontou a câmera pro QR Code e já abriu a conversa comigo no WhatsApp kkk <time>10:22</time></p>
+<p>Amei! Já vou colocar nas outras camisetas também ❤️ <time>10:22</time></p>
+<p class="reply">Ahh, que bom! Obrigada por contar pra gente 🥰 <time>10:25</time></p>
+</article>
+<article class="chat"><h3><small>Conversa simulada</small>Passeio da escola</h3>
+<p>Oii! Consegui imprimir aqui em casa 🥰 <time>18:36</time></p>
+<p>Achei que ia ter que ir na gráfica kkk <time>18:36</time></p>
+<p>Já coloquei uma na camiseta da minha filha pro passeio da escola amanhã <time>18:37</time></p>
+<p>Testei o QR Code e deu certinho ❤️ <time>18:37</time></p>
+<p class="reply">Oba! Que ela aproveite muito o passeio 🥰 <time>18:39</time></p>
+</article>
+<article class="chat"><h3><small>Conversa simulada</small>Cuidado com a mãe</h3>
+<p>Oi! Consegui colocar a etiqueta até na blusa da minha mãe ❤️ <time>15:34</time></p>
+<p>Ela tem Alzheimer e às vezes fica tão confusa que nem reconhece a gente <time>15:34</time></p>
+<p>Tenho muito medo dela se perder <time>15:35</time></p>
+<p>Uma vez ela saiu correndo do nada. Tive que chamar a polícia e tudo <time>15:35</time></p>
+<p>Pelo menos é uma proteção a mais pra ela, né? Se alguém ler o QR Code, consegue falar comigo <time>15:36</time></p>
+<p class="reply">Nossa, que susto deve ter sido pra vocês duas! ❤️ A etiqueta pode ajudar alguém a falar com você se sua mãe precisar de ajuda. Você já testou o QR Code na blusa? <time>16:23</time></p>
+<p>Testei sim, deu certinho! Posso usar o mesmo QR Code nos outros vestidos dela também? <time>16:29</time></p>
+<p class="reply">Pode sim! É só imprimir mais cópias da mesma etiqueta. Depois de aplicar, teste com a câmera do celular em cada vestido 😊 <time>16:34</time></p>
+</article>
+</div>
+</div></section>
 <section class="context"><div class="wrap context-grid">
   <div class="context-copy"><h2>Um instante basta para vocês se desencontrarem.</h2>
     <p>No parque, na praia ou numa festa, basta perder seu filho de vista por alguns segundos.</p>
@@ -237,7 +284,7 @@ header{background:var(--berry);color:#fff}.header-inner{display:flex;justify-con
     <li class="surface"><span class="step-icons" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><rect x="8" y="8" width="3" height="3"/><path d="M15 8h1v3m-8 4h3m4 0h1v1"/></svg></span><h3>O QR facilita o contato</h3><p>Quem encontrar a criança pode usar a câmera do celular para abrir o WhatsApp.</p></li>
   </ol>
 </div></section>
-<section class="testimonials" id="depoimentos"><div class="wrap"><h2>O que dizem as mães que usaram a Achei</h2><div class="testimonials-grid"><img loading="lazy" src="assets/depoimento-a.jpg" alt="Uma mãe conta que personalizou, imprimiu e aplicou as etiquetas nas roupas da filha."><img loading="lazy" src="assets/depoimento-b.jpg" alt="Uma mãe relata que aplicou as etiquetas no uniforme, nas roupas de passeio e no biquíni."></div></div></section><section class="plans-section"><div class="wrap">
+<section class="plans-section"><div class="wrap">
   <h2>Etiquetas com QR Code para roupas infantis</h2>
   <p class="section-lead">Veja como a etiqueta fica na tela e personalize a sua antes de escolher um plano.</p>
   <div class="examples product-views">
