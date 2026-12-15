@@ -21,21 +21,22 @@ const qr = document.getElementById('qrcode');
 const checkout = document.getElementById('checkout');
 const familyCheckout = document.getElementById('checkout-family');
 
-const instagramUrl = document.getElementById('trial-instagram').href;
-const completed = document.getElementById('trial-complete');
-const purchaseOptions = document.getElementById('purchase-options');
+const instagramUrl = 'https://www.instagram.com/acheietiquetas/';
+
+
 const title = document.getElementById('result-title');
 const download = document.getElementById('download-trial');
 const downloadStatus = document.getElementById('download-status');
 let previewVersion = 0;
-const delivery=document.getElementById('delivery'),openPdf=document.getElementById('openpdf'),sendPdf=document.getElementById('sendpdf'),tip=document.getElementById('pdf-tip');
+const delivery=document.getElementById('delivery'),invite=document.getElementById('invite-friend') || document.querySelector('a.wa'),tip=document.getElementById('pdf-tip');
 let blobUrl;
 function resetPdf(){
   if(blobUrl)URL.revokeObjectURL(blobUrl);
   blobUrl=null;
-  delivery.hidden=download.hidden=openPdf.hidden=sendPdf.hidden=tip.hidden=true;
-  sendPdf.onclick=download.onclick=openPdf.onclick=null;
-  download.removeAttribute('href');openPdf.removeAttribute('href');
+  document.body.classList.remove('pdf-ready');
+  delivery.hidden=download.hidden=invite.hidden=tip.hidden=true;
+  download.onclick=null;
+  download.removeAttribute('href');
 }
 const figureField = document.getElementById('f-figura');
 const printedMessage = document.getElementById('f-msg');
@@ -167,13 +168,13 @@ form.addEventListener('input', (event) => {
   downloadStatus.textContent = '';
   updateLabelPreview();
   resetPdf();
-  completed.hidden = true;
 
-  purchaseOptions.hidden = true;
+
+
   title.textContent = 'Prévia da sua etiqueta';
   error.hidden = true;
   qr.textContent = 'Seu QR Code vai aparecer aqui';
-  document.getElementById('qr-test').removeAttribute('href');
+
 });
 
 form.addEventListener('submit', (event) => {
@@ -196,17 +197,13 @@ form.addEventListener('submit', (event) => {
     return showError('Não foi possível gerar o QR Code. Confira sua conexão e tente novamente.', form.querySelector('button'));
   }
   updateLabelPreview();
-  document.getElementById('message-preview').textContent = message;
-  document.getElementById('qr-test').href = url;
-  completed.hidden = false;
+
+
+
   resetPdf();
-  startOffer();sendStage(2);purchaseOptions.hidden = false;
-  if (!trackedTrial) {
-    trackPixel('EtiquetaTesteGerada');
-    trackedTrial = true;
-  }
-  title.textContent = 'Sua etiqueta de teste está pronta';
-  preparePdf();
+  startOffer();
+  title.textContent = 'Prévia da sua etiqueta';
+  preparePdf(url);
 });
 
 function trackPixel(eventName) {
@@ -317,21 +314,21 @@ function addTransferGuide(pdf, image) {
 
 
 
-async function preparePdf(){
+async function preparePdf(url){
   const version=previewVersion;
   delivery.hidden=false;
   downloadStatus.textContent='Preparando seu PDF…';
   delivery.focus({preventScroll:true});
   delivery.scrollIntoView({block:'center'});
   try {
-    const sample = JSON.stringify([nameField.value.trim(),document.getElementById('qr-test').href,figureField.value,printedMessage.value.trim()]);
+    const sample = JSON.stringify([nameField.value.trim(),url,figureField.value,printedMessage.value.trim()]);
     const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(sample)))).join('-');
     if(version!==previewVersion)return;
     const key='achei-sample-v2';
     let previous;
     try{previous=localStorage.getItem(key)}catch{}
     if(previous && previous!==hash){
-      downloadStatus.textContent='Você já baixou a amostra neste navegador. Use os mesmos dados e desenho para repetir o download ou escolha um plano para criar outras etiquetas.';
+      downloadStatus.textContent='A amostra grátis já foi usada neste navegador. Para baixar de novo, repita o nome, o WhatsApp, a mensagem, o desenho e a frase da primeira etiqueta.';
       return;
     }
     const {jsPDF} = window.jspdf || {};
@@ -355,25 +352,20 @@ async function preparePdf(){
     addTransferGuide(pdf, mirrored);
     pdf.addPage('a4', 'portrait');
     pdf.addImage(mirrored, 'PNG', 17, 17, 30, 40);
-    const filename = 'minha-etiqueta-achei-transfer.pdf';
     const blob=pdf.output('blob');
     if(version!==previewVersion)return;
     blobUrl=URL.createObjectURL(blob);
-    download.href=openPdf.href=blobUrl;
-    download.hidden=openPdf.hidden=tip.hidden=false;
-    downloadStatus.textContent='Seu PDF está pronto!';
+    download.href=blobUrl;
+    download.hidden=invite.hidden=tip.hidden=false;
+    downloadStatus.textContent='';
+    title.textContent='Sua etiqueta está pronta';
+    document.body.classList.add('pdf-ready');
+    result.focus({preventScroll:true});
+    result.scrollIntoView({block:'start'});
+    sendStage(2);
+    if(!trackedTrial){trackPixel('EtiquetaTesteGerada');trackedTrial=true;}
     function remember(){sendStage(3);try{localStorage.setItem(key,hash)}catch{}}
-    download.onclick=openPdf.onclick=remember;
-    if(window.File && navigator.share && navigator.canShare){
-      const file=new File([blob],filename,{type:'application/pdf'});
-      if(navigator.canShare({files:[file]})){
-        sendPdf.hidden=false;
-        sendPdf.onclick=async()=>{
-          try{await navigator.share({files:[file]});remember()}
-          catch(err){if(err.name!=='AbortError')downloadStatus.textContent='Baixe o PDF e anexe como Documento no WhatsApp.'}
-        };
-      }
-    }
+    download.onclick=remember;
   }catch{
     if(version===previewVersion && !blobUrl)downloadStatus.textContent='Não foi possível preparar o PDF. Abra esta página no Chrome ou Safari e toque em Gerar novamente.';
   }
