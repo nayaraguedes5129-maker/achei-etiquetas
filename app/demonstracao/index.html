@@ -143,7 +143,7 @@
 <style>
 .layout{max-width:900px;margin:auto;grid-template-columns:minmax(0,1.15fr) minmax(260px,1fr)}
 @media(max-width:620px){.layout{grid-template-columns:minmax(0,1fr)}}
-body.pdf-ready main>:not(.layout),body.pdf-ready .layout>:not(#result){display:none!important}
+body.pdf-ready main>:not(.layout):not(.ae-kits),body.pdf-ready .layout>:not(#result){display:none!important}
 body.pdf-ready .layout{display:block;max-width:430px}
 #result{text-align:center;scroll-margin-top:12px}
 #delivery .button{display:flex;align-items:center;justify-content:center;min-height:52px;width:100%;font-size:1.05rem;line-height:1.3;padding:13px 10px;margin-top:12px}
@@ -162,7 +162,7 @@ body.pdf-ready .layout{display:block;max-width:430px}
 .ae-choice a:hover{background:#004936}#ae-hot{display:inline-block;color:#8b1344;font-size:15px;text-decoration:underline;padding:8px}
 @media(prefers-reduced-motion:no-preference){.ae-choice a{animation:aeGlow 2.6s ease-in-out infinite}@keyframes aeGlow{50%{box-shadow:0 0 0 4px #1dd08335,0 0 16px #1dd08340}}}
 </style>
-<script defer src="../../assets/pedidos-kit.js?v=1"></script></head>
+<script defer src="../../assets/pedidos-kit.js?v=1"></script><script defer src="../../assets/contato-wa.js"></script></head>
 <body>
 <main>
 <style>[hidden]{display:none!important}#free-window{background:#fff2c7;color:#53142f;text-align:center;padding:12px;border-radius:14px}#free-window time{font:bold 22px monospace}#free-window a{color:#86134a;display:block}</style>
@@ -174,7 +174,7 @@ body.pdf-ready .layout{display:block;max-width:430px}
   </header>
   <div class="layout">
     <form id="trial-form" class="panel">
-      <h2>Personalize sua etiqueta</h2><p class="hint">Acompanhamos as etapas do teste e o plano escolhido por um código de navegador. O painel não recebe os dados da etiqueta.</p>
+      <h2>Personalize sua etiqueta</h2><p class="hint">Acompanhamos as etapas do teste e o plano escolhido por um código de navegador. O nome e a mensagem da etiqueta ficam no navegador.</p>
       <div class="field">
         <label for="f-nome">Nome ou apelido</label>
         <input id="f-nome" maxlength="32" placeholder="Ex.: Theo" required>
@@ -182,6 +182,10 @@ body.pdf-ready .layout{display:block;max-width:430px}
       <div class="field">
         <label for="f-tel1">WhatsApp do responsável com DDD</label>
         <input id="f-tel1" type="tel" maxlength="24" placeholder="(41) 90000-0000" required>
+<div id="ae-permission" hidden style="margin:12px 0;padding:12px;background:#eef9f4;border-radius:14px">
+<label for="ae-consent" style="display:flex;align-items:flex-start;gap:9px;font-size:15px;line-height:1.42"><input type="checkbox" autocomplete="off" id="ae-consent" style="width:20px;height:20px;flex:none;margin:2px 0">Este WhatsApp é meu e aceito receber uma mensagem da Achei Etiquetas sobre impressão e preços dos kits em até 24 horas se eu não comprar.</label>
+<small>Opcional. Com sua autorização, salvamos o número criptografado para esse contato. O PDF é grátis mesmo sem marcar. Para cancelar, envie <a href="https://wa.me/5519992348473?text=SAIR" target="_blank" rel="noopener noreferrer">SAIR</a>.</small>
+</div>
       </div>
       <div class="field">
         <label for="f-whatsapp-message">Mensagem que vai aparecer no WhatsApp</label>
@@ -249,14 +253,14 @@ body.pdf-ready .layout{display:block;max-width:430px}
           </div>
       </div>
       <div id="delivery" hidden tabindex="-1">
-        <p id="download-status" role="status"></p>
+        <p id="ae-status" role="status"></p><p id="download-status" role="status"></p>
         <a id="download-trial" class="button" hidden download="minha-etiqueta-achei-transfer.pdf" aria-describedby="pdf-tip">Baixar PDF</a>
         <p id="pdf-tip" class="pdf-location" hidden><strong>Onde encontro minha etiqueta depois de baixar?</strong><br><b>Android</b> · Arquivos ou Meus Arquivos → Downloads<br><b>iPhone</b> · Arquivos → Explorar → iCloud Drive ou No Meu iPhone → Downloads<br><b>Computador</b> · Abra a pasta Downloads.<small>Busque por <b>minha-etiqueta-achei-transfer.pdf</b>. Se o PDF abrir no iPhone, toque em Compartilhar → Salvar em Arquivos e escolha a pasta.</small></p>
         <a id="invite-friend" hidden class="button wa" href="https://wa.me/?text=Uma%20etiqueta%20gr%C3%A1tis%20para%20voc%C3%AA!%20Crie%20e%20baixe%20a%20sua%20aqui%20https%3A%2F%2Facheietiquetas.com.br%2Fapp%2Fdemonstracao%2F%3Fcampanha%3Dpresente" target="_blank" rel="noopener noreferrer">Convidar uma amiga pelo WhatsApp</a>
       </div>
     </section>
     </div>
-<section style="margin:24px auto;padding:14px;background:#fff9f1;border-radius:22px;max-width:940px;text-align:center"><h2>Escolha seu kit de etiquetas</h2><div class="ae-orders" id="purchase-options">
+<section class="ae-kits" style="margin:24px auto;padding:14px;background:#fff9f1;border-radius:22px;max-width:940px;text-align:center"><h2>Escolha seu kit de etiquetas</h2><div class="ae-orders" id="purchase-options">
 <div class="ae-choice">
 <div><b>Digital</b><strong>R$ 19,90</strong><p>Crie até 14 etiquetas e baixe o PDF. Você imprime em papel transfer.</p>
 <a id="ae-digital" href="https://wa.me/5519992348473?text=Quero%20o%20kit%20digital%20por%20R%24%2019%2C90%20via%20Pix" target="_blank" rel="noopener noreferrer">Pedir digital pelo WhatsApp</a></div>
