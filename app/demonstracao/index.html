@@ -148,7 +148,9 @@ body.pdf-ready .layout{display:block;max-width:430px}
 #result{text-align:center;scroll-margin-top:12px}
 #delivery .button{display:flex;align-items:center;justify-content:center;min-height:52px;width:100%;font-size:1.05rem;line-height:1.3;padding:13px 10px;margin-top:12px}
 #delivery .wa{background:#08734a;color:white}
-#pdf-tip{font-size:.96rem;line-height:1.45;margin:12px auto}
+.pdf-location{font-size:.95rem;line-height:1.5;margin:12px 0;padding:14px 16px;text-align:left;background:#fff5dc;border-radius:14px;color:#422e26;overflow-wrap:anywhere}
+.pdf-location strong{display:inline-block;color:#86134a;margin-bottom:5px}
+.pdf-location small{display:block;margin-top:7px;font-size:.9rem;color:#49372d}
 #download-status:empty{display:none}
 </style>
 </head>
@@ -190,7 +192,8 @@ body.pdf-ready .layout{display:block;max-width:430px}
         <input id="f-msg" maxlength="40" value="Se me encontrar, fale com minha mãe">
       </div>
       <button type="submit" class="button">Gerar minha etiqueta grátis</button>
-      <p class="hint">Confira os dados antes de baixar. Uma arte grátis por navegador. Você pode baixar a mesma arte novamente.</p>
+      <p class="pdf-location"><strong>Onde encontro minha etiqueta depois de baixar?</strong><br><b>Android</b> · Arquivos ou Meus Arquivos → Downloads<br><b>iPhone</b> · Arquivos → Explorar → iCloud Drive ou No Meu iPhone → Downloads<br><b>Computador</b> · Abra a pasta Downloads.<small>Se já baixou, procure por <b>minha-etiqueta-achei-transfer.pdf</b>.</small></p>
+      <p class="hint">Uma arte grátis por navegador. Você pode baixar a mesma arte novamente.</p>
       <p id="error" class="error" role="alert" hidden></p>
     </form>
     <section id="result" class="panel" tabindex="-1" aria-labelledby="result-title">
@@ -239,7 +242,7 @@ body.pdf-ready .layout{display:block;max-width:430px}
       <div id="delivery" hidden tabindex="-1">
         <p id="download-status" role="status"></p>
         <a id="download-trial" class="button" hidden download="minha-etiqueta-achei-transfer.pdf" aria-describedby="pdf-tip">Baixar PDF</a>
-        <p id="pdf-tip" class="hint" hidden>Procure o PDF na pasta <strong>Downloads</strong>. No iPhone, se ele abrir na tela, toque em Compartilhar e depois em Salvar em Arquivos.</p>
+        <p id="pdf-tip" class="pdf-location" hidden><strong>Onde encontro minha etiqueta depois de baixar?</strong><br><b>Android</b> · Arquivos ou Meus Arquivos → Downloads<br><b>iPhone</b> · Arquivos → Explorar → iCloud Drive ou No Meu iPhone → Downloads<br><b>Computador</b> · Abra a pasta Downloads.<small>Busque por <b>minha-etiqueta-achei-transfer.pdf</b>. Se o PDF abrir no iPhone, toque em Compartilhar → Salvar em Arquivos e escolha a pasta.</small></p>
         <a id="invite-friend" hidden class="button wa" href="https://wa.me/?text=Uma%20etiqueta%20gr%C3%A1tis%20para%20voc%C3%AA!%20Crie%20e%20baixe%20a%20sua%20aqui%20https%3A%2F%2Facheietiquetas.com.br%2Fapp%2Fdemonstracao%2F%3Fcampanha%3Dpresente" target="_blank" rel="noopener noreferrer">Convidar uma amiga pelo WhatsApp</a>
       </div>
     </section>
