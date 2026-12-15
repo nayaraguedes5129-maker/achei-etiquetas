@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Achei Etiquetas | Identificação infantil com QR Code</title>
-<meta name="description" content="Gere etiquetas ilimitadas com QR Code para roupas infantis no Plano Familiar. Facilite o contato com você em caso de imprevisto.">
+<meta name="description" content="Escolha etiquetas com QR Code em PDF ou impressas para roupas infantis. Facilite o contato com você em caso de imprevisto.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -232,7 +232,16 @@ const trackAcheiStep = (() => {
     } catch {}
   };
 })();
-trackAcheiStep('1');})();</script></head>
+trackAcheiStep('1');})();</script><style>
+.ae-orders{font:500 16px/1.45 system-ui;color:#18443d;text-align:center;max-width:900px;margin:18px auto;box-sizing:border-box}
+.ae-choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.ae-choice>div{display:flex;flex-direction:column;background:#fff;border:1px solid #cce7df;border-radius:20px;padding:18px;box-shadow:0 4px 16px #1537290c}
+.ae-choice b{font-size:19px;color:#005d4d}.ae-choice strong{font-size:29px;color:#a3124c}.ae-orders p{font-size:15px;line-height:1.45;margin:12px auto;color:#334842}
+.ae-choice a{display:block;margin-top:auto;padding:14px 8px;border-radius:14px;background:#006949;color:#fff;font-size:16px;font-weight:750;text-decoration:none}
+.ae-choice a:hover{background:#004936}#ae-hot{display:inline-block;color:#8b1344;font-size:15px;text-decoration:underline;padding:8px}
+@media(prefers-reduced-motion:no-preference){.ae-choice a{animation:aeGlow 2.6s ease-in-out infinite}@keyframes aeGlow{50%{box-shadow:0 0 0 4px #1dd08335,0 0 16px #1dd08340}}}
+</style>
+<script defer src="assets/pedidos-kit.js?v=1"></script></head>
 <body>
 <header><div class="wrap header-inner">
   <img class="logo" src="data:image/webp;base64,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" width="56" height="56" alt="Achei Etiquetas, logotipo do ursinho">
@@ -269,7 +278,7 @@ trackAcheiStep('1');})();</script></head>
 <div class="hero-actions">
     <a class="button motion" href="app/demonstracao/facebook.html">Criar minha etiqueta grátis</a>
     </div>
-<p class="purchase-note">Produto digital • Impressão por sua conta • Sem mensalidade</p>
+<p class="purchase-note">Digital por R$ 19,90 ou impresso por R$ 64,90 + frete</p>
 <a class="hero-reviews" href="https://wa.me/5519992348473">Tirar dúvidas pelo WhatsApp</a>
   </div>
   
@@ -284,13 +293,12 @@ trackAcheiStep('1');})();</script></head>
 <p>O QR Code abre uma conversa com você. A pessoa pode tocar em enviar para avisar que está com seu filho e dizer onde vocês podem se encontrar.</p></details>
 <details><summary><b>Do seu jeito</b>Você escolhe o que aparece</summary>
 <p>Personalize a etiqueta com o apelido que ele reconhece, uma figurinha e o contato de quem vai atender.</p></details>
-<details><summary><b>Sem limite</b>Gere etiquetas ilimitadas no Plano Familiar</summary>
-<p>No Plano Familiar, personalize quantas etiquetas quiser para os uniformes, as camisetas de passeio e as roupas dos irmãos. Baixe o PDF e imprima em papel transfer em casa ou na gráfica.</p></details>
+<details><summary><b>Dois formatos</b>Imprima em casa ou receba pelo correio</summary><p>Escolha o PDF ou peça o kit impresso pelo WhatsApp. Consulte o frete e o prazo com seu CEP.</p></details>
 </div>
 <button type="button" class="still">Pausar movimento</button>
 <p class="bridge"><strong>Qual camiseta ele vai usar no próximo passeio?</strong>Comece por ela.</p>
 <a class="button" href="app/demonstracao/facebook.html">Criar minha etiqueta grátis</a>
-<small>Produto digital · Impressão por sua conta · Sem mensalidade</small>
+<small>Digital por R$ 19,90 ou impresso por R$ 64,90 + frete</small>
 </section>
 <script>
 (()=>{
@@ -345,27 +353,25 @@ trackAcheiStep('1');})();</script></head>
   </div>
   <section class="plan-options" aria-labelledby="planos-titulo">
     <h2 id="planos-titulo">Escolha suas etiquetas</h2>
-    <dl class="purchase-details">
-      <div>
-        <dt>Essencial</dt>
-        <dd>Até 14 etiquetas personalizadas com QR Code.</dd>
-      </div>
-      <div>
-        <dt>Plano Familiar</dt>
-        <dd>Gere etiquetas ilimitadas para toda a família e escolha entre mais figurinhas.</dd>
-      </div>
-    </dl>
+<div class="ae-orders" id="purchase-options">
+<div class="ae-choice">
+<div><b>Digital</b><strong>R$ 19,90</strong><p>Crie até 14 etiquetas e baixe o PDF. Você imprime em papel transfer.</p>
+<a id="ae-digital" href="https://wa.me/5519992348473?text=Quero%20o%20kit%20digital%20por%20R%24%2019%2C90%20via%20Pix" target="_blank" rel="noopener noreferrer">Pedir digital pelo WhatsApp</a></div>
+<div><b>Impresso</b><strong>R$ 64,90</strong><p>Receba 14 etiquetas impressas para aplicar. Frete à parte e prazo conforme o CEP.</p>
+<a id="ae-print" href="https://wa.me/5519992348473?text=Quero%20o%20kit%20impresso%20por%20R%24%2064%2C90%20mais%20frete%20via%20Pix" target="_blank" rel="noopener noreferrer">Pedir impresso pelo WhatsApp</a></div>
+</div><p>Pagamento único via Pix. Confirme os detalhes pelo WhatsApp antes de pagar.</p>
+<a id="ae-hot" href="https://pay.hotmart.com/H107287018A?off=a7hw6gkx&amp;sck=facebook_grupos&amp;checkoutMode=10" target="_blank" rel="noopener noreferrer">Prefere a Hotmart? Comprar o digital por R$ 19,90</a></div>
     <a class="button plan-checkout" href="app/demonstracao/facebook.html">Criar minha etiqueta grátis</a>
 <p class="plan-tip"><strong>Dica de aplicação.</strong> Escolha uma parte lisa da roupa para facilitar a leitura do QR Code.</p>
   </section>
 </div></section>
 <section class="faq" id="duvidas"><div class="wrap narrow">
   <h2>Perguntas frequentes</h2>
-  <details><summary>O que recebo depois da compra?</summary><p>Você recebe o acesso ao aplicativo gerador de etiquetas personalizadas. Depois de testar, escolha a opção de compra no gerador e siga as instruções de pagamento. Você faz a impressão em casa ou em uma gráfica.</p></details>
+  <details><summary>O que recebo depois da compra?</summary><p>No digital, você recebe acesso ao gerador de até 14 etiquetas para imprimir. No impresso, combinamos a personalização pelo WhatsApp e enviamos 14 etiquetas após a confirmação do Pix.</p></details>
   <details><summary>Preciso instalar algum aplicativo para escanear?</summary><p>A câmera de um celular compatível pode ler o QR Code e abrir o link do WhatsApp. O contato depende de um número válido e de conexão à internet.</p></details>
   <details><summary>O que posso personalizar?</summary><p>Você escolhe o nome, o número de contato, a mensagem da etiqueta e quais informações deseja disponibilizar a quem escanear.</p></details>
   <details><summary>Como imprimo e aplico a etiqueta?</summary><p>Baixe o PDF e imprima em tamanho real (100%). Use o papel transfer adequado ao tecido e siga as instruções de aplicação do fabricante. Escolha uma área lisa e teste a leitura após aplicar.</p></details>
-  <details><summary>Recebo etiquetas prontas pelo correio?</summary><p>A compra dá acesso ao gerador digital. Você cria as etiquetas e baixa o PDF para imprimir em casa ou numa gráfica.</p></details>
+  <details><summary>Recebo etiquetas prontas pelo correio?</summary><p>Sim, no kit impresso de R$ 64,90. Consulte o frete e o prazo pelo WhatsApp antes de pagar.</p></details>
   <details><summary>O que acontece quando alguém escaneia o QR Code?</summary><p>A câmera lê o código e abre um link para o WhatsApp com o contato que você cadastrou. Quem escaneia pode enviar a mensagem para avisar você. Para incluir um pedido na mensagem que abre no WhatsApp, escreva no campo <strong>Informação importante</strong> do gerador. Por exemplo: “Por favor, me envie sua localização pelo WhatsApp para eu ir até vocês.” Quem escaneia escolhe se vai compartilhar a localização.</p></details>
 <details><summary>A etiqueta rastreia meu filho?</summary><p>Não há GPS. A pessoa que escaneia o QR Code pode enviar uma mensagem e compartilhar a localização pelo WhatsApp.</p>
 </div></section>
