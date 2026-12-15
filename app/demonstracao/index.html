@@ -11,7 +11,7 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
-<script defer src="teste.js?v=entrega04"></script>
+<script defer src="kit-digital.js"></script>
 <style>
   :root{--teal:#174a3a;--berry:#a50e4a;--ink:#382530;--line:#e8cbd8}
   *{box-sizing:border-box}
@@ -153,7 +153,16 @@ body.pdf-ready .layout{display:block;max-width:430px}
 .pdf-location small{display:block;margin-top:7px;font-size:.9rem;color:#49372d}
 #download-status:empty{display:none}
 </style>
-</head>
+<style>
+.ae-orders{font:500 16px/1.45 system-ui;color:#18443d;text-align:center;max-width:900px;margin:18px auto;box-sizing:border-box}
+.ae-choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.ae-choice>div{display:flex;flex-direction:column;background:#fff;border:1px solid #cce7df;border-radius:20px;padding:18px;box-shadow:0 4px 16px #1537290c}
+.ae-choice b{font-size:19px;color:#005d4d}.ae-choice strong{font-size:29px;color:#a3124c}.ae-orders p{font-size:15px;line-height:1.45;margin:12px auto;color:#334842}
+.ae-choice a{display:block;margin-top:auto;padding:14px 8px;border-radius:14px;background:#006949;color:#fff;font-size:16px;font-weight:750;text-decoration:none}
+.ae-choice a:hover{background:#004936}#ae-hot{display:inline-block;color:#8b1344;font-size:15px;text-decoration:underline;padding:8px}
+@media(prefers-reduced-motion:no-preference){.ae-choice a{animation:aeGlow 2.6s ease-in-out infinite}@keyframes aeGlow{50%{box-shadow:0 0 0 4px #1dd08335,0 0 16px #1dd08340}}}
+</style>
+<script defer src="../../assets/pedidos-kit.js?v=1"></script></head>
 <body>
 <main>
 <style>[hidden]{display:none!important}#free-window{background:#fff2c7;color:#53142f;text-align:center;padding:12px;border-radius:14px}#free-window time{font:bold 22px monospace}#free-window a{color:#86134a;display:block}</style>
@@ -246,20 +255,15 @@ body.pdf-ready .layout{display:block;max-width:430px}
         <a id="invite-friend" hidden class="button wa" href="https://wa.me/?text=Uma%20etiqueta%20gr%C3%A1tis%20para%20voc%C3%AA!%20Crie%20e%20baixe%20a%20sua%20aqui%20https%3A%2F%2Facheietiquetas.com.br%2Fapp%2Fdemonstracao%2F%3Fcampanha%3Dpresente" target="_blank" rel="noopener noreferrer">Convidar uma amiga pelo WhatsApp</a>
       </div>
     </section>
-    <aside hidden style="display:none">
-      <div id="purchase-options" class="stage-action purchase" hidden>
-        <h2>Quer identificar mais uniformes?</h2>
-<p>Quer mais? Escolha um plano e envie o pedido pelo WhatsApp. Pague uma vez via Pix e receba o link do gerador após a confirmação manual. Impressão à parte.</p>
-<strong id="clock" style="display:block;font-size:1.15rem;font-variant-numeric:tabular-nums"></strong>
-<a id="checkout" class="button" target="_blank" rel="noopener noreferrer">Essencial</a>
-<p>Até 14 etiquetas com o ursinho. Use sempre o mesmo navegador.</p>
-<a id="checkout-family" class="button" target="_blank" rel="noopener noreferrer">Familiar</a>
-<p>Crie quantas quiser, com mais desenhos para toda a família.</p>
-<details><summary>Como funcionam os preços?</summary><p>Essencial e Familiar, respectivamente, a partir da primeira geração neste navegador. Nos primeiros 30 minutos, R$ 19,90 e R$ 29,90. Depois, até completar 24 horas, R$ 24,90 e R$ 34,90. Após esse prazo, R$ 29,90 e R$ 49,90. Vale o preço do pedido enviado no prazo, mesmo que a resposta demore.</p></details>
-
-</div>
-    </aside>
-  </div>
+    </div>
+<section style="margin:24px auto;padding:14px;background:#fff9f1;border-radius:22px;max-width:940px;text-align:center"><h2>Escolha seu kit de etiquetas</h2><div class="ae-orders" id="purchase-options">
+<div class="ae-choice">
+<div><b>Digital</b><strong>R$ 19,90</strong><p>Crie até 14 etiquetas e baixe o PDF. Você imprime em papel transfer.</p>
+<a id="ae-digital" href="https://wa.me/5519992348473?text=Quero%20o%20kit%20digital%20por%20R%24%2019%2C90%20via%20Pix" target="_blank" rel="noopener noreferrer">Pedir digital pelo WhatsApp</a></div>
+<div><b>Impresso</b><strong>R$ 64,90</strong><p>Receba 14 etiquetas impressas para aplicar. Frete à parte e prazo conforme o CEP.</p>
+<a id="ae-print" href="https://wa.me/5519992348473?text=Quero%20o%20kit%20impresso%20por%20R%24%2064%2C90%20mais%20frete%20via%20Pix" target="_blank" rel="noopener noreferrer">Pedir impresso pelo WhatsApp</a></div>
+</div><p>Pagamento único via Pix. Confirme os detalhes pelo WhatsApp antes de pagar.</p>
+<a id="ae-hot" href="https://pay.hotmart.com/H107287018A?off=a7hw6gkx&amp;sck=facebook_grupos&amp;checkoutMode=10" target="_blank" rel="noopener noreferrer">Prefere a Hotmart? Comprar o digital por R$ 19,90</a></div></section>
   <noscript><p>Ative o JavaScript para testar o QR Code.</p></noscript>
 </main>
 <script>
