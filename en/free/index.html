@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- English version. Hotmart EN checkout linked. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<title>Try your free label | Achei Etiquetas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script defer src="../prazo-en.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
+<script defer src="kit-digital-en.js"></script>
+<style>
+  :root{--teal:#174a3a;--berry:#a50e4a;--ink:#382530;--line:#e8cbd8}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff8fb;color:var(--ink);font:1rem/1.5 Nunito,system-ui,sans-serif}
+  main{max-width:1600px;margin:auto;padding:20px clamp(14px,2.3vw,34px) 40px}
+  a{color:var(--berry);text-underline-offset:.2em;font-weight:800}
+  h1,h2{font-family:Fredoka,system-ui,sans-serif;line-height:1.12;margin:0 0 .5rem}
+  h1{font-size:clamp(2rem,5vw,3rem)} h2{font-size:1.45rem}
+  header{margin:24px 0}
+  p{margin:.5rem 0 0}
+  .layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(240px,.8fr) minmax(0,1.05fr);gap:clamp(12px,1.6vw,24px);align-items:start}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,24px)}
+  .field{display:grid;gap:5px;margin-top:16px}
+  label{font-weight:800}
+  .brand{display:inline-block}.brand img{display:block;object-fit:contain;width:88px;height:88px}
+  input,textarea,select{width:100%;border:1px solid #a7778c;border-radius:10px;padding:10px 12px;font:inherit;color:inherit}
+  textarea{min-height:96px;resize:vertical}
+  .button{display:inline-block;margin-top:16px;border:0;border-radius:12px;background:var(--berry);color:white;padding:12px 16px;font:inherit;font-weight:800;text-align:center;text-decoration:none;cursor:pointer}
+  .secondary{display:inline-block;margin-top:12px}
+  .hint{font-size:.88rem;color:#634958}
+  .error{color:#9b1938;font-weight:800}
+  #result:focus{outline:none}
+  .label-brand{display:flex;align-items:center;justify-content:center;gap:3px}
+  #label-ribbon[hidden], .label-figure[hidden]{display:none;}
+  .label-figure{width:19px;height:19px;flex:0 0 19px;}
+  .purchase{padding:14px;border:1px solid #e8c55d;border-radius:12px;background:#fff8dc;color:#382000}
+  .stage-action{margin-top:18px}
+  .offer-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 4px;}
+  .offer-price strong{font-family:Fredoka,system-ui,sans-serif;font-size:1.75rem;line-height:1.15;}
+  .offer-price span{font-size:.9rem;font-weight:800;}
+  #trial-instagram{display:inline-flex;align-items:center;gap:7px}
+  .usage-steps{padding-left:1.25rem;margin:.7rem 0}
+  .usage-steps li+li{margin-top:.45rem}
+  #checkout,#checkout-family{display:flex;width:100%;min-height:76px;justify-content:center;align-items:center;padding:14px 12px;font-size:clamp(1.18rem,2vw,1.5rem);line-height:1.2;box-shadow:0 4px 0 #805600;}
+  #checkout-family{margin-top:14px;background:#106748;color:white;border-color:#075438;box-shadow:0 4px 0 #075438;--flash:#087a51;--halo:#17ba8055}
+  #checkout,#checkout-family{position:relative;overflow:hidden}
+  #checkout::after,#checkout-family::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 32%,#ffffff50 50%,transparent 68%);transform:translateX(-100%)}
+  @media(prefers-reduced-motion:no-preference){#checkout::after,#checkout-family::after{animation:shine 2.4s ease-in-out infinite}}
+  @keyframes shine{0%,20%{transform:translateX(-100%)}80%,100%{transform:translateX(100%)}}
+  #download-trial{display:block;width:100%;min-height:76px;margin-top:12px;padding:14px 12px;font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.2;box-shadow:0 4px 0 #6e0b36}
+  #download-trial:disabled{opacity:.65;cursor:not-allowed;box-shadow:none}
+  .download-hint{margin-top:8px}
+  .stage-action .button{margin-top:7px;background:#ffda39;color:#382000;border:2px solid #805600;animation:checkout-pulse 2.4s ease-in-out infinite}
+  @keyframes checkout-pulse{50%{background:var(--flash,#fff09a);box-shadow:0 0 0 5px var(--halo,#d8930040),0 0 20px var(--halo,#d8930040)}}
+  @media(prefers-reduced-motion:reduce){.stage-action .button{animation:none}}
+  #message-preview{overflow-wrap:anywhere;white-space:pre-wrap;background:#f0f8f3;border-radius:10px;padding:10px 12px}
+  @media(max-width:920px){.layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.instructions{grid-column:1/-1}}
+  @media(max-width:620px){.layout{grid-template-columns:minmax(0,1fr)}.instructions{grid-column:auto}}
+  @media print{main{display:none}}
+  .stage{background:#FCE7EF;border-radius:16px;padding:16px 8px;display:flex;justify-content:center;}
+  .label-card{width:238px;background:#FFFFFF;border:2px solid #E7A8C2;border-radius:17px;padding:13px 12px 11px;position:relative;box-shadow:0 7px 18px rgba(92,69,52,.10);color:#174A3A;}
+  .label-top{display:flex;align-items:center;justify-content:center;margin-bottom:8px;position:relative;min-height:38px;}
+  .label-logo{display:flex;align-items:center;gap:7px;}
+  .label-bear{width:30px;height:30px;display:block;flex:0 0 30px;}
+  .label-logo-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1;}
+  .label-logo-text .achei{font-family:'Fredoka',sans-serif;font-weight:700;font-size:19px;color:#C2185B;letter-spacing:-.3px;}
+  .label-logo-text .etiquetas{font-family:'Nunito',sans-serif;font-weight:800;font-size:8px;letter-spacing:1.4px;color:#00A878;margin-top:4px;}
+  .label-whatsapp{position:absolute;right:2px;top:1px;width:17px;height:17px;}
+  .label-name{display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:18px;color:#174A3A;text-align:center;margin:0 5px 8px;padding:5px 12px 6px;min-height:30px;background:#E5F6EE;border-radius:18px;word-break:break-word;}
+  .label-name-heart{width:16px;height:16px;flex:0 0 16px;}
+  .label-qr{display:flex;justify-content:center;margin-bottom:8px;}
+  .label-qr canvas,.label-qr img{display:block;border-radius:0;image-rendering:auto;}
+  .label-msg{display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Nunito',sans-serif;font-size:10.5px;color:#205844;font-weight:800;line-height:1.22;padding:8px 10px;background:#FCE7EF;border:1px solid #F0CEDC;border-radius:15px;min-height:39px;}
+  .label-msg-heart{width:13px;height:13px;flex:0 0 13px;margin:0 5px;}
+  .label-foot{display:none;}
+  .label-brand{text-align:center;font-family:'Nunito',sans-serif;font-size:10.5px;color:#007A52;font-weight:800;letter-spacing:.1px;line-height:11px;margin:0;}
+  /* Mesma identidade, com proporção fixa de 30 × 40 mm para impressão. */
+  .label-card{width:204px;height:272px;flex:0 0 204px;box-shadow:none;border:1.2px solid #E7A8C2;border-radius:10px;padding:3px 4px;display:grid;grid-template-rows:24px 24px 170px 25px 11px;gap:2px;background:#fff;overflow:hidden;}
+  .label-top{min-height:0;margin:0;}
+  .label-logo{gap:5px;}
+   .label-bear{width:22px;height:22px;flex-basis:22px;}
+  .label-logo-text .achei{font-size:15px;}
+  .label-logo-text .etiquetas{font-size:6.5px;letter-spacing:1px;margin-top:1px;}
+  .label-whatsapp{width:13px;height:13px;}
+  .label-name{height:24px;min-height:0;margin:0;padding:0 4px;gap:4px;font-size:13px;line-height:1;overflow:hidden;}
+  .label-name span{overflow-wrap:anywhere;min-width:0;}
+  .label-name-heart{width:12px;height:12px;flex-basis:12px;}
+  .label-qr{margin:0;align-items:center;}
+  #qrcode{width:170px;height:170px;display:grid;place-items:center;background:#fff;font-size:12px;text-align:center;color:var(--teal);}
+  #qrcode canvas{width:170px;height:170px;image-rendering:pixelated;}
+  .label-msg{padding:1px 3px;min-height:0;height:25px;line-height:1.05;font-size:10.5px;border-radius:7px;}
+  .label-msg span{overflow-wrap:anywhere;min-width:0;}
+  .label-msg-heart{width:8px;height:8px;flex:0 0 8px;margin:0 2px;}
+
+#trial-form .wa{display:flex;align-items:center;justify-content:center;gap:10px;background:#08794d;width:100%;color:white;line-height:1.25;min-height:56px}
+#trial-form button[type=submit]{width:100%;min-height:56px}
+#delivery{scroll-margin-top:18px;margin-top:12px;text-align:center}
+#delivery [hidden],#delivery[hidden]{display:none!important}
+#delivery a.button{box-sizing:border-box}
+#openpdf{display:block;text-decoration:underline;font-weight:800;color:#93204c;margin:16px auto}
+
+.label-card{background:#fffcf5;border:4px solid #d9af98;border-radius:22px;padding:2px 5px;grid-template-rows:29px 23px 168px 20px 12px;gap:2px}
+.label-logo-text .achei{color:#23413b;font-size:19px}
+.label-logo-text .etiquetas{color:#785a48;font-size:7px;letter-spacing:1.8px}
+.label-bear{width:29px;height:29px;flex-basis:29px;transform:rotate(-9deg)}
+.label-whatsapp{right:14px;top:5px;width:17px;height:17px}
+.label-name{background:#eee7d8;color:#422d22;border-radius:14px;height:23px}
+.label-name span{line-height:1}
+.label-name-heart path,.label-msg-heart path{fill:#ca8874}
+.label-qr{background:white}
+.label-msg{background:#ffded3;color:#412d21;height:20px;font-size:9px;border-radius:12px;font-weight:800}
+.label-brand{color:#46352b;line-height:12px}
+.label-brand:before,.label-brand:after{content:'♥';color:#ce8c78;margin:0 9px}
+
+#qrcode,#qrcode canvas{width:168px;height:168px}
+.bear #label-mascot{display:none}
+.bear:after{content:'♥';color:#cc8978;font-size:15px}
+</style>
+<script>
+  if (!window.fbq) {
+    const pixel = window.fbq = function () {
+      if (pixel.callMethod) pixel.callMethod.apply(pixel, arguments);
+      else pixel.queue.push(arguments);
+    };
+    window._fbq = pixel;
+    pixel.push = pixel;
+    pixel.loaded = true;
+    pixel.version = '2.0';
+    pixel.queue = [];
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.append(script);
+  }
+  fbq('set', 'autoConfig', false, '4220130171598743');
+  fbq('init', '4220130171598743');
+  fbq('track', 'PageView');
+</script>
+<style>
+.layout{max-width:900px;margin:auto;grid-template-columns:minmax(0,1.15fr) minmax(260px,1fr)}
+@media(max-width:620px){.layout{grid-template-columns:minmax(0,1fr)}}
+body.pdf-ready main>:not(.layout):not(.ae-kits),body.pdf-ready .layout>:not(#result){display:none!important}
+body.pdf-ready .layout{display:block;max-width:430px}
+#result{text-align:center;scroll-margin-top:12px}
+#delivery .button{display:flex;align-items:center;justify-content:center;min-height:52px;width:100%;font-size:1.05rem;line-height:1.3;padding:13px 10px;margin-top:12px}
+#delivery .wa{background:#08734a;color:white}
+.pdf-location{font-size:.95rem;line-height:1.5;margin:12px 0;padding:14px 16px;text-align:left;background:#fff5dc;border-radius:14px;color:#422e26;overflow-wrap:anywhere}
+.pdf-location strong{display:inline-block;color:#86134a;margin-bottom:5px}
+.pdf-location small{display:block;margin-top:7px;font-size:.9rem;color:#49372d}
+#download-status:empty{display:none}
+</style>
+<style>
+.ae-orders{font:500 16px/1.45 system-ui;color:#18443d;text-align:center;max-width:900px;margin:18px auto;box-sizing:border-box}
+.ae-choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.ae-choice>div{display:flex;flex-direction:column;background:#fff;border:1px solid #cce7df;border-radius:20px;padding:18px;box-shadow:0 4px 16px #1537290c}
+.ae-choice b{font-size:19px;color:#005d4d}.ae-choice strong{font-size:29px;color:#a3124c}.ae-orders p{font-size:15px;line-height:1.45;margin:12px auto;color:#334842}
+.ae-choice a{display:block;margin-top:auto;padding:14px 8px;border-radius:14px;background:#006949;color:#fff;font-size:16px;font-weight:750;text-decoration:none}
+.ae-choice a:hover{background:#004936}#ae-hot{display:inline-block;color:#8b1344;font-size:15px;text-decoration:underline;padding:8px}
+@media(prefers-reduced-motion:no-preference){.ae-choice a{animation:aeGlow 2.6s ease-in-out infinite}@keyframes aeGlow{50%{box-shadow:0 0 0 4px #1dd08335,0 0 16px #1dd08340}}}
+</style>
+<script>document.addEventListener('DOMContentLoaded',()=>{(()=>{
+ const api='https://etiquetas-zap.nayaraguedes5129.workers.dev';
+ const consent=document.getElementById('ae-consent'),phone=document.getElementById('f-tel1'),status=document.getElementById('ae-status'),link=document.getElementById('download-trial');
+ if(!crypto.subtle||!consent)return;
+ let ok=false,attempt=0;
+ const clear=()=>{consent.disabled=false;consent.checked=false;attempt++;status.textContent=''};
+ phone.addEventListener('input',clear);
+ consent.addEventListener('change',()=>{attempt++;status.textContent=''});
+ const opts={credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'};
+ fetch(api+'/contact-ready',{...opts,signal:AbortSignal.timeout(6000)}).then(async r=>{
+ if(r.ok&&(await r.json()).v==='wa1'){ok=true;sync()}
+ }).catch(()=>{});
+ const normalize=()=>{let d=phone.value.replace(/\D/g,'');return d.length<12?'55'+d:d};
+ const panel=document.getElementById('ae-permission');
+ const ready=()=>ok&&!link.hidden&&link.href.startsWith('blob:');
+ function sync(){panel.hidden=!ready();if(panel.hidden)clear()}
+ new MutationObserver(sync).observe(link,{attributes:true,attributeFilter:['hidden','href']});
+ consent.addEventListener('change',async()=>{
+ if(!ready()||!consent.checked)return;
+ const number=normalize(),rev=attempt;
+ if(rev!==attempt||!consent.checked||number!==normalize())return;
+ try{
+ if(!/^55[1-9]\d{9,10}$/.test(number))throw Error();
+ const key=await crypto.subtle.importKey('jwk',{kty:'RSA',e:'AQAB',n:'syiEvDLHucAfk-N--kEZjUIhpLsuEzkC2qtcxHHymy9k_Fm4MXQVpO9NUF5dTL_IMNneTCLlzXCP8UfvW0Ve5OdmQiPKsVcyrtFZLyH7FpWBYvgvORsipA4nD0rDzxk5H9TWSyf51ltj4cFL_sIuP4qFJxXZuVLIacNJe2G5jhN1_uAGB673F2uBGfUfN3iCjYrTZ4Ff6RL4MwzeEIpuCecT_dQra64Eqvuo8ixJ3gpDM3A_11kqBr4blqK2JUDFQf_Uzh7g-Bhp9-hdIBJYOYcZ3yeG2gD96I1_9jRrTR5GYibfg7A9QV_3RCTmRfUhVMJ73ZEbaxvGNFItn7hXjQ'},{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+ const id=document.getElementById('ae-digital').href.match(/AE-D[A-F0-9]{11}/)?.[0];
+ const kit=document.getElementById('ae-print').href.match(/AE-FA64[A-F0-9]{8}/)?.[0];
+ if(!id||!kit)throw Error();
+ const cipher=await crypto.subtle.encrypt({name:'RSA-OAEP'},key,new TextEncoder().encode(JSON.stringify({number,id,kit,v:'wa1'})));
+ if(rev!==attempt||!consent.checked||number!==normalize())return;
+ const r=await fetch(api+'/contact',{...opts,method:'POST',keepalive:true,body:JSON.stringify({id,v:'wa1',box:btoa(String.fromCharCode(...new Uint8Array(cipher)))})});
+ if(rev!==attempt)return;if(!r.ok)throw Error();consent.disabled=true;
+ status.textContent='Contact request registered. To cancel, send STOP to the store WhatsApp.';
+ }catch{consent.checked=false;status.textContent='Could not register your contact request. Your PDF is still available.'}
+ });
+})();})</script></head>
+<body>
+<main>
+<style>[hidden]{display:none!important}#free-window{background:#fff2c7;color:#53142f;text-align:center;padding:12px;border-radius:14px}#free-window time{font:bold 22px monospace}#free-window a{color:#86134a;display:block}</style>
+<div id="free-window"><strong>Create your free label in up to 5 minutes</strong> <time role="timer">5:00</time><a hidden href="https://pay.hotmart.com/P109018433R">See plans</a></div>
+  <a class="brand" href="../"><img src="data:image/webp;base64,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" width="104" height="104" alt="Achei Etiquetas · home page"></a>
+  <header>
+    <h1>What if your child gets lost?</h1>
+    <p>Create a free label. Whoever finds your child can scan the QR code and message you on WhatsApp.</p>
+  </header>
+  <div class="layout">
+    <form id="trial-form" class="panel">
+      <h2>Create your free label</h2>
+      <div class="field">
+        <label for="f-nome">First name or nickname</label>
+        <input id="f-nome" maxlength="32" placeholder="E.g. Theo" required>
+      </div>
+      <div class="field">
+        <label for="f-tel1">Parent's WhatsApp number with country code</label>
+        <input id="f-tel1" type="tel" maxlength="24" placeholder="+1 555 123 4567" autocomplete="tel" required><small class="hint">Whoever scans the QR code will see the number and the message.</small>
+
+      </div>
+      <details style="margin:16px 0"><summary style="cursor:pointer;font-weight:700;padding:10px 0">Edit message, picture, and phrase (optional)</summary><div class="field"><label for="f-whatsapp-message">Message that will open in WhatsApp</label>
+        <textarea oninvalid="this.closest('details').open=true" id="f-whatsapp-message" maxlength="160" placeholder="Write the message in your own words" aria-describedby="message-hint" required>Hi! I found the child wearing this label. They are safe with me. Can we arrange where to meet?</textarea>
+        <small id="message-hint" class="hint">Never add an address, school, or documents. Use only a first name or nickname.</small>
+      </div>
+      <div class="field">
+        <label for="f-figura">Choose the label picture</label>
+        <select id="f-figura">
+            <option value="urso">Original teddy bear</option><option value="menina">Little girl</option><option value="menino">Little boy</option><option value="adulta">Woman</option><option value="adulto">Man</option><option value="idosa">Older woman</option><option value="idoso">Older man</option>
+            <option value="laco-autismo">Autism · puzzle ribbon</option>
+            <option value="autismo">Autism · colorful infinity symbol</option>
+          </select>
+      </div>
+      <div class="field">
+        <label for="f-msg">Phrase printed on the label</label>
+        <input id="f-msg" maxlength="40" value="If you find me, please contact my mom">
+      </div>
+      </details><p class="hint">100% free PDF • No card • No obligation to buy</p><button type="submit" class="button">Generate my free label</button><details style="margin:12px 0"><summary>How we use your data</summary><p class="hint">Your name and message stay in your browser. A browser code records the trial steps and the plan you choose. We only save your WhatsApp number for commercial contact if you authorize it later.</p></details>
+      <p class="pdf-location"><strong>Where do I find my label after downloading?</strong><br><b>Android</b> · Files or My Files → Downloads<br><b>iPhone</b> · Files → Browse → iCloud Drive or On My iPhone → Downloads<br><b>Computer</b> · Open the Downloads folder.<small>If you already downloaded it, look for <b>my-achei-label-transfer.pdf</b>.</small></p>
+      <p class="hint">One free design per browser. You can download the same design again.</p>
+      <p id="error" class="error" role="alert" hidden></p>
+    </form>
+    <section id="result" class="panel" tabindex="-1" aria-labelledby="result-title">
+      <h2 id="result-title">Preview of your label</h2>
+      <div class="stage">
+          <div class="label-card" id="label-card">
+            <div class="label-top">
+              <div class="label-logo">
+                <svg class="label-bear" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="17" cy="17" r="10" fill="#C99B76"/><circle cx="47" cy="17" r="10" fill="#C99B76"/>
+                  <circle cx="17" cy="17" r="5" fill="#E8C5A8"/><circle cx="47" cy="17" r="5" fill="#E8C5A8"/>
+                  <circle cx="32" cy="34" r="23" fill="#C99B76"/><ellipse cx="32" cy="40" rx="10" ry="8" fill="#F1D8C0"/>
+                  <circle cx="24" cy="32" r="2.7" fill="#3F3935"/><circle cx="40" cy="32" r="2.7" fill="#3F3935"/>
+                  <ellipse cx="32" cy="38" rx="4" ry="3" fill="#3F3935"/><path d="M28 42 Q32 46 36 42" fill="none" stroke="#3F3935" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <div class="label-logo-text"><span class="achei">Achei</span><span class="etiquetas">ETIQUETAS</span></div>
+              </div>
+              <svg class="label-whatsapp" role="img" aria-label="WhatsApp" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#089950" d="M1 23l1.65-5.85A10.8 10.8 0 1 1 6.8 21.3Z"/><path fill="white" d="M7.3 5.8q-2.7 2.1-.6 5.7 3.1 5.5 8.4 6.1 3.2.1 3.3-3.1l-3.6-1.8-1.6 1.9q-3.1-1.4-4.2-4.1l1.5-1.8-1.4-3.1Z"/></svg>
+            </div>
+            <div class="label-name" id="prev-nome"><span>Child's name</span>
+              <svg id="label-mascot" class="label-figure" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="17" cy="17" r="10" fill="#C99B76"/><circle cx="47" cy="17" r="10" fill="#C99B76"/>
+                  <circle cx="17" cy="17" r="5" fill="#E8C5A8"/><circle cx="47" cy="17" r="5" fill="#E8C5A8"/>
+                  <circle cx="32" cy="34" r="23" fill="#C99B76"/><ellipse cx="32" cy="40" rx="10" ry="8" fill="#F1D8C0"/>
+                  <circle cx="24" cy="32" r="2.7" fill="#3F3935"/><circle cx="40" cy="32" r="2.7" fill="#3F3935"/>
+                  <ellipse cx="32" cy="38" rx="4" ry="3" fill="#3F3935"/><path d="M28 42 Q32 46 36 42" fill="none" stroke="#3F3935" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              <svg id="label-ribbon" hidden width="13" height="13" viewBox="0 0 40 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <pattern id="ribbon-puzzle" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <rect width="20" height="20" fill="#FFD234"/>
+                    <path d="M0 0H10V3A2 2 0 1 1 10 7V10H7A2 2 0 1 0 3 10H0Z" fill="#168FD1"/>
+                    <path d="M10 10H13A2 2 0 1 1 17 10H20V20H10V17A2 2 0 1 0 10 13Z" fill="#168FD1"/>
+                    <path d="M0 10H3A2 2 0 1 1 7 10H10V13A2 2 0 1 1 10 17V20H0Z" fill="#EF4047"/>
+                  </pattern>
+                </defs>
+                <path d="M9 16C7 8 12 2 20 2S33 8 31 16L25 24L37 36L29 42L20 31L11 42L3 36L15 23ZM15 12L20 17L25 12C25 7 15 7 15 12Z" fill="url(#ribbon-puzzle)" fill-rule="evenodd" stroke="#17304B" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M15 23L25 12M20 31L25 24" fill="none" stroke="#17304B" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="label-qr"><div id="qrcode">Your QR code will appear here</div></div>
+            <div class="label-msg" id="prev-msg"><svg class="label-msg-heart" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 20.5S4 15.4 4 9.5C4 6.6 6.1 5 8.5 5c1.6 0 2.8.8 3.5 2 0.7-1.2 1.9-2 3.5-2C17.9 5 20 6.6 20 9.5c0 5.9-8 11-8 11z" fill="#C2185B"/></svg><span>If you find me, please contact my mom</span><svg class="label-msg-heart" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 20.5S4 15.4 4 9.5C4 6.6 6.1 5 8.5 5c1.6 0 2.8.8 3.5 2 0.7-1.2 1.9-2 3.5-2C17.9 5 20 6.6 20 9.5c0 5.9-8 11-8 11z" fill="#C2185B"/></svg></div>
+            <div class="label-brand">@acheietiquetas</div>
+          </div>
+      </div>
+      <div id="delivery" hidden tabindex="-1">
+        <p id="ae-status" role="status"></p><p id="download-status" role="status"></p>
+        <a id="download-trial" class="button" hidden download="my-achei-label-transfer.pdf" aria-describedby="pdf-tip">Download PDF</a>
+<div id="ae-permission" hidden style="margin:12px 0;padding:12px;background:#eef9f4;border-radius:14px">
+<label for="ae-consent" style="display:flex;align-items:flex-start;gap:9px;font-size:15px;line-height:1.42"><input type="checkbox" autocomplete="off" id="ae-consent" style="width:20px;height:20px;flex:none;margin:2px 0">This WhatsApp number is mine and I agree to receive one message from Achei Etiquetas about printing and label prices within 24 hours if I do not buy.</label>
+<small>Optional. With your permission, we save the number encrypted for that contact. The PDF is free even if you leave this unchecked. To cancel, send <a href="https://wa.me/5519992348473?text=STOP" target="_blank" rel="noopener noreferrer">STOP</a>.</small>
+</div>
+        <p id="pdf-tip" class="pdf-location" hidden><strong>Where do I find my label after downloading?</strong><br><b>Android</b> · Files or My Files → Downloads<br><b>iPhone</b> · Files → Browse → iCloud Drive or On My iPhone → Downloads<br><b>Computer</b> · Open the Downloads folder.<small>Search for <b>my-achei-label-transfer.pdf</b>. If the PDF opens on your iPhone, tap Share → Save to Files and choose a folder.</small></p>
+        <a id="invite-friend" hidden class="button wa" href="https://wa.me/?text=A%20free%20QR%20code%20label%20for%20your%20child!%20Create%20and%20download%20yours%20here%3A%20https%3A%2F%2Facheietiquetas.com.br%2Fen%2Ffree%2F" target="_blank" rel="noopener noreferrer">Invite a friend on WhatsApp</a>
+      </div>
+    </section>
+    </div>
+<section class="ae-kits" style="margin:24px auto;padding:14px;background:#fff9f1;border-radius:22px;max-width:940px;text-align:center"><h2>Choose your label set</h2><div class="ae-orders" id="purchase-options">
+<div class="ae-choice">
+<div><b>Digital</b><strong>US$ 12.99</strong><p>Create up to 14 labels and download the PDF. Print on iron-on transfer paper. Instant access after checkout.</p>
+<a id="ae-digital" href="https://pay.hotmart.com/P109018433R" target="_blank" rel="noopener noreferrer">Get the digital set</a></div>
+<div><b>Family Plan</b><strong>Unlimited</strong><p>Unlimited labels and customizable pictures for the whole family. Add the Family Plan at Hotmart checkout for US$ 4.99.</p>
+<a id="ae-print" href="https://pay.hotmart.com/P109018433R" target="_blank" rel="noopener noreferrer">Add it at checkout</a></div>
+</div><p>One-time payment through Hotmart. Instant access to the generator right after checkout.</p>
+<a id="ae-hot" href="https://pay.hotmart.com/P109018433R" target="_blank" rel="noopener noreferrer">Get the digital set for US$ 12.99</a></div></section>
+  <noscript><p>Enable JavaScript to test the QR code.</p></noscript>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const el=id=>document.getElementById(id);
+ function fitName(){
+ const field=el('prev-nome'),n=el('f-nome').value.trim().length;
+ field.style.fontSize=(n && n<=9?18:n>20?10:13)+'px';
+ field.classList.toggle('bear',el('f-figura').value==='urso');
+ }
+ fitName();
+ el('trial-form').addEventListener('input',fitName);
+
+});
+</script>
+</body>
+</html>
+
