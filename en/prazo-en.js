@@ -2,7 +2,7 @@
  const key='achei-free-until-en-v1';
  const box=document.querySelector('#free-window');
  const form=document.querySelector('#trial-form');
- const contact='https://pay.hotmart.com/P109018433R'; // Hotmart EN checkout
+ const contact='https://pay.hotmart.com/X109024055U'; // Hotmart EN checkout
  let last;
  function read(){
    try{
