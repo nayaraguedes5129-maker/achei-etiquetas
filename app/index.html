@@ -117,7 +117,7 @@
   .label-msg-heart{width:13px;height:13px;flex:0 0 13px;margin:0 5px;}
   .label-foot{display:none;}
   .label-brand{text-align:center;font-family:'Nunito',sans-serif;font-size:10.5px;color:#007A52;font-weight:800;letter-spacing:.1px;line-height:11px;margin:0;}
-  /* Mesma identidade, com proporção fixa de 30 × 40 mm para impressão. */
+  /* Mesma identidade, com proporção fixa de 21 × 28 mm para impressão. */
   .label-card{width:204px;height:272px;flex:0 0 204px;box-shadow:none;border:1.2px solid #E7A8C2;border-radius:10px;padding:3px 4px;display:grid;grid-template-rows:24px 24px 170px 25px 11px;gap:2px;background:#fff;overflow:hidden;}
   .label-top{min-height:0;margin:0;}
   .label-logo{gap:5px;}
@@ -669,8 +669,8 @@ $('btn-new').addEventListener('click', ()=>{
 });
 
 // A mesma imagem de alta resolução é reutilizada em toda a folha, sem clonar o canvas do QR.
-const LABEL_WIDTH_MM = 30;
-const LABEL_HEIGHT_MM = 40;
+const LABEL_WIDTH_MM = 21;
+const LABEL_HEIGHT_MM = 28;
 const PDF_MARGIN_MM = 10;
 const PDF_GAP_MM = 4;
 async function captureLabel(){

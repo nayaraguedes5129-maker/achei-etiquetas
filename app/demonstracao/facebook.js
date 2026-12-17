@@ -316,7 +316,7 @@ async function preparePdf(url){
     const pdf = new jsPDF({orientation: 'portrait', unit: 'mm', format: 'a4', compress: true});
     addTransferGuide(pdf, mirrored);
     pdf.addPage('a4', 'portrait');
-    pdf.addImage(mirrored, 'PNG', 17, 17, 30, 40);
+    pdf.addImage(mirrored, 'PNG', 17, 17, 21, 28);
     const blob=pdf.output('blob');
     if(version!==previewVersion)return;
     blobUrl=URL.createObjectURL(blob);
