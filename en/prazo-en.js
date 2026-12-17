@@ -35,7 +35,7 @@
      document.querySelectorAll('a[href*="free/"]').forEach(link=>{
        link.textContent=created?'Open the generator':'See plans';
        if(!created && !facebook)link.href=contact;
-       if(box.contains(link))link.textContent=created?"Open":"Ver planos";
+       if(box.contains(link))link.textContent=created?"Open":"See plans";
      });
    }
  }
