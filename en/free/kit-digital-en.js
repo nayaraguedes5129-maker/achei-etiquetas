@@ -33,6 +33,7 @@ function resetPdf(){
   blobUrl=null;
   document.body.classList.remove('pdf-ready');
   delivery.hidden=download.hidden=invite.hidden=tip.hidden=true;
+  const testNow=document.getElementById('test-now'); if(testNow)testNow.hidden=true;
   download.onclick=null;
   download.removeAttribute('href');
 }
@@ -151,6 +152,12 @@ form.addEventListener('submit', (event) => {
   if (!message) return showError('Write the message you want to receive.', messageField);
 
   const url = 'https://wa.me/' + digits + '?text=' + encodeURIComponent(message);
+  const testNow=document.getElementById('test-now');
+  if(testNow){
+    document.getElementById('test-now-message').textContent=message;
+    document.getElementById('test-now-whatsapp').href=url;
+    testNow.hidden=false;
+  }
   try {
     renderCode(url);
   } catch {
@@ -238,14 +245,14 @@ function addTransferGuide(pdf, image) {
     pdf.setFontSize(22);
     pdf.text(price,center,y+17,{align:'center'});
     pdf.setFontSize(11);
-    pdf.text('Get instant access  >',center,y+26,{align:'center'});
+    pdf.text('Tell us you want it  >',center,y+26,{align:'center'});
     pdf.link(x,y,buttonWidth,buttonHeight,{url:document.getElementById(i?'ae-print':'ae-digital').href});
   }
   pdf.setTextColor('#382530');
   pdf.setFontSize(10);
   pdf.text('Print at home or at a print shop. No shipping to wait for.',left,y+buttonHeight+6);
   pdf.setTextColor('#a3124c');
-  pdf.text('Get the digital set on Hotmart for US$ 12.99 >',left,y+buttonHeight+13);
+  pdf.text('Join the list for the set of 14 (planned US$ 12.99) >',left,y+buttonHeight+13);
   pdf.link(left,y+buttonHeight+8,110,7,{url:document.getElementById('ae-hot').href});
   pdf.setTextColor('#382530');
   const iconY=y+buttonHeight+17;
