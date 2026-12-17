@@ -183,7 +183,7 @@ function addTransferGuide(pdf, image) {
   pdf.text('Achei Etiquetas', left, 23);
   pdf.setTextColor('#382530');
   pdf.setFontSize(13);
-  pdf.text('Como aplicar sua etiqueta de 3 × 4 cm', left, 31);
+  pdf.text('Como aplicar sua etiqueta de 2,1 × 2,8 cm', left, 31);
   pdf.setFontSize(11);
   pdf.text('Guarde este guia no celular. Você só precisa imprimir a etiqueta.', left, 37);
 

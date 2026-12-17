@@ -190,7 +190,7 @@ function addTransferGuide(pdf, image) {
   pdf.text('Achei Etiquetas', left, 23);
   pdf.setTextColor('#382530');
   pdf.setFontSize(13);
-  pdf.text('How to apply your 3 × 4 cm label', left, 31);
+  pdf.text('How to apply your 2.1 × 2.8 cm label', left, 31);
   pdf.setFontSize(11);
   pdf.text('Keep this guide on your phone. You only need to print the label.', left, 37);
 

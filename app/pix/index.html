@@ -352,7 +352,7 @@
             <div class="label-brand">@acheietiquetas</div>
           </div>
         </div>
-        <p class="print-note"><strong>Modelo compacto: 3 × 4 cm.</strong><br>Use o PDF em tamanho real para imprimir.</p>
+        <p class="print-note"><strong>Modelo compacto: 2,1 × 2,8 cm.</strong><br>Use o PDF em tamanho real para imprimir.</p>
         <a class="qr-test" id="qr-test" target="_blank" rel="noopener noreferrer" hidden>Conferir contato no WhatsApp ↗</a>
         <button class="btn btn-primary" id="btn-download">Baixar etiqueta (PNG)</button>
         <div class="print-options">
@@ -875,7 +875,7 @@ $('btn-download').addEventListener('click', async ()=>{
     const image=mirrorCanvas(canvas).toDataURL('image/png');
     await consumeLabels(1,JSON.stringify(['png',getFormData()]));
     saveDataUrl(image,'etiqueta-achei-'+name+'-espelhada.png');
-    $('download-note').textContent = 'PNG espelhado baixado! Use o PDF para garantir o tamanho de 3 × 4 cm.';
+    $('download-note').textContent = 'PNG espelhado baixado! Use o PDF para garantir o tamanho de 2,1 × 2,8 cm.';
   } catch (e) {
     $('download-note').textContent = e.message || 'Não foi possível baixar a etiqueta. Tente novamente.';
   } finally {setBusy(false);}

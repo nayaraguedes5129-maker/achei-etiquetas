@@ -349,7 +349,7 @@
             <div class="label-brand">@acheietiquetas</div>
           </div>
         </div>
-        <p class="print-note"><strong>Compact size: 3 × 4 cm (about 1.2 × 1.6 in).</strong><br>Use the PDF at actual size for printing.</p>
+        <p class="print-note"><strong>Compact size: 2.1 × 2.8 cm (about 0.8 × 1.1 in).</strong><br>Use the PDF at actual size for printing.</p>
         <a class="qr-test" id="qr-test" target="_blank" rel="noopener noreferrer" hidden>Check the WhatsApp contact ↗</a>
         <button class="btn btn-primary" id="btn-download">Download label (PNG)</button>
         <div class="print-options">
@@ -872,7 +872,7 @@ $('btn-download').addEventListener('click', async ()=>{
     const image=mirrorCanvas(canvas).toDataURL('image/png');
     await consumeLabels(1,JSON.stringify(['png',getFormData()]));
     saveDataUrl(image,'achei-label-'+name+'-mirrored.png');
-    $('download-note').textContent = 'Mirrored PNG downloaded! Use the PDF to guarantee the 3 × 4 cm size.';
+    $('download-note').textContent = 'Mirrored PNG downloaded! Use the PDF to guarantee the 2.1 × 2.8 cm size.';
   } catch (e) {
     $('download-note').textContent = e.message || 'Could not download the label. Please try again.';
   } finally {setBusy(false);}
